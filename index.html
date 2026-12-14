@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="jv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gladhen Nyerat Aksara Jawa — Paugeran Sriwedari</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: "Nyk Ngayogyan New";
+      src: local("Nyk Ngayogyan New"), local("NYK Ngayogyan New"), local("NykNgayogyanNew"),
+           local("Nyk Ngayogyan"), local("NYK Ngayogyan"), local("NykNgayogyan"),
+           url("https://cdn.jsdelivr.net/gh/nicholasmartin/nyk-ngayogyan@main/NykNgayogyanNew.ttf") format("truetype"),
+           url("https://cdn.jsdelivr.net/gh/nicholasmartin/nyk-ngayogyan@main/NykNgayogyan.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      --bg-pink-page: #fdf2f6;
+      --bg-pink-card: #ffffff;
+      --bg-pink-soft: #fce7ef;
+      --border-pink: #f8b4ce;
+      --accent-magenta: #db2777;
+      --accent-magenta-dark: #be185d;
+      --text-main: #3f1d2e;
+      --text-muted: #7c4d63;
+      --font-jawa: "Nyk Ngayogyan New", "NYK Ngayogyan New", "Nyk Ngayogyan", "Noto Sans Javanese", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-pink-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .font-jawa {
+      font-family: var(--font-jawa) !important;
+      font-feature-settings: "ccmp" 1, "liga" 1, "clig" 1, "locl" 1, "abvs" 1, "blws" 1, "psts" 1, "mark" 1, "mkmk" 1;
+    }
+
+    /* Fallback Lengkap Offline-First (Agar Tetap Rapi di iPhone / WebView Tanpa Internet) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 2px solid #fbcfe8;
+      box-shadow: 0 2px 8px rgba(157, 23, 77, 0.06);
+    }
+
+    .header-inner {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .header-inner > div:first-child {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-icon {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 0.85rem;
+      background: linear-gradient(135deg, #ec4899, #e11d48);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(219, 39, 119, 0.28);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #9d174d;
+      line-height: 1.35;
+    }
+
+    .brand-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #db2777;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .header-controls > div:first-child {
+      display: inline-flex;
+      align-items: center;
+      background: #fce7f3;
+      padding: 0.2rem;
+      border-radius: 0.75rem;
+      border: 1px solid #f9a8d4;
+      gap: 0.15rem;
+    }
+
+    .header-controls > div:last-child {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .view-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.35rem 0.6rem;
+      border-radius: 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9d174d;
+      cursor: pointer;
+    }
+
+    .nav-action-btn {
+      padding: 0.42rem 0.7rem;
+      border-radius: 0.7rem;
+      border: 1px solid #f9a8d4;
+      background: #fdf2f8;
+      color: #9d174d;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #btnOpenTeacher {
+      background: linear-gradient(90deg, #db2777, #e11d48);
+      color: #ffffff;
+      border-color: #be185d;
+    }
+
+    .mobile-frame-container {
+      max-width: 80rem;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0.75rem 0.85rem 0;
+    }
+
+    main.mobile-frame-container {
+      padding-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .identity-card, .workspace-card {
+      background: #ffffff;
+      border: 1.5px solid #fbcfe8;
+      border-radius: 1.1rem;
+      padding: 0.95rem;
+      box-shadow: 0 2px 10px rgba(157, 23, 77, 0.04);
+    }
+
+    .identity-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .identity-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .identity-inputs > div:first-child {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .identity-inputs > div:last-child {
+      width: 7.5rem;
+    }
+
+    .identity-card label, .grade-stats-bar span {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #be185d;
+      margin-bottom: 0.25rem;
+    }
+
+    .identity-card input {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border-radius: 0.75rem;
+      border: 1.5px solid #f9a8d4;
+      background: #fff9fc;
+      font-size: 0.85rem;
+      color: #3f1d2e;
+    }
+
+    .grade-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .grade-stats-bar > div:first-child > div {
+      display: inline-flex;
+      background: #fce7f3;
+      padding: 0.2rem;
+      border-radius: 0.75rem;
+      border: 1px solid #f9a8d4;
+      gap: 0.15rem;
+    }
+
+    .grade-tab {
+      border: none;
+      background: transparent;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #9d174d;
+      cursor: pointer;
+    }
+
+    .grade-stats-bar > div:last-child {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      border-radius: 0.85rem;
+      padding: 0.4rem 0.75rem;
+      text-align: center;
+    }
+
+    #statPassed, #statAvg, #timerDisplay {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #831843;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      body:not(.mobile-mode) .workspace-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      body:not(.mobile-mode) .workspace-grid > .workspace-card:first-child {
+        grid-column: span 5 / span 5;
+      }
+      body:not(.mobile-mode) .workspace-grid > .workspace-card:last-child {
+        grid-column: span 7 / span 7;
+      }
+    }
+
+    .workspace-card > * + * {
+      margin-top: 0.85rem;
+    }
+
+    #badgeGradeTopic, #badgeQuestionNumber {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #fce7f3;
+      color: #9d174d;
+      border: 1px solid #f9a8d4;
+    }
+
+    #questionLatinText {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #500724;
+      margin-top: 0.25rem;
+    }
+
+    #btnPrevQuestion, #btnNextQuestion {
+      flex: 1;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1.5px solid #f9a8d4;
+      background: #fdf2f8;
+      color: #9d174d;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #questionNumberGrid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    #questionNumberGrid button {
+      padding: 0.5rem 0.25rem;
+      border-radius: 0.65rem;
+      border: 1.5px solid #fbcfe8;
+      background: #fdf2f8;
+      color: #9d174d;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #jawaInput {
+      width: 100%;
+      min-height: 4.8rem;
+      border-radius: 0.95rem;
+      border: 2px solid #f9a8d4;
+      background: #fff9fc;
+      padding: 0.7rem 0.85rem;
+      font-size: 1.55rem;
+      color: #500724;
+      line-height: 1.6;
+    }
+
+    #btnCheckAnswer {
+      flex: 1;
+      min-width: 150px;
+      padding: 0.72rem 1rem;
+      border-radius: 0.85rem;
+      border: none;
+      background: linear-gradient(90deg, #db2777, #e11d48);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #btnInsertZwj {
+      padding: 0.7rem 0.8rem;
+      border-radius: 0.85rem;
+      border: 1.5px solid #fcd34d;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #btnInsertSpace, #btnClearInput, #btnToggleShiftTop, #btnTogglePhysicalSni {
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1.5px solid #f9a8d4;
+      background: #fce7f3;
+      color: #831843;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #evaluationPanel {
+      border-radius: 0.95rem;
+      border: 2px solid #f9a8d4;
+      padding: 0.85rem;
+      background: #fdf2f8;
+    }
+
+    #clusterComparison {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1.5px solid #fbcfe8;
+      padding: 0.85rem 1rem;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #9d174d;
+      margin-top: auto;
+    }
+
+    /* Modal Fallback Offline-First */
+    #modalGuide, #modalRecap, #modalPinAuth, #modalTeacher {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(80, 7, 36, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+    }
+
+    #modalGuide > div, #modalRecap > div, #modalPinAuth > div, #modalTeacher > div {
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
+      border-radius: 1.1rem;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    #toastBanner {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 60;
+      padding: 0.6rem 0.95rem;
+      border-radius: 0.75rem;
+      background: #831843;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fce7ef;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f472b6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #db2777;
+    }
+
+    /* Papan Ketik Virtual SNI 9048:2021 */
+    .vk-wrapper {
+      background: #fff5f9;
+      border: 1.5px solid #f8b4ce;
+      border-radius: 1rem;
+      padding: 0.75rem;
+      box-shadow: inset 0 1px 3px rgba(219, 39, 119, 0.08);
+    }
+
+    .vk-rows-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      width: 100%;
+    }
+
+    .vk-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0.3rem;
+      width: 100%;
+    }
+
+    .vk-key {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 3.1rem;
+      background: #ffffff;
+      border: 1px solid #f4a4c4;
+      border-bottom: 3px solid #ec7aa8;
+      border-radius: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.06s ease, background-color 0.12s ease, border-color 0.12s ease;
+      padding: 0.15rem 0.1rem;
+      color: #3f1d2e;
+    }
+
+    .vk-key:hover {
+      background: #fff0f6;
+      border-color: #db2777;
+    }
+
+    .vk-key:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+      background: #fce7ef;
+    }
+
+    .vk-key.key-wide {
+      flex: 2.35 1 0;
+      background: #fce7ef;
+      border-color: #f48fb1;
+      border-bottom-color: #e06090;
+    }
+
+    .vk-key.key-space {
+      flex: 3 1 0;
+      background: #ffffff;
+    }
+
+    .vk-key.key-enter {
+      flex: 2 1 0;
+      background: #fce7ef;
+      border-color: #f48fb1;
+      border-bottom-color: #e06090;
+    }
+
+    .vk-key.key-special-text {
+      background: #fdf2f8;
+      font-weight: 800;
+      color: #9d174d;
+    }
+
+    .vk-key.key-shift-lock {
+      background: #be185d;
+      color: #ffffff;
+      border-color: #831843;
+      border-bottom-color: #500724;
+    }
+
+    .vk-qwerty {
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #9d5c78;
+      line-height: 1;
+      font-family: "Inter", sans-serif;
+    }
+
+    .vk-shift-hint {
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 0.68rem;
+      color: #c06c90;
+      line-height: 1.1;
+      font-family: var(--font-jawa);
+    }
+
+    .vk-main-glyph {
+      font-family: var(--font-jawa);
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin-top: 0.45rem;
+      color: #2c0e1d;
+    }
+
+    .vk-key.shift-view .vk-main-glyph {
+      color: #be185d;
+      font-weight: 600;
+    }
+
+    .vk-action-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    /* Penyesuaian Mode HP (Otomatis maupun Manual) */
+    body.mobile-mode .mobile-frame-container {
+      max-width: 440px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    body.mobile-mode header .header-inner {
+      max-width: 440px !important;
+      padding-top: 0.55rem !important;
+      padding-bottom: 0.55rem !important;
+      gap: 0.5rem !important;
+    }
+
+    body.mobile-mode header .brand-icon {
+      width: 2.35rem !important;
+      height: 2.35rem !important;
+      border-radius: 0.75rem !important;
+    }
+
+    body.mobile-mode header .brand-title {
+      font-size: 1.05rem !important;
+      line-height: 1.25 !important;
+    }
+
+    body.mobile-mode header .brand-subtitle {
+      font-size: 0.68rem !important;
+    }
+
+    body.mobile-mode .header-controls {
+      width: 100%;
+      justify-content: space-between;
+      gap: 0.35rem !important;
+    }
+
+    body.mobile-mode .header-controls .view-mode-btn {
+      padding: 0.3rem 0.48rem !important;
+      font-size: 0.68rem !important;
+    }
+
+    body.mobile-mode .header-controls .nav-action-btn {
+      padding: 0.35rem 0.55rem !important;
+      font-size: 0.68rem !important;
+      border-radius: 0.65rem !important;
+    }
+
+    body.mobile-mode .identity-card {
+      padding: 0.75rem !important;
+      gap: 0.65rem !important;
+    }
+
+    body.mobile-mode .identity-inputs {
+      width: 100%;
+      min-width: 0 !important;
+      flex-wrap: nowrap !important;
+    }
+
+    body.mobile-mode .identity-inputs > div:first-child {
+      flex: 1 1 auto;
+      min-width: 0 !important;
+    }
+
+    body.mobile-mode .identity-inputs > div:last-child {
+      width: 5.75rem !important;
+      flex-shrink: 0;
+    }
+
+    body.mobile-mode .grade-stats-bar {
+      width: 100%;
+      justify-content: space-between;
+      gap: 0.5rem !important;
+    }
+
+    body.mobile-mode .workspace-grid {
+      grid-template-columns: 1fr !important;
+      gap: 0.75rem !important;
+    }
+
+    body.mobile-mode .workspace-card {
+      padding: 0.85rem !important;
+      border-radius: 1rem !important;
+    }
+
+    body.mobile-mode #questionNumberGrid {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 0.35rem !important;
+    }
+
+    body.mobile-mode #jawaInput {
+      font-size: 1.45rem !important;
+      padding: 0.65rem 0.75rem !important;
+      min-height: 4.5rem;
+    }
+
+    body.mobile-mode .vk-wrapper {
+      position: sticky;
+      bottom: 0.35rem;
+      z-index: 25;
+      padding: 0.38rem;
+      border-radius: 0.85rem;
+      box-shadow: 0 -4px 16px rgba(157, 23, 77, 0.14);
+    }
+
+    body.mobile-mode .vk-header-bar {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center !important;
+      justify-content: space-between;
+      gap: 0.3rem !important;
+      margin-bottom: 0.35rem !important;
+    }
+
+    body.mobile-mode .vk-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      width: 100%;
+    }
+
+    body.mobile-mode .vk-header-actions button {
+      flex: 1;
+      text-align: center;
+    }
+
+    body.mobile-mode .vk-rows-container {
+      gap: 0.24rem;
+    }
+
+    body.mobile-mode .vk-row {
+      gap: 0.14rem;
+    }
+
+    body.mobile-mode .vk-key {
+      height: 2.65rem;
+      border-radius: 0.38rem;
+      border-bottom-width: 2px;
+      padding: 0.08rem 0.02rem;
+    }
+
+    body.mobile-mode .vk-qwerty {
+      font-size: 0.48rem;
+      top: 2px;
+      left: 2px;
+    }
+
+    body.mobile-mode .vk-shift-hint {
+      display: none;
+    }
+
+    body.mobile-mode .vk-main-glyph {
+      font-size: 0.92rem;
+      margin-top: 0.32rem;
+    }
+
+    body.mobile-mode .vk-action-label {
+      font-size: 0.62rem;
+    }
+
+    body.mobile-mode .vk-key.key-wide {
+      flex: 1.65 1 0;
+    }
+
+    body.mobile-mode .vk-key.key-space {
+      flex: 3 1 0;
+    }
+
+    body.mobile-mode .vk-key.key-enter {
+      flex: 2 1 0;
+    }
+
+    @media (max-width: 640px) {
+      .vk-wrapper {
+        padding: 0.38rem;
+      }
+      .vk-row {
+        gap: 0.14rem;
+      }
+      .vk-key {
+        height: 2.65rem;
+        border-radius: 0.38rem;
+        border-bottom-width: 2px;
+        padding: 0.08rem 0.02rem;
+      }
+      .vk-qwerty {
+        font-size: 0.48rem;
+        top: 2px;
+        left: 2px;
+      }
+      .vk-shift-hint {
+        display: none;
+      }
+      .vk-main-glyph {
+        font-size: 0.92rem;
+        margin-top: 0.32rem;
+      }
+      .vk-key.key-wide {
+        flex: 1.65 1 0;
+      }
+    }
+
+    /* Animasi Halus */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header Utama -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-pink-200 shadow-sm">
+    <div class="header-inner max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Judul Aksara Jawa -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="brand-icon w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <span class="font-jawa text-2xl leading-none pt-1">ꦱ</span>
+        </div>
+        <div>
+          <h1 class="brand-title font-jawa text-xl sm:text-2xl font-bold text-pink-800 leading-snug tracking-wide">
+            ꦒ꧀ꦭꦣꦺꦤ꧀ꦚꦼꦫꦠ꧀ꦲꦏ꧀ꦱꦫꦗꦮ
+          </h1>
+          <p class="brand-subtitle text-xs sm:text-sm font-medium text-pink-600">
+            Gladhèn Nyerat Aksara Jawa &bull; Paugeran Sriwedari &amp; SNI 9048:2021
+          </p>
+        </div>
+      </div>
+
+      <!-- Kontrol Kanan: Pemilih Tampilan Perangkat & Aksi -->
+      <div class="header-controls flex flex-wrap items-center gap-2">
+        <!-- Switcher Tampilan HP / Desktop / Otomatis -->
+        <div class="inline-flex items-center bg-pink-100/90 p-1 rounded-xl border border-pink-300" title="Pilih mode tampilan layar">
+          <button type="button" id="btnViewAuto" data-view="auto" class="view-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
+            Otomatis
+          </button>
+          <button type="button" id="btnViewMobile" data-view="mobile" class="view-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
+            HP
+          </button>
+          <button type="button" id="btnViewDesktop" data-view="desktop" class="view-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
+            Desktop
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btnOpenGuide" class="nav-action-btn px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-300 text-xs sm:text-sm font-semibold transition shadow-xs">
+            Paugeran
+          </button>
+          <button type="button" id="btnOpenRecap" class="nav-action-btn px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-300 text-xs sm:text-sm font-semibold transition shadow-xs">
+            Rekap Skor
+          </button>
+          <button type="button" id="btnOpenTeacher" class="nav-action-btn px-3 py-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+            Mode Guru
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bar Identitas Peserta & Pilihan Jenjang -->
+  <section class="mobile-frame-container max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3 sm:pt-4">
+    <div class="identity-card bg-white rounded-2xl border border-pink-200 p-3.5 sm:p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <!-- Input Identitas Peserta -->
+      <div class="identity-inputs flex flex-wrap items-center gap-2.5 flex-1 min-w-[240px]">
+        <div class="flex-1 min-w-[150px]">
+          <label for="studentName" class="block text-[11px] font-bold uppercase tracking-wider text-pink-700 mb-1">Nama Peserta</label>
+          <input id="studentName" type="text" placeholder="Ketik nama lengkap..." class="w-full px-3 py-2 rounded-xl border border-pink-300 bg-pink-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+        <div class="w-32 sm:w-36">
+          <label for="studentClass" class="block text-[11px] font-bold uppercase tracking-wider text-pink-700 mb-1">Kelas</label>
+          <input id="studentClass" type="text" placeholder="Misal: VIII-A" class="w-full px-3 py-2 rounded-xl border border-pink-300 bg-pink-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+      </div>
+
+      <!-- Pilihan Jenjang & Statistik Ringkas -->
+      <div class="grade-stats-bar flex flex-wrap items-center gap-2.5">
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-pink-700 mb-1">Jenjang Latihan</span>
+          <div class="inline-flex bg-pink-100 p-1 rounded-xl border border-pink-300">
+            <button type="button" data-grade="SD" class="grade-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">SD</button>
+            <button type="button" data-grade="SMP" class="grade-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">SMP</button>
+            <button type="button" data-grade="SMA" class="grade-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">SMA</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 bg-pink-50 border border-pink-200 rounded-xl px-2.5 sm:px-3 py-2">
+          <div class="text-center px-1 sm:px-1.5">
+            <div class="text-[10px] font-bold uppercase text-pink-600">Lulus</div>
+            <div id="statPassed" class="text-xs sm:text-sm font-extrabold text-pink-900">0 / 20</div>
+          </div>
+          <div class="h-7 w-px bg-pink-200"></div>
+          <div class="text-center px-1 sm:px-1.5">
+            <div class="text-[10px] font-bold uppercase text-pink-600">Nilai</div>
+            <div id="statAvg" class="text-xs sm:text-sm font-extrabold text-pink-900">0%</div>
+          </div>
+          <div class="h-7 w-px bg-pink-200"></div>
+          <div class="text-center px-1 sm:px-1.5">
+            <div class="text-[10px] font-bold uppercase text-pink-600">Waktu</div>
+            <div id="timerDisplay" class="text-xs sm:text-sm font-mono font-extrabold text-rose-700">00:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Area Kerja Utama (2 Kolom pada Desktop, 1 Kolom pada HP) -->
+  <main class="mobile-frame-container max-w-7xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-4 flex-1">
+    <div id="workspaceGrid" class="workspace-grid grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- KOLOM 1: Soal Latin & Navigasi Nomor Soal -->
+      <div class="workspace-card lg:col-span-5 bg-white rounded-2xl border border-pink-200 p-4 sm:p-5 shadow-xs space-y-3.5 sm:space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span id="badgeGradeTopic" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-pink-100 text-pink-800 border border-pink-300">
+            SD &bull; Dasar
+          </span>
+          <span id="badgeQuestionNumber" class="text-xs font-extrabold text-pink-700 bg-pink-50 px-3 py-1 rounded-full border border-pink-200">
+            Soal 1 dari 20
+          </span>
+        </div>
+
+        <!-- Kotak Teks Soal Latin -->
+        <div class="bg-gradient-to-br from-pink-50 to-rose-50 border-2 border-pink-200 rounded-2xl p-4 sm:p-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-pink-600 mb-1.5">
+            Alih Aksarakan ke Aksara Jawa:
+          </div>
+          <div id="questionLatinText" class="text-xl sm:text-2xl font-extrabold text-pink-950 tracking-tight leading-snug">
+            maca buku
+          </div>
+        </div>
+
+        <!-- Navigasi Sebelumnya / Berikutnya -->
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="btnPrevQuestion" class="flex-1 py-2.5 px-3 rounded-xl border border-pink-300 bg-pink-50 hover:bg-pink-100 text-pink-800 text-xs sm:text-sm font-bold transition">
+            &larr; Sebelumnya
+          </button>
+          <button type="button" id="btnNextQuestion" class="flex-1 py-2.5 px-3 rounded-xl border border-pink-300 bg-pink-50 hover:bg-pink-100 text-pink-800 text-xs sm:text-sm font-bold transition">
+            Berikutnya &rarr;
+          </button>
+        </div>
+
+        <!-- Peta Nomor Soal (1 - 20) -->
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold text-pink-700 mb-2">
+            <span>Daftar Nomor Soal (KKM: <span id="kkmLabel">75</span>%)</span>
+            <span id="passedMiniInfo" class="text-[11px] font-medium text-pink-600">Hijau = Lulus</span>
+          </div>
+          <div id="questionNumberGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5">
+            <!-- Diisi otomatis via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM 2: Area Penulisan Aksara Jawa, Evaluasi, & Papan Ketik Virtual SNI 9048:2021 -->
+      <div class="workspace-card lg:col-span-7 bg-white rounded-2xl border border-pink-200 p-4 sm:p-5 shadow-xs space-y-3.5 sm:space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="jawaInput" class="text-xs sm:text-sm font-extrabold text-pink-900">
+            Kolom Jawaban Aksara Jawa (Font Nyk Ngayogyan New)
+          </label>
+          <div class="flex items-center gap-2">
+            <span id="charCounter" class="text-xs font-semibold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-lg border border-pink-200">
+              0 karakter
+            </span>
+            <button type="button" id="btnClearInput" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+              Bersihkan
+            </button>
+          </div>
+        </div>
+
+        <!-- Textarea Jawaban Aksara Jawa -->
+        <textarea
+          id="jawaInput"
+          rows="2"
+          placeholder="Ketik aksara Jawa nganggo papan ketik ing ngisor utawa keyboard fisik SNI..."
+          class="font-jawa w-full rounded-2xl border-2 border-pink-300 focus:border-pink-500 focus:ring-2 focus:ring-pink-300 bg-pink-50/30 px-4 py-3 text-2xl sm:text-3xl text-pink-950 leading-relaxed resize-y focus:outline-none"
+        ></textarea>
+
+        <!-- Tombol Periksa Jawaban -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btnCheckAnswer" class="flex-1 min-w-[160px] py-3 px-4 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white text-sm font-extrabold shadow-sm transition">
+            Periksa &amp; Nilai Jawaban
+          </button>
+          <button type="button" id="btnInsertZwj" class="py-3 px-3.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold transition" title="Sisipkan pemutus pasangan (ZWJ/ZWNJ) setelah pangkon agar tidak terjadi pasangan tumpuk tiga">
+            <span class="font-jawa text-base">꧀</span>+ZWJ
+          </button>
+          <button type="button" id="btnInsertSpace" class="py-3 px-3.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 border border-pink-300 text-xs sm:text-sm font-bold transition">
+            Spasi
+          </button>
+        </div>
+
+        <!-- Panel Hasil Evaluasi & Analisis Klaster -->
+        <div id="evaluationPanel" class="hidden rounded-2xl border-2 p-4 space-y-3 animate-fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div id="evalStatusTitle" class="text-sm sm:text-base font-extrabold"></div>
+              <div id="evalStatusDesc" class="text-xs opacity-90 mt-0.5"></div>
+            </div>
+            <div id="evalScoreBadge" class="px-4 py-2 rounded-xl text-lg font-black shadow-xs">
+              100%
+            </div>
+          </div>
+
+          <div class="bg-white/80 rounded-xl p-3 border border-pink-200/80 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-pink-700">
+              Analisis Ketepatan Gugus Aksara (Klaster):
+            </div>
+            <div id="clusterComparison" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="referenceKeyBox" class="bg-white/90 rounded-xl p-3 border border-pink-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="block text-[11px] font-bold uppercase text-pink-600">Kunci Jawaban Paugeran:</span>
+              <span id="referenceKeyText" class="font-jawa text-2xl text-pink-950 font-semibold"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Papan Ketik Virtual SNI 9048:2021 -->
+        <div class="vk-wrapper">
+          <div class="vk-header-bar flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-pink-300 text-xs font-bold text-pink-800">
+              Tata Letak Resmi SNI 9048:2021 (Aksara Jawa)
+            </span>
+            <div class="vk-header-actions flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnToggleShiftTop" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pink-100 border border-pink-300 text-xs font-bold text-pink-800 transition">
+                Shift: <span id="shiftStateText">OFF</span>
+              </button>
+              <button type="button" id="btnTogglePhysicalSni" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pink-100 border border-pink-300 text-xs font-bold text-pink-800 transition" title="Beralih antara keyboard OS Nataksara dan konversi QWERTY ke SNI">
+                Keyboard Fisik SNI: <span id="physicalStateText">NATIV / NATAKSARA</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Baris Tombol Papan Ketik Virtual -->
+          <div id="vkRows" class="vk-rows-container" style="display:flex;flex-direction:column;width:100%;"></div>
+
+          <div class="mt-2.5 text-[11px] text-pink-800/80 space-y-0.5 leading-relaxed">
+            <p>Tata letak papan ketik virtual mengikuti <strong>SNI 9048:2021 (Gambar 13 Level 1 &amp; Gambar 14 Level 2 / Shift)</strong>. Jika memakai keyboard fisik QWERTY biasa, aktifkan sakelar <em>Keyboard Fisik SNI</em> di atas.</p>
+            <p>Gunakan <strong>ZWNJ</strong> (D11) untuk mencegah pasangan tumpuk tiga (Paugeran Sriwedari) dan gabungan <em>pangkon</em> + Aksara Swara (<span class="font-jawa text-sm">ꦄ ꦆ ꦈ ꦌ ꦎ</span>) otomatis dikunci tanpa pasangan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-pink-200 py-3.5 px-4 text-center text-xs sm:text-sm text-pink-800 font-medium mt-auto">
+    Gladhèn Nyerat Aksara Jawa &bull; Setya Amrih Prasaja, S.S., M.Pd. &bull; Dinas Kebudayaan (<span class="font-jawa text-base font-semibold">ꦏꦸꦤ꧀ꦝꦏꦧꦸꦢꦪꦤ꧀</span>) DIY.
+  </footer>
+
+  <!-- MODAL 1: Panduan Paugeran Sriwedari -->
+  <div id="modalGuide" class="fixed inset-0 z-50 hidden bg-pink-950/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border-2 border-pink-300 max-w-2xl w-full max-h-[88vh] flex flex-col shadow-xl overflow-hidden animate-fade-up">
+      <div class="px-5 py-3.5 bg-pink-50 border-b border-pink-200 flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-extrabold text-pink-900">Ringkesan Paugeran Sriwedari &amp; SNI 9048:2021</h2>
+        <button type="button" data-close-modal="modalGuide" class="px-3 py-1 rounded-lg bg-white border border-pink-300 text-xs font-bold text-pink-800 hover:bg-pink-100">Tutup</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3.5 text-xs sm:text-sm text-pink-950 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-pink-50/70 border border-pink-200">
+          <div class="font-bold text-pink-800 mb-1">2. Panulis Rangkep / Dwita &amp; Larangan Tumpuk Tiga (SMP)</div>
+          <p>Kata dasar berakhiran konsonan yang mendapat <em>panambang</em> vokal (<em>-é, -a, -en, -i, -aké, -an</em>) ditulis rangkap: <em>dalan + é</em> &rarr; <span class="font-jawa text-lg">ꦢꦭꦤ꧀ꦤꦺ</span>, <em>omah + é</em> &rarr; <span class="font-jawa text-lg">ꦲꦺꦴꦩꦃꦲꦺ</span>, <em>pasar + é</em> &rarr; <span class="font-jawa text-lg">ꦥꦱꦂꦫꦺ</span>. Sesuai Paugeran Sriwedari, tidak diperkenankan <strong>pasangan tumpuk tiga</strong> sehingga <em>sampun klèntu</em> diputus pangkon-nya menjadi <span class="font-jawa text-lg">ꦱꦩ꧀ꦥꦸꦤ꧀‌ꦏ꧀ꦭꦺꦤ꧀ꦠꦸ</span>.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-pink-50/70 border border-pink-200">
+          <div class="font-bold text-pink-800 mb-1">2. Panulis Rangkep / Dwita (SMP)</div>
+          <p>Kata dasar berakhiran konsonan yang mendapat <em>panambang</em> vokal (<em>-é, -a, -en, -i, -aké, -an</em>) ditulis rangkap: <em>dalan + é</em> &rarr; <span class="font-jawa text-lg">ꦢꦭꦤ꧀ꦤꦺ</span>, <em>omah + é</em> &rarr; <span class="font-jawa text-lg">ꦲꦺꦴꦩꦃꦲꦺ</span>, <em>pasar + é</em> &rarr; <span class="font-jawa text-lg">ꦥꦱꦂꦫꦺ</span>.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-pink-50/70 border border-pink-200">
+          <div class="font-bold text-pink-800 mb-1">3. Aksara Murda, Swara, Rekan &amp; Angka (SMA)</div>
+          <p>Aksara Murda cukup ditulis satu pada aksara terdepan yang memiliki bentuk murda dan tidak boleh mati (<em>sigeg</em>), contoh: <em>Karaton Ngayugyakarta</em> = <span class="font-jawa text-lg">ꦑꦫꦠꦺꦴꦤ꧀ꦔꦪꦸꦒꦾꦏꦂꦠ</span>. Aksara Swara (<span class="font-jawa text-lg">ꦄ ꦆ ꦈ ꦌ ꦎ</span>) tidak boleh menjadi pasangan; konsonan di depannya dipangku utuh.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Rekapitulasi Skor -->
+  <div id="modalRecap" class="fixed inset-0 z-50 hidden bg-pink-950/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border-2 border-pink-300 max-w-3xl w-full max-h-[88vh] flex flex-col shadow-xl overflow-hidden animate-fade-up">
+      <div class="px-5 py-3.5 bg-pink-50 border-b border-pink-200 flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-extrabold text-pink-900">Rekapitulasi Hasil Gladhèn</h2>
+        <button type="button" data-close-modal="modalRecap" class="px-3 py-1 rounded-lg bg-white border border-pink-300 text-xs font-bold text-pink-800 hover:bg-pink-100">Tutup</button>
+      </div>
+      <div id="recapBody" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Autentikasi Password Mode Guru -->
+  <div id="modalPinAuth" class="fixed inset-0 z-50 hidden bg-pink-950/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-2 border-pink-300 max-w-sm w-full p-5 shadow-xl space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-pink-900">Akses Mode Guru</h3>
+        <button type="button" data-close-modal="modalPinAuth" class="text-xs font-bold text-pink-700 hover:underline">Batal</button>
+      </div>
+      <p class="text-xs text-pink-800">Masukkan sandi guru untuk menyunting soal, mengatur KKM, atau menambah butir latihan.</p>
+      <input id="teacherPinInput" type="password" placeholder="Masukkan sandi..." class="w-full px-3.5 py-2.5 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+      <div id="pinErrorMsg" class="hidden text-xs font-semibold text-rose-600">Sandi salah. Silakan coba lagi.</div>
+      <button type="button" id="btnVerifyPin" class="w-full py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold transition">
+        Masuk Mode Guru
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Mode Guru (Edit / Tambah Soal & KKM) -->
+  <div id="modalTeacher" class="fixed inset-0 z-50 hidden bg-pink-950/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border-2 border-pink-300 max-w-4xl w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden animate-fade-up">
+      <div class="px-5 py-3.5 bg-pink-50 border-b border-pink-200 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-extrabold text-pink-900">Mode Guru &bull; Pengelolaan Bank Soal &amp; KKM</h2>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnLockTeacherSession" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-xs font-bold text-rose-700 transition">
+            Kunci Sesi Guru
+          </button>
+          <button type="button" data-close-modal="modalTeacher" class="px-3 py-1.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-700 transition">
+            Selesai
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-5">
+        <!-- Pengaturan KKM & Reset Bank Soal -->
+        <div class="flex flex-wrap items-end justify-between gap-3 bg-pink-50/70 p-3.5 rounded-2xl border border-pink-200">
+          <div class="flex items-end gap-2">
+            <div>
+              <label for="teacherKkmInput" class="block text-xs font-bold text-pink-800 mb-1">Batas KKM (%)</label>
+              <input id="teacherKkmInput" type="number" min="1" max="100" class="w-24 px-3 py-2 rounded-xl border border-pink-300 text-sm font-bold" />
+            </div>
+            <button type="button" id="btnSaveKkm" class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold transition">
+              Simpan KKM
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnCopyLockedCode" class="px-3.5 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 border border-pink-300 text-xs font-bold transition" title="Salin susunan soal saat ini untuk dikunci di kode sumber">
+              Salin Data Soal Terkunci
+            </button>
+            <button type="button" id="btnExportBankJson" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold transition">
+              Unduh Backup Soal (JSON)
+            </button>
+            <label class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold transition cursor-pointer">
+              Muat Backup Soal
+              <input type="file" id="inputImportBankJson" accept=".json" class="hidden" />
+            </label>
+            <button type="button" id="btnResetDefaultQuestions" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 text-xs font-bold transition">
+              Pulihkan 20 Soal Bawaan
+            </button>
+          </div>
+        </div>
+
+        <!-- Form Tambah / Edit Soal -->
+        <div class="bg-white rounded-2xl border border-pink-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="teacherFormTitle" class="text-sm font-extrabold text-pink-900">Tambah Soal Baru</h3>
+            <button type="button" id="btnCancelEditQuestion" class="hidden text-xs font-bold text-rose-600 hover:underline">Batal Edit</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-pink-800 mb-1">Jenjang</label>
+              <select id="teacherGradeSelect" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm font-semibold">
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA">SMA</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pink-800 mb-1">Kategori Materi</label>
+              <input id="teacherTopicInput" type="text" placeholder="Misal: Sandhangan Swara" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pink-800 mb-1">Soal Teks Latin</label>
+              <input id="teacherLatinInput" type="text" placeholder="Contoh: mangan sega" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-pink-800 mb-1">Kunci Jawaban Aksara Jawa (Unicode)</label>
+              <input id="teacherJawaInput" type="text" placeholder="Contoh: ꦩꦔꦤ꧀ꦱꦼꦒ" class="font-jawa w-full px-3 py-2 rounded-xl border border-pink-300 text-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pink-800 mb-1">Catatan Kaidah Paugeran</label>
+              <input id="teacherHintInput" type="text" placeholder="Penjelasan singkat aturan..." class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm" />
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" id="btnSaveQuestionForm" class="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold transition">
+              Simpan Soal
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Soal Per Jenjang -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-pink-900">Daftar Bank Soal</h3>
+            <div class="inline-flex bg-pink-100 p-1 rounded-xl border border-pink-300">
+              <button type="button" data-teacher-filter="SD" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SD</button>
+              <button type="button" data-teacher-filter="SMP" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMP</button>
+              <button type="button" data-teacher-filter="SMA" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMA</button>
+            </div>
+          </div>
+          <div id="teacherQuestionList" class="border border-pink-200 rounded-2xl overflow-hidden divide-y divide-pink-100"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div id="toastBanner" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-pink-900 text-white text-xs sm:text-sm font-semibold shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. KONSTANTA PENYIMPANAN & BANK SOAL TERKUNCI (BASELINE RESMI v1.0)
+    // =========================================================================
+    // Seluruh pembaruan soal SD/SMP/SMA, tata letak SNI 9048:2021 (Gambar 13 & 14),
+    // aturan Paugeran Sriwedari, dan tampilan HP/Desktop dikunci pada baseline ini.
+    const LOCKED_BASELINE_VERSION = "2026.12.14-locked-v1";
+    const STORAGE_KEY = "gladhen_aksara_jawa_bank_v1";
+    const LEGACY_STORAGE_KEYS = [
+      "gladhen_aksara_jawa_v9",
+      "gladhen_aksara_jawa_v8",
+      "gladhen_aksara_jawa_v7",
+      "gladhen_aksara_jawa_v6",
+      "gladhen_aksara_jawa_v5",
+      "gladhen_aksara_jawa_v4",
+      "gladhen_aksara_jawa_v3",
+      "gladhen_aksara_jawa_v2",
+      "gladhen_aksara_jawa_v1"
+    ];
+    const TEACHER_PASSCODE = "guru2025";
+
+    const DEFAULT_QUESTIONS = {
+      SD: [
+        { id: "sd-1", topic: "Nglegena & Suku", latin: "maca buku", jawa: "ꦩꦕꦧꦸꦏꦸ", hint: "Aksara nglegena lan sandhangan swara suku (ꦸ)." },
+        { id: "sd-2", topic: "Taling", latin: "saté lélé", jawa: "ꦱꦠꦺꦭꦺꦭꦺ", hint: "Sandhangan swara taling (ꦺ) kanggé swara é." },
+        { id: "sd-3", topic: "Taling Tarung", latin: "tuku soto", jawa: "ꦠꦸꦏꦸꦱꦺꦴꦠꦺꦴ", hint: "Sandhangan swara taling tarung (ꦺꦴ) kanggé swara o." },
+        { id: "sd-4", topic: "Wulu & Wignyan", latin: "siji loro telu", jawa: "ꦱꦶꦗꦶꦭꦺꦴꦫꦺꦴꦠꦼꦭꦸ", hint: "Sandhangan wulu (ꦶ), taling tarung (ꦺꦴ), lan pepet (ꦼ)." },
+        { id: "sd-5", topic: "Layar", latin: "pasar gedhé", jawa: "ꦥꦱꦂꦒꦼꦣꦺ", hint: "Panyigeg layar (ꦂ) kanggé sigeg r lan aksara dha (ꦣ)." },
+        { id: "sd-6", topic: "Cecak & Pa Cerek", latin: "kucing ireng", jawa: "ꦏꦸꦕꦶꦁꦲꦶꦉꦁ", hint: "Panyigeg cecak (ꦁ), aksara ha kawiwitan wulu (ꦲꦶ), lan swara re nganggo pa cerek (ꦉ)." },
+        { id: "sd-7", topic: "Wignyan", latin: "gajah putih", jawa: "ꦒꦗꦃꦥꦸꦠꦶꦃ", hint: "Panyigeg wignyan (ꦃ) kanggé sigeg h." },
+        { id: "sd-8", topic: "Pasangan Dasar", latin: "anak gajah", jawa: "ꦲꦤꦏ꧀ꦒꦗꦃ", hint: "Sigeg ka ketemu ga nganggo pasangan ga (꧀ꦒ)." },
+        { id: "sd-9", topic: "Pepet & Wulu", latin: "sega pecel", jawa: "ꦱꦼꦒꦥꦼꦕꦼꦭ꧀", hint: "Sandhangan pepet (ꦼ) lan pangkon (꧀) ing pungkasaning ukara." },
+        { id: "sd-10", topic: "Taling & Layar", latin: "mangan saté", jawa: "ꦩꦔꦤ꧀ꦱꦠꦺ", hint: "Sigeg na ketemu sa nganggo pasangan sa (꧀ꦱ)." },
+        { id: "sd-11", topic: "Pasangan", latin: "tuku klapa", jawa: "ꦠꦸꦏꦸꦏ꧀ꦭꦥ", hint: "Pasangan la (꧀ꦭ) ing sangisoring aksara ka." },
+        { id: "sd-12", topic: "Wulu & Layar", latin: "bapak tindak", jawa: "ꦧꦥꦏ꧀ꦠꦶꦤ꧀ꦢꦏ꧀", hint: "Pasangan ta (꧀ꦠ) lan pasangan da (꧀ꦢ)." },
+        { id: "sd-13", topic: "Swara A", latin: "ibu masak", jawa: "ꦲꦶꦧꦸꦩꦱꦏ꧀", hint: "Tembung wiwitan swara i ditulis nganggo aksara ha wulu (ꦲꦶ)." },
+        { id: "sd-14", topic: "Sandhangan Swara", latin: "sekolah ésuk", jawa: "ꦱꦼꦏꦺꦴꦭꦃꦲꦺꦱꦸꦏ꧀", hint: "Wignyan ketemu ha taling (ꦃꦲꦺ) lan pangkon ing pungkasaning ukara." },
+        { id: "sd-15", topic: "Cakra", latin: "krama alus", jawa: "ꦏꦿꦩꦲꦭꦸꦱ꧀", hint: "Wyanjana cakra (ꦿ) kanggé seselan r." },
+        { id: "sd-16", topic: "Layar & Wulu", latin: "lari pagi", jawa: "ꦭꦫꦶꦥꦒꦶ", hint: "Sandhangan wulu (ꦶ) ing aksara ra lan ga." },
+        { id: "sd-17", topic: "Pepet & Cecak", latin: "wedang jaé", jawa: "ꦮꦼꦢꦁꦗꦲꦺ", hint: "Pepet (ꦼ), cecak (ꦁ), lan ha taling (ꦲꦺ)." },
+        { id: "sd-18", topic: "Pasangan Ba", latin: "sambel teri", jawa: "ꦱꦩ꧀ꦧꦼꦭ꧀ꦠꦼꦫꦶ", hint: "Pasangan ba (꧀ꦧ) lan pasangan ta (꧀ꦠ)." },
+        { id: "sd-19", topic: "Wignyan & Pepet", latin: "sawah jembar", jawa: "ꦱꦮꦃꦗꦼꦩ꧀ꦧꦂ", hint: "Wignyan (ꦃ), pasangan ba (꧀ꦧ), lan layar (ꦂ)." },
+        { id: "sd-20", topic: "Ukara Prasaja", latin: "aku sinau maca", jawa: "ꦲꦏꦸꦱꦶꦤꦲꦸꦩꦕ", hint: "Aksara ha (ꦲ) kanggé wiwitan swara a." }
+      ],
+      SMP: [
+        { id: "smp-1", topic: "Dwita -é", latin: "dalané bapaké", jawa: "ꦢꦭꦤ꧀ꦤꦺꦧꦥꦏ꧀ꦏꦺ", hint: "Tembung lingga sigeg entuk panambang -é ditulis rangkep (ꦢꦭꦤ꧀ꦤꦺ, ꦧꦥꦏ꧀ꦏꦺ)." },
+        { id: "smp-2", topic: "Dwita Wignyan", latin: "omahé simbah", jawa: "ꦲꦺꦴꦩꦃꦲꦺꦱꦶꦩ꧀ꦧꦃ", hint: "Omah + -é ditulis ꦲꦺꦴꦩꦃꦲꦺ (wignyan + ha taling)." },
+        { id: "smp-3", topic: "Dwita Layar", latin: "pasaré ramé", jawa: "ꦥꦱꦂꦫꦺꦫꦩꦺ", hint: "Pasar + -é ditulis ꦥꦱꦂꦫꦺ (layar + ra taling)." },
+        { id: "smp-4", topic: "Dwita Cecak", latin: "kembangé wangi", jawa: "ꦏꦼꦩ꧀ꦧꦁꦔꦺꦮꦔꦶ", hint: "Kembang + -é ditulis ꦏꦼꦩ꧀ꦧꦁꦔꦺ (cecak + nga taling)." },
+        { id: "smp-5", topic: "Dwita -aké", latin: "jupukaké buku", jawa: "ꦗꦸꦥꦸꦏ꧀ꦏꦏꦺꦧꦸꦏꦸ", hint: "Jupuk + -aké ditulis rangkep (ꦗꦸꦥꦸꦏ꧀ꦏꦏꦺ)." },
+        { id: "smp-6", topic: "Pa Cerek & Nga Lelet", latin: "regané lemah", jawa: "ꦉꦒꦤꦺꦊꦩꦃ", hint: "Swara re nganggo pa cerek (ꦉ) lan swara le nganggo nga lelet (ꦊ)." },
+        { id: "smp-7", topic: "Larangan Tumpuk Tiga", latin: "sampun klèntu", jawa: "ꦱꦩ꧀ꦥꦸꦤ꧀‌ꦏ꧀ꦭꦺꦤ꧀ꦠꦸ", hint: "Paugeran Sriwedari: ora kena pasangan tumpuk telu, pangkon ing sampun diputus (ꦱꦩ꧀ꦥꦸꦤ꧀‌ꦏ꧀ꦭꦺꦤ꧀ꦠꦸ)." },
+        { id: "smp-8", topic: "Dwita -an", latin: "ngaturaké panuwun", jawa: "ꦔꦠꦸꦂꦫꦏꦺꦥꦤꦸꦮꦸꦤ꧀", hint: "Atur + -aké ditulis ꦔꦠꦸꦂꦫꦏꦺ (layar + ra)." },
+        { id: "smp-9", topic: "Konsonan Da", latin: "ngunggahaké gendéra", jawa: "ꦔꦸꦁꦒꦃꦲꦏꦺꦒꦼꦤ꧀ꦢꦺꦫ", hint: "Wignyan + ha (ꦃꦲ) lan aksara da (ꦢ) taling." },
+        { id: "smp-10", topic: "Dwita -an & Taling", latin: "panganan énak", jawa: "ꦥꦔꦤ꧀ꦤꦤ꧀ꦲꦺꦤꦏ꧀", hint: "Pangan + -an ditulis rangkep (ꦥꦔꦤ꧀ꦤꦤ꧀), sigeg na ketemu ha taling (ꦤ꧀ꦲꦺ)." },
+        { id: "smp-11", topic: "Pa Cerek & Nga Lelet", latin: "reksa lemah", jawa: "ꦉꦏ꧀ꦱꦊꦩꦃ", hint: "Swara re nganggo pa cerek (ꦉ) lan swara le nganggo nga lelet (ꦊ)." },
+        { id: "smp-12", topic: "Pasangan Nya", latin: "kanca raket", jawa: "ꦏꦺꦴꦚ꧀ꦕꦫꦏꦼꦠ꧀", hint: "Sigeg na ketemu ca owah dadi nya + pasangan ca (ꦚ꧀ꦕ)." },
+        { id: "smp-13", topic: "Pengkal", latin: "kyaiku rawuh", jawa: "ꦏꦾꦲꦶꦏꦸꦫꦮꦸꦃ", hint: "Wyanjana pengkal (ꦾ) kanggé seselan y." },
+        { id: "smp-14", topic: "Keret", latin: "sregep sinau", jawa: "ꦱꦿꦼꦒꦼꦥ꧀ꦱꦶꦤꦲꦸ", hint: "Wyanjana cakra pepet (ꦱꦿꦼ) utawa keret." },
+        { id: "smp-15", topic: "Dwita -i", latin: "ngresiki kelas", jawa: "ꦔꦿꦼꦱꦶꦏ꧀ꦏꦶꦏꦼꦭꦱ꧀", hint: "Resik + -i ditulis rangkep (ꦔꦿꦼꦱꦶꦏ꧀ꦏꦶ)." },
+        { id: "smp-16", topic: "Pasangan Tha", latin: "kanthi bungah", jawa: "ꦏꦤ꧀ꦛꦶꦧꦸꦔꦃ", hint: "Pasangan tha (꧀ꦛ) wulu ing sangisoring na." },
+        { id: "smp-17", topic: "Pasangan Dha", latin: "kandha marang", jawa: "ꦏꦤ꧀ꦝꦩꦫꦁ", hint: "Pasangan dha (꧀ꦝ) ing sangisoring na." },
+        { id: "smp-18", topic: "Dwita -a", latin: "mlebua omah", jawa: "ꦩ꧀ꦊꦧꦸꦮꦲꦺꦴꦩꦃ", hint: "Mlebu + -a ditulis nganggo wa (ꦩ꧀ꦊꦧꦸꦮ)." },
+        { id: "smp-19", topic: "Pasangan Pa", latin: "tumpeng kuning", jawa: "ꦠꦸꦩ꧀ꦥꦼꦁꦏꦸꦤꦶꦁ", hint: "Pasangan pa (꧀ꦥ) pepet lan cecak (ꦁ)." },
+        { id: "smp-20", topic: "Ukara Pepak", latin: "tandurané subur makmur", jawa: "ꦠꦤ꧀ꦢꦸꦫꦤ꧀ꦤꦺꦱꦸꦧꦸꦂꦩꦏ꧀ꦩꦸꦂ", hint: "Tanduran + -é ditulis rangkep (ꦠꦤ꧀ꦢꦸꦫꦤ꧀ꦤꦺ)." }
+      ],
+      SMA: [
+        { id: "sma-1", topic: "Aksara Murda", latin: "Karaton Ngayugyakarta", jawa: "ꦑꦫꦠꦺꦴꦤ꧀ꦔꦪꦸꦒꦾꦏꦂꦠ", hint: "Aksara Murda Ka (ꦑ) ing wiwitan asma papan, Ngayugyakarta nganggo pengkal (ꦒꦾ)." },
+        { id: "sma-2", topic: "Aksara Murda", latin: "Prabu Brawijaya", jawa: "ꦦꦿꦧꦸꦨꦿꦮꦶꦗꦪ", hint: "Murda Pa (ꦦ) lan Murda Ba (ꦨ) nganggo cakra (ꦿ)." },
+        { id: "sma-3", topic: "Pada Adeg-adeg & Lungsi", latin: "Ibu saré, bapak maos.", jawa: "꧋ꦲꦶꦧꦸꦱꦫꦺ꧈ꦧꦥꦏ꧀ꦩꦲꦺꦴꦱ꧀꧉", hint: "Wiwitan ukara nganggo pada adeg-adeg (꧋), koma pada lingsa (꧈), titik pada lungsi (꧉)." },
+        { id: "sma-4", topic: "Aksara Swara", latin: "wulan Agustus", jawa: "ꦮꦸꦭꦤ꧀‌ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀", hint: "Aksara Swara A (ꦄ) ora kena dadi pasangan; sigeg na dipangku utuh (ꦤ꧀‌ꦄ)." },
+        { id: "sma-5", topic: "Aksara Rekan", latin: "zakat fitrah", jawa: "ꦗ꦳ꦏꦠ꧀ꦥ꦳ꦶꦠꦿꦃ", hint: "Aksara rekan za (ꦗ꦳) lan fa (ꦥ꦳) nganggo cecak telu." },
+        { id: "sma-6", topic: "Angka Jawa", latin: "taun 2026", jawa: "ꦠꦲꦸꦤ꧀꧇꧒꧐꧒꧖꧇", hint: "Angka Jawa diapit pada pangkat (꧇...꧇)." },
+        { id: "sma-7", topic: "Murda & Pasangan", latin: "Radèn Kartini", jawa: "ꦫꦢꦺꦤ꧀ꦑꦂꦠꦶꦤꦶ", hint: "Murda Ka (ꦑ) ing asma Kartini, sigeg na dipangku amarga Murda ora dadi pasangan." },
+        { id: "sma-8", topic: "Murda Papan", latin: "Kutha Wonosobo", jawa: "ꦑꦸꦛꦮꦤꦱꦧ", hint: "Murda Ka (ꦑ) ing Kutha, Wonosobo ditulis miturut wewaton aksara Jawa (ꦮꦤꦱꦧ)." },
+        { id: "sma-9", topic: "Aksara Rekan", latin: "khatib Jumat", jawa: "ꦏ꦳ꦠꦶꦧ꧀ꦗꦸꦩꦲꦠ꧀", hint: "Aksara rekan kha (ꦏ꦳) lan pasangan ja (꧀ꦗ)." },
+        { id: "sma-10", topic: "Murda Gelar", latin: "Gusti Pangéran", jawa: "ꦓꦸꦱ꧀ꦠꦶꦦꦔꦺꦫꦤ꧀", hint: "Murda Ga (ꦓ) lan Murda Pa (ꦦ)." },
+        { id: "sma-11", topic: "Murda Sastra", latin: "Serat Wedhatama", jawa: "ꦱꦼꦫꦠ꧀ꦮꦺꦣꦠꦩ", hint: "Konsonan dha (ꦣ) ing Wedhatama." },
+        { id: "sma-12", topic: "Aksara Swara É", latin: "benua Éropa", jawa: "ꦧꦼꦤꦸꦮꦌꦫꦺꦴꦥꦃ", hint: "Aksara Swara É (ꦌ) ing tembung manca Éropa lan dipungkasi wignyan (ꦃ)." },
+        { id: "sma-13", topic: "Angka & Wektu", latin: "jam 10 ésuk", jawa: "ꦗꦩ꧀꧇꧑꧐꧇ꦲꦺꦱꦸꦏ꧀", hint: "Angka 10 diapit pada pangkat (꧇꧑꧐꧇)." },
+        { id: "sma-14", topic: "Aksara Swara O", latin: "sasi Oktober", jawa: "ꦱꦱꦶꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ", hint: "Aksara Swara O (ꦎ) ing sasi Oktober." },
+        { id: "sma-15", topic: "Murda Sa & Ta", latin: "Sri Sultan", jawa: "ꦯꦿꦶꦯꦸꦭ꧀ꦡꦤ꧀", hint: "Murda Sa (ꦯ) cakra lan pasangan Murda Ta (꧀ꦡ)." },
+        { id: "sma-16", topic: "Aksara Swara U", latin: "Umar bin Khattab", jawa: "ꦈꦩꦂꦧꦶꦤ꧀ꦏ꦳ꦠ꧀ꦠꦧ꧀", hint: "Aksara Swara U (ꦈ) lan rekan kha (ꦏ꦳)." },
+        { id: "sma-17", topic: "Murda Na", latin: "Narendra", jawa: "ꦟꦫꦺꦤ꧀ꦢꦿ", hint: "Murda Na (ꦟ) lan pasangan da cakra (꧀ꦢꦿ)." },
+        { id: "sma-18", topic: "Aksara Swara I", latin: "India", jawa: "ꦆꦤ꧀ꦝꦶꦪ", hint: "Aksara Swara I (ꦆ) lan pasangan dha (꧀ꦝ)." },
+        { id: "sma-19", topic: "Murda Ba", latin: "Bupati Bantul", jawa: "ꦨꦸꦥꦠꦶꦨꦤ꧀ꦠꦸꦭ꧀", hint: "Murda Ba (ꦨ) ing tembung Bupati lan Bantul." },
+        { id: "sma-20", topic: "Angka & Mata Uang", latin: "Regané Rp. 5000", jawa: "ꦉꦒꦤꦺRp.5000", hint: "Regané nganggo pa cerek (ꦉ) lan Rp.5000 ditulis mirunggan tanpa spasi." }
+      ]
+    };
+
+    // =========================================================================
+    // 2. PEMETAAN PAPAN KETIK VIRTUAL RESMI SNI 9048:2021 (GAMBAR 13 & 14)
+    // =========================================================================
+    const SNI_VIRTUAL_11_ROWS = [
+      // Baris E (01 - 11)
+      [
+        { pos: "E01", normal: "꧇", normalSub: "pangkat", shift: "꧊", shiftSub: "adeg", name: "Pada Pangkat / Pada Adeg" },
+        { pos: "E02", normal: "꧑", normalSub: "1", shift: "ꦴ", shiftSub: "+ā", name: "Angka 1 / Tarung" },
+        { pos: "E03", normal: "꧒", normalSub: "2", shift: "ꧏ", shiftSub: "²", name: "Angka 2 / Pangrangkep" },
+        { pos: "E04", normal: "꧓", normalSub: "3", shift: "꧐", shiftSub: "windu", name: "Angka 3 / Pada Windu" },
+        { pos: "E05", normal: "꧔", normalSub: "4", shift: "꧕", shiftSub: "tirta", name: "Angka 4 / Pada Tirta" },
+        { pos: "E06", normal: "꧕", normalSub: "5", shift: "꧖", shiftSub: "isen", name: "Angka 5 / Isen-isen" },
+        { pos: "E07", normal: "꧖", normalSub: "6", shift: "꧁", shiftSub: "rerenggan", name: "Angka 6 / Rerenggan Kiri" },
+        { pos: "E08", normal: "꧗", normalSub: "7", shift: "꧂", shiftSub: "rerenggan", name: "Angka 7 / Rerenggan Kanan" },
+        { pos: "E09", normal: "꧘", normalSub: "8", shift: "꧃", shiftSub: "pamada", name: "Angka 8 / Pada Andhap" },
+        { pos: "E10", normal: "꧙", normalSub: "9", shift: "꧌", shiftSub: "(", name: "Angka 9 / Pada Piseleh" },
+        { pos: "E11", normal: "꧐", normalSub: "0", shift: "꧍", shiftSub: ")", name: "Angka 0 / Pada Piseleh Tutup" }
+      ],
+      // Baris D (01 - 11)
+      [
+        { pos: "D01", normal: "꧀", normalSub: "/mati", shift: "ꦐ", shiftSub: "qa", name: "Pangkon / Ka Sasak" },
+        { pos: "D02", normal: "ꦮ", normalSub: "wa", shift: "ꦻ", shiftSub: "+ai", name: "Wa / Dirga Mure" },
+        { pos: "D03", normal: "ꦺ", normalSub: "+é", shift: "ꦌ", shiftSub: "é", name: "Taling / Swara É" },
+        { pos: "D04", normal: "ꦫ", normalSub: "ra", shift: "ꦂ", shiftSub: "+ŕ", name: "Ra / Layar" },
+        { pos: "D05", normal: "ꦠ", normalSub: "ta", shift: "ꦡ", shiftSub: "tha", name: "Ta / Murda Ta" },
+        { pos: "D06", normal: "ꦪ", normalSub: "ya", shift: "ꦾ", shiftSub: "+ya", name: "Ya / Pengkal" },
+        { pos: "D07", normal: "ꦸ", normalSub: "+u", shift: "ꦈ", shiftSub: "u", name: "Suku / Swara U" },
+        { pos: "D08", normal: "ꦶ", normalSub: "+i", shift: "ꦆ", shiftSub: "i", name: "Wulu / Swara I" },
+        { pos: "D09", normal: "ꦺꦴ", normalSub: "+o", shift: "ꦎ", shiftSub: "o", name: "Taling Tarung / Swara O" },
+        { pos: "D10", normal: "ꦥ", normalSub: "pa", shift: "ꦦ", shiftSub: "pa", name: "Pa / Murda Pa" },
+        { type: "zwnj_zwj" }
+      ],
+      // Baris C (01 - 11)
+      [
+        { pos: "C01", normal: "ꦔ", normalSub: "nga", shift: "ꦄ", shiftSub: "a", name: "Nga / Swara A" },
+        { pos: "C02", normal: "ꦱ", normalSub: "sa", shift: "ꦯ", shiftSub: "śa", name: "Sa / Murda Sa" },
+        { pos: "C03", normal: "ꦢ", normalSub: "da", shift: "ꦣ", shiftSub: "dha", name: "Da / Dha" },
+        { pos: "C04", normal: "ꦉ", normalSub: "rĕ", shift: "ꦽ", shiftSub: "+rĕ", name: "Pa Cerek / Keret" },
+        { pos: "C05", normal: "ꦒ", normalSub: "ga", shift: "ꦓ", shiftSub: "gha", name: "Ga / Murda Ga" },
+        { pos: "C06", normal: "ꦲ", normalSub: "ha", shift: "ꦃ", shiftSub: "ḥa", name: "Ha / Wignyan" },
+        { pos: "C07", normal: "ꦗ", normalSub: "ja", shift: "ꦙ", shiftSub: "nya", name: "Ja / Ja Mahaprana" },
+        { pos: "C08", normal: "ꦏ", normalSub: "ka", shift: "ꦑ", shiftSub: "kha", name: "Ka / Murda Ka" },
+        { pos: "C09", normal: "ꦭ", normalSub: "la", shift: "ꦴ", shiftSub: "+ā", name: "La / Tarung" },
+        { pos: "C10", normal: "ꦝ", normalSub: "ḍa", shift: "ꦞ", shiftSub: "ḍha", name: "Dha / Dha Mahaprana" },
+        { pos: "C11", normal: "ꦛ", normalSub: "ṭa", shift: "ꦜ", shiftSub: "ṭha", name: "Tha / Tha Mahaprana" }
+      ],
+      // Baris B (01 - 11)
+      [
+        { pos: "B01", normal: "ꦚ", normalSub: "nya", shift: "ꦰ", shiftSub: "ṣa", name: "Nya / Sa Mahaprana" },
+        { pos: "B02", normal: "ꦼ", normalSub: "+ĕ", shift: "ꦬ", shiftSub: "ṟa", name: "Pepet / Ra Agung" },
+        { pos: "B03", normal: "ꦕ", normalSub: "ca", shift: "ꦖ", shiftSub: "ça", name: "Ca / Ca Mahaprana" },
+        { pos: "B04", normal: "ꦊ", normalSub: "lĕ", shift: "ꦋ", shiftSub: "lō", name: "Nga Lelet / Nga Lelet Raswadi" },
+        { pos: "B05", normal: "ꦧ", normalSub: "ba", shift: "ꦨ", shiftSub: "ḅa", name: "Ba / Murda Ba" },
+        { pos: "B06", normal: "ꦤ", normalSub: "na", shift: "ꦟ", shiftSub: "ña", name: "Na / Murda Na" },
+        { pos: "B07", normal: "ꦩ", normalSub: "ma", shift: "ꦍ", shiftSub: "ai", name: "Ma / Swara Ai" },
+        { pos: "B08", normal: "꧈", normalSub: ",", shift: "ꦹ", shiftSub: "+ū", name: "Pada Lingsa / Suku Mendut" },
+        { pos: "B09", normal: "꧉", normalSub: ".", shift: "ꦇ", shiftSub: "i (kawi)", name: "Pada Lungsi / Swara Ii" },
+        { pos: "B10", normal: "꧋", normalSub: "adeg", shift: "ꦷ", shiftSub: "ī", name: "Pada Adeg-adeg / Dirga Melik" },
+        { type: "backspace" }
+      ],
+      // Baris A (01 - 11)
+      [
+        { type: "shift" },
+        { type: "globe" },
+        { pos: "A03", normal: "꦳", normalSub: "cecak telu", shift: "ꦷ", shiftSub: "+ī", name: "Cecak Telu / Dirga Melik" },
+        { pos: "A04", normal: "ꦁ", normalSub: "+ng", shift: "ꦘ", shiftSub: "ja", name: "Cecak / Murda Nya" },
+        { type: "space" },
+        { pos: "A08", normal: "ꦿ", normalSub: "+ṛ", shift: "꧄", shiftSub: "madya", name: "Cakra / Pada Madya" },
+        { pos: "A09", normal: "ꦀ", normalSub: "+ṃ/+ng", shift: "꧅", shiftSub: "luhur", name: "Panyangga / Pada Luhur" },
+        { type: "enter" }
+      ]
+    ];
+
+    const CODE_TO_SNI_MAP = {
+      Backquote: { normal: "ꧏ", shift: "꧊" },
+      Digit1: { normal: "꧑", shift: "!" },
+      Digit2: { normal: "꧒", shift: "@" },
+      Digit3: { normal: "꧓", shift: "#" },
+      Digit4: { normal: "꧔", shift: "$" },
+      Digit5: { normal: "꧕", shift: "%" },
+      Digit6: { normal: "꧖", shift: "^" },
+      Digit7: { normal: "꧗", shift: "&" },
+      Digit8: { normal: "꧘", shift: "*" },
+      Digit9: { normal: "꧙", shift: "(" },
+      Digit0: { normal: "꧐", shift: ")" },
+      Minus: { normal: "꧋", shift: "꧊" },
+      Equal: { normal: "꧇", shift: "ꧏ" },
+      KeyQ: { normal: "꧀", shift: "ꦐ" },
+      KeyW: { normal: "ꦮ", shift: "ꦻ" },
+      KeyE: { normal: "ꦺ", shift: "ꦌ" },
+      KeyR: { normal: "ꦫ", shift: "ꦂ" },
+      KeyT: { normal: "ꦠ", shift: "ꦡ" },
+      KeyY: { normal: "ꦪ", shift: "ꦾ" },
+      KeyU: { normal: "ꦸ", shift: "ꦈ" },
+      KeyI: { normal: "ꦶ", shift: "ꦆ" },
+      KeyO: { normal: "ꦺꦴ", shift: "ꦎ" },
+      KeyP: { normal: "ꦥ", shift: "ꦦ" },
+      BracketLeft: { normal: "ꦹ", shift: "ꦇ" },
+      BracketRight: { normal: "ꦽ", shift: "ꦄ" },
+      Backslash: { normal: "ꦉ", shift: "ꦊ" },
+      KeyA: { normal: "ꦄ", shift: "ꦄ" },
+      KeyS: { normal: "ꦱ", shift: "ꦯ" },
+      KeyD: { normal: "ꦢ", shift: "ꦣ" },
+      KeyF: { normal: "ꦛ", shift: "ꦜ" },
+      KeyG: { normal: "ꦒ", shift: "ꦓ" },
+      KeyH: { normal: "ꦲ", shift: "ꦃ" },
+      KeyJ: { normal: "ꦗ", shift: "ꦙ" },
+      KeyK: { normal: "ꦏ", shift: "ꦑ" },
+      KeyL: { normal: "ꦭ", shift: "ꦋ" },
+      Semicolon: { normal: "ꦀ", shift: "꦳" },
+      Quote: { normal: "ꦴ", shift: "ꦵ" },
+      KeyZ: { normal: "ꦚ", shift: "ꦘ" },
+      KeyX: { normal: "ꦼ", shift: "ꦬ" },
+      KeyC: { normal: "ꦕ", shift: "ꦖ" },
+      KeyV: { normal: "ꦿ", shift: "ꦽ" },
+      KeyB: { normal: "ꦧ", shift: "ꦨ" },
+      KeyN: { normal: "ꦤ", shift: "ꦟ" },
+      KeyM: { normal: "ꦩ", shift: "ꦁ" },
+      Comma: { normal: "꧈", shift: "꧊" },
+      Period: { normal: "꧉", shift: "꧋" },
+      Slash: { normal: "꧇", shift: "?" }
+    };
+
+    // =========================================================================
+    // 3. STATE APLIKASI & PENYIMPANAN LOKAL
+    // =========================================================================
+    const appState = {
+      grade: "SD",
+      questionIndex: 0,
+      questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)),
+      kkm: 75,
+      scores: { SD: {}, SMP: {}, SMA: {} },
+      answers: { SD: {}, SMP: {}, SMA: {} },
+      studentName: "",
+      studentClass: "",
+      viewMode: "auto", // "auto" | "mobile" | "desktop"
+      shiftState: "off", // "off" | "once" | "lock"
+      physicalKeyboardSni: false,
+      teacherAuthenticated: false,
+      teacherFilterGrade: "SD",
+      editingQuestionId: null,
+      timerSeconds: 0,
+      timerRunning: false
+    };
+
+    let timerInterval = null;
+
+    const el = {
+      studentName: document.getElementById("studentName"),
+      studentClass: document.getElementById("studentClass"),
+      statPassed: document.getElementById("statPassed"),
+      statAvg: document.getElementById("statAvg"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      badgeGradeTopic: document.getElementById("badgeGradeTopic"),
+      badgeQuestionNumber: document.getElementById("badgeQuestionNumber"),
+      questionLatinText: document.getElementById("questionLatinText"),
+      btnPrevQuestion: document.getElementById("btnPrevQuestion"),
+      btnNextQuestion: document.getElementById("btnNextQuestion"),
+      kkmLabel: document.getElementById("kkmLabel"),
+      questionNumberGrid: document.getElementById("questionNumberGrid"),
+      jawaInput: document.getElementById("jawaInput"),
+      charCounter: document.getElementById("charCounter"),
+      btnClearInput: document.getElementById("btnClearInput"),
+      btnCheckAnswer: document.getElementById("btnCheckAnswer"),
+      btnInsertSpace: document.getElementById("btnInsertSpace"),
+      evaluationPanel: document.getElementById("evaluationPanel"),
+      evalStatusTitle: document.getElementById("evalStatusTitle"),
+      evalStatusDesc: document.getElementById("evalStatusDesc"),
+      evalScoreBadge: document.getElementById("evalScoreBadge"),
+      clusterComparison: document.getElementById("clusterComparison"),
+      referenceKeyText: document.getElementById("referenceKeyText"),
+      btnToggleShiftTop: document.getElementById("btnToggleShiftTop"),
+      shiftStateText: document.getElementById("shiftStateText"),
+      btnTogglePhysicalSni: document.getElementById("btnTogglePhysicalSni"),
+      physicalStateText: document.getElementById("physicalStateText"),
+      vkRows: document.getElementById("vkRows"),
+      toastBanner: document.getElementById("toastBanner")
+    };
+
+    // =========================================================================
+    // 4. UTILITAS NORMALISASI AKSARA JAWA & DETEKSI PERANGKAT
+    // =========================================================================
+    function detectIsMobileDevice() {
+      const vw = Math.min(window.innerWidth || 1024, document.documentElement.clientWidth || 1024);
+      return vw <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    }
+
+    function applyViewMode() {
+      const isMobile = appState.viewMode === "mobile" || (appState.viewMode === "auto" && detectIsMobileDevice());
+      document.body.classList.toggle("mobile-mode", isMobile);
+      if (el.jawaInput) {
+        if (isMobile) {
+          el.jawaInput.setAttribute("inputmode", "none");
+        } else {
+          el.jawaInput.removeAttribute("inputmode");
+        }
+      }
+
+      document.querySelectorAll(".view-mode-btn").forEach((btn) => {
+        const mode = btn.getAttribute("data-view");
+        const active = appState.viewMode === mode;
+        btn.className = `view-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active ? "bg-pink-600 text-white shadow-xs" : "text-pink-800 hover:bg-pink-200/70"
+        }`;
+      });
+    }
+
+    // Mengunci aturan default:
+    // 1. pangkon (\uA9C0) diikuti Aksara Swara (ꦄ ꦆ ꦈ ꦌ ꦎ dsb.) wajib disisipi ZWNJ (\u200C)
+    // 2. Menghindari pasangan tumpuk tiga (aksara + pangkon + aksara + pangkon + aksara) sesuai Paugeran Sriwedari
+    //    serta menormalkan ZWJ (\u200D) setelah pangkon menjadi pemutus ligatur ZWNJ (\u200C) agar Nyk Ngayogyan New menampilkan pangkon utuh.
+    function applySwaraZwjRule(str) {
+      if (!str) return "";
+      // Samakan pangkon + ZWJ (\u200D) menjadi pangkon + ZWNJ (\u200C) agar pemutusan pasangan konsisten di Nyk Ngayogyan New
+      let res = str.replace(/\uA9C0[\u200C\u200D]+/g, "\uA9C0\u200C");
+      // Pastikan pangkon + Aksara Swara selalu memiliki pemutus pasangan
+      res = res.replace(/\uA9C0(?=[\uA984-\uA98E])/g, "\uA9C0\u200C");
+      // Cegah pasangan tumpuk tiga otomatis: pola (Consonant + Pangkon + Consonant + Pangkon + Consonant/Wyanjana)
+      // Sisipkan pemutus pada pangkon pertama bila diikuti gugus pasangan lagi (misal: ꦤ꧀ꦏ꧀ꦭ -> ꦤ꧀‌ꦏ꧀ꦭ)
+      res = res.replace(/([\uA98F-\uA9B2]\uA9C0)(?=[\uA98F-\uA9B2]\uA9C0[\uA98F-\uA9B2\uA9BE\uA9BF])/g, "$1\u200C");
+      return res;
+    }
+
+    function normalizeSniSequence(str) {
+      if (!str) return "";
+      // Cegah duplikasi sandhangan swara beruntun akibat input ganda (misal: ꦺꦴꦺꦴ -> ꦺꦴ)
+      return str.replace(/(\uA9BA\uA9B4){2,}/g, "\uA9BA\uA9B4");
+    }
+
+    function normalizeForScoring(str) {
+      return applySwaraZwjRule(normalizeSniSequence(str || ""))
+        .replace(/[\u200B\u200C\u200D\uFEFF]/g, "")
+        .replace(/\s+/g, "")
+        .trim();
+    }
+
+    function formatDisplayGlyph(ch) {
+      if (!ch) return "";
+      // Tampilkan lingkaran titik (◌) untuk sandhangan / tanda baca menggantung
+      if (/^[\uA980-\uA983\uA9B3-\uA9C0]/.test(ch)) {
+        return "\u25CC" + ch;
+      }
+      return ch;
+    }
+
+    // Memecah string Aksara Jawa menjadi gugus aksara (klaster suku kata)
+    function splitJavaneseClusters(text) {
+      const clean = normalizeForScoring(text);
+      if (!clean) return [];
+      const clusters = [];
+      let current = "";
+      for (const ch of clean) {
+        const cp = ch.codePointAt(0);
+        const isCombiningOrSandhangan =
+          (cp >= 0xa980 && cp <= 0xa983) || // panyangga, cecak, layar, wignyan
+          (cp >= 0xa9b3 && cp <= 0xa9c0);   // cecak telu, tarung, wulu, suku, taling, pepet, pengkal, cakra, keret, pangkon
+        if (current && isCombiningOrSandhangan) {
+          current += ch;
+        } else {
+          if (current) clusters.push(current);
+          current = ch;
+        }
+      }
+      if (current) clusters.push(current);
+      return clusters;
+    }
+
+    function showToast(msg) {
+      el.toastBanner.textContent = msg;
+      el.toastBanner.classList.remove("hidden");
+      clearTimeout(el.toastBanner._hideTimer);
+      el.toastBanner._hideTimer = setTimeout(() => {
+        el.toastBanner.classList.add("hidden");
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 5. PENYIMPANAN STATE & PENGELOLAAN SOAL
+    // =========================================================================
+    function saveState() {
+      try {
+        const payload = {
+          grade: appState.grade,
+          questionIndex: appState.questionIndex,
+          questions: appState.questions,
+          kkm: appState.kkm,
+          scores: appState.scores,
+          answers: appState.answers,
+          studentName: appState.studentName,
+          studentClass: appState.studentClass,
+          viewMode: appState.viewMode,
+          physicalKeyboardSni: appState.physicalKeyboardSni
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        console.warn("Gagal menyimpan ke localStorage:", e);
+      }
+    }
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const oldKey of LEGACY_STORAGE_KEYS) {
+            const legacyRaw = localStorage.getItem(oldKey);
+            if (legacyRaw) {
+              raw = legacyRaw;
+              localStorage.setItem(STORAGE_KEY, legacyRaw);
+              break;
+            }
+          }
+        }
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.grade) appState.grade = parsed.grade;
+        if (typeof parsed.questionIndex === "number") appState.questionIndex = parsed.questionIndex;
+        if (parsed.questions && parsed.questions.SD && parsed.questions.SMP && parsed.questions.SMA) {
+          appState.questions = parsed.questions;
+          // Selaraskan perbaikan Paugeran Sriwedari pada soal bawaan SD-6 (kucing ireng -> pa cerek ꦉ)
+          const sd6 = appState.questions.SD.find((q) => q.id === "sd-6");
+          if (sd6 && sd6.latin === "kucing ireng" && sd6.jawa === "ꦏꦸꦕꦶꦁꦲꦶꦫꦼꦁ") {
+            sd6.jawa = "ꦏꦸꦕꦶꦁꦲꦶꦉꦁ";
+            sd6.topic = "Cecak & Pa Cerek";
+            sd6.hint = "Panyigeg cecak (ꦁ), aksara ha kawiwitan wulu (ꦲꦶ), lan swara re nganggo pa cerek (ꦉ).";
+          }
+          const smp9 = appState.questions.SMP.find((q) => q.id === "smp-9");
+          if (smp9 && smp9.latin === "ngunggahaké gendéra" && smp9.jawa === "ꦔꦸꦁꦒꦃꦲꦏꦺꦒꦼꦤ꧀ꦣꦺꦫ") {
+            smp9.jawa = "ꦔꦸꦁꦒꦃꦲꦏꦺꦒꦼꦤ꧀ꦢꦺꦫ";
+            smp9.topic = "Konsonan Da";
+            smp9.hint = "Wignyan + ha (ꦃꦲ) lan aksara da (ꦢ) taling.";
+          }
+          const smp10 = appState.questions.SMP.find((q) => q.id === "smp-10");
+          if (smp10 && smp10.latin === "panganan énak") {
+            smp10.jawa = "ꦥꦔꦤ꧀ꦤꦤ꧀ꦲꦺꦤꦏ꧀";
+            smp10.topic = "Dwita -an & Taling";
+            smp10.hint = "Pangan + -an ditulis rangkep (ꦥꦔꦤ꧀ꦤꦤ꧀), sigeg na ketemu ha taling (ꦤ꧀ꦲꦺ).";
+          }
+          const smp12 = appState.questions.SMP.find((q) => q.id === "smp-12");
+          if (smp12 && smp12.latin === "kanca raket") {
+            smp12.jawa = "ꦏꦺꦴꦚ꧀ꦕꦫꦏꦼꦠ꧀";
+          }
+          const sma12 = appState.questions.SMA.find((q) => q.id === "sma-12");
+          if (sma12 && sma12.latin === "benua Éropa") {
+            sma12.jawa = "ꦧꦼꦤꦸꦮꦌꦫꦺꦴꦥꦃ";
+          }
+          const sma15 = appState.questions.SMA.find((q) => q.id === "sma-15");
+          if (sma15 && sma15.latin === "Sri Sultan") {
+            sma15.jawa = "ꦯꦿꦶꦯꦸꦭ꧀ꦡꦤ꧀";
+          }
+          const sma18 = appState.questions.SMA.find((q) => q.id === "sma-18");
+          if (sma18 && (sma18.latin === "nagara India" || sma18.latin === "India")) {
+            sma18.latin = "India";
+            sma18.jawa = "ꦆꦤ꧀ꦝꦶꦪ";
+          }
+        }
+        if (typeof parsed.kkm === "number") appState.kkm = parsed.kkm;
+        if (parsed.scores) appState.scores = parsed.scores;
+        if (parsed.answers) appState.answers = parsed.answers;
+        if (parsed.studentName) appState.studentName = parsed.studentName;
+        if (parsed.studentClass) appState.studentClass = parsed.studentClass;
+        if (parsed.viewMode) appState.viewMode = parsed.viewMode;
+        if (typeof parsed.physicalKeyboardSni === "boolean") {
+          appState.physicalKeyboardSni = parsed.physicalKeyboardSni;
+        }
+      } catch (e) {
+        console.warn("Gagal memuat state:", e);
+      }
+    }
+
+    function getGradeQuestions(grade = appState.grade) {
+      return appState.questions[grade] || [];
+    }
+
+    function getCurrentQuestion() {
+      const list = getGradeQuestions();
+      if (!list.length) return null;
+      if (appState.questionIndex >= list.length) appState.questionIndex = 0;
+      return list[appState.questionIndex];
+    }
+
+    function isQuestionPassed(grade, questionId) {
+      const sc = appState.scores[grade]?.[questionId];
+      return typeof sc === "number" && sc >= appState.kkm;
+    }
+
+    function ensureTimerStarted() {
+      if (appState.timerRunning) return;
+      appState.timerRunning = true;
+      timerInterval = setInterval(() => {
+        appState.timerSeconds += 1;
+        const m = String(Math.floor(appState.timerSeconds / 60)).padStart(2, "0");
+        const s = String(appState.timerSeconds % 60).padStart(2, "0");
+        el.timerDisplay.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 6. EVALUASI & PENILAIAN JAWABAN AKSARA JAWA
+    // =========================================================================
+    function evaluateCurrentAnswer() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      const userRaw = applySwaraZwjRule(normalizeSniSequence(el.jawaInput.value));
+      el.jawaInput.value = userRaw;
+
+      const targetClusters = splitJavaneseClusters(q.jawa);
+      const userClusters = splitJavaneseClusters(userRaw);
+
+      if (userClusters.length === 0) {
+        showToast("Silakan ketik jawaban Aksara Jawa terlebih dahulu.");
+        return;
+      }
+
+      const maxLen = Math.max(targetClusters.length, userClusters.length);
+      let matchCount = 0;
+      const comparisonItems = [];
+
+      for (let i = 0; i < maxLen; i++) {
+        const exp = targetClusters[i] || "";
+        const got = userClusters[i] || "";
+        const isMatch = exp !== "" && exp === got;
+        if (isMatch) matchCount++;
+        comparisonItems.push({ exp, got, isMatch });
+      }
+
+      const score = maxLen > 0 ? Math.round((matchCount / maxLen) * 100) : 0;
+      const passed = score >= appState.kkm;
+
+      if (!appState.scores[appState.grade]) appState.scores[appState.grade] = {};
+      if (!appState.answers[appState.grade]) appState.answers[appState.grade] = {};
+
+      appState.scores[appState.grade][q.id] = score;
+      appState.answers[appState.grade][q.id] = userRaw;
+      saveState();
+
+      // Render panel hasil
+      el.evaluationPanel.classList.remove(
+        "hidden",
+        "bg-emerald-50",
+        "border-emerald-300",
+        "text-emerald-950",
+        "bg-amber-50",
+        "border-amber-300",
+        "text-amber-950"
+      );
+
+      if (passed) {
+        el.evaluationPanel.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-950");
+        el.evalStatusTitle.textContent = "Lulus KKM — Penulisan Aksara Jawa Tepat!";
+        el.evalStatusDesc.textContent = `${matchCount} dari ${maxLen} gugus aksara sesuai Paugeran Sriwedari.`;
+        el.evalScoreBadge.className = "px-4 py-2 rounded-xl text-lg font-black bg-emerald-600 text-white shadow-xs";
+      } else {
+        el.evaluationPanel.classList.add("bg-amber-50", "border-amber-300", "text-amber-950");
+        el.evalStatusTitle.textContent = "Belum Mencapai KKM — Periksa Kembali Sandhangan / Pasangan";
+        el.evalStatusDesc.textContent = `${matchCount} dari ${maxLen} gugus aksara sesuai. Bandingkan tiap gugus di bawah ini.`;
+        el.evalScoreBadge.className = "px-4 py-2 rounded-xl text-lg font-black bg-amber-500 text-white shadow-xs";
+      }
+
+      el.evalScoreBadge.textContent = `${score}%`;
+      el.referenceKeyText.textContent = applySwaraZwjRule(q.jawa);
+
+      el.clusterComparison.innerHTML = "";
+      comparisonItems.forEach((item) => {
+        const chip = document.createElement("div");
+        chip.className = `px-2.5 py-1.5 rounded-xl border text-center min-w-[3.2rem] ${
+          item.isMatch
+            ? "bg-emerald-100/80 border-emerald-300 text-emerald-950"
+            : "bg-rose-100/80 border-rose-300 text-rose-950"
+        }`;
+        chip.innerHTML = `
+          <div class="font-jawa text-xl leading-snug">${item.got || "—"}</div>
+          <div class="text-[10px] font-bold opacity-80">${item.isMatch ? "Cocok" : "Kunci: <span class='font-jawa text-sm'>" + (item.exp || "∅") + "</span>"}</div>
+        `;
+        el.clusterComparison.appendChild(chip);
+      });
+
+      renderWorkspace();
+    }
+
+    // =========================================================================
+    // 7. RENDER WORKSPACE & PAPAN KETIK VIRTUAL SNI 9048:2021
+    // =========================================================================
+    function updateCharCounter() {
+      const len = Array.from(el.jawaInput.value).length;
+      el.charCounter.textContent = `${len} karakter`;
+    }
+
+    function renderWorkspace() {
+      el.studentName.value = appState.studentName;
+      el.studentClass.value = appState.studentClass;
+      el.kkmLabel.textContent = appState.kkm;
+
+      // Tab jenjang
+      document.querySelectorAll(".grade-tab").forEach((btn) => {
+        const g = btn.getAttribute("data-grade");
+        const active = g === appState.grade;
+        btn.className = `grade-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition ${
+          active ? "bg-pink-600 text-white shadow-xs" : "text-pink-800 hover:bg-pink-200/70"
+        }`;
+      });
+
+      const list = getGradeQuestions();
+      const q = getCurrentQuestion();
+
+      // Hitung statistik jenjang aktif
+      let passedCount = 0;
+      let totalScore = 0;
+      let answeredCount = 0;
+      list.forEach((item) => {
+        const sc = appState.scores[appState.grade]?.[item.id];
+        if (typeof sc === "number") {
+          answeredCount++;
+          totalScore += sc;
+          if (sc >= appState.kkm) passedCount++;
+        }
+      });
+
+      el.statPassed.textContent = `${passedCount} / ${list.length}`;
+      const avg = answeredCount > 0 ? Math.round(totalScore / answeredCount) : 0;
+      el.statAvg.textContent = `${avg}%`;
+
+      if (q) {
+        el.badgeGradeTopic.textContent = `${appState.grade} • ${q.topic}`;
+        el.badgeQuestionNumber.textContent = `Soal ${appState.questionIndex + 1} dari ${list.length}`;
+        el.questionLatinText.textContent = q.latin;
+
+        const savedAnswer = appState.answers[appState.grade]?.[q.id] || "";
+        el.jawaInput.value = applySwaraZwjRule(savedAnswer);
+        updateCharCounter();
+      }
+
+      // Render grid nomor soal
+      el.questionNumberGrid.innerHTML = "";
+      list.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isCurrent = idx === appState.questionIndex;
+        const sc = appState.scores[appState.grade]?.[item.id];
+        const passed = typeof sc === "number" && sc >= appState.kkm;
+        const attempted = typeof sc === "number" && !passed;
+
+        let colorCls = "bg-pink-50 border-pink-200 text-pink-800 hover:bg-pink-100";
+        if (passed) {
+          colorCls = "bg-emerald-500 border-emerald-600 text-white";
+        } else if (attempted) {
+          colorCls = "bg-amber-400 border-amber-500 text-amber-950";
+        }
+
+        if (isCurrent) {
+          colorCls += " ring-2 ring-pink-600 ring-offset-1";
+        }
+
+        btn.className = `py-2 rounded-xl border text-xs font-extrabold transition ${colorCls}`;
+        btn.textContent = idx + 1;
+        btn.addEventListener("click", () => {
+          appState.questionIndex = idx;
+          el.evaluationPanel.classList.add("hidden");
+          saveState();
+          renderWorkspace();
+        });
+        el.questionNumberGrid.appendChild(btn);
+      });
+    }
+
+    function cycleShiftState(forceLock = false) {
+      if (forceLock) {
+        appState.shiftState = appState.shiftState === "lock" ? "off" : "lock";
+      } else {
+        if (appState.shiftState === "off") appState.shiftState = "once";
+        else if (appState.shiftState === "once") appState.shiftState = "lock";
+        else appState.shiftState = "off";
+      }
+      renderVirtualKeyboard();
+    }
+
+    function renderVirtualKeyboard() {
+      const shiftOn = appState.shiftState !== "off";
+      el.shiftStateText.textContent =
+        appState.shiftState === "lock" ? "LEVEL 2 (LOCK)" : appState.shiftState === "once" ? "LEVEL 2 (1x)" : "LEVEL 1";
+      el.physicalStateText.textContent = appState.physicalKeyboardSni ? "QWERTY → SNI" : "NATIV / NATAKSARA";
+
+      el.vkRows.innerHTML = "";
+
+      SNI_VIRTUAL_11_ROWS.forEach((row) => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "vk-row";
+
+        row.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vk-key";
+
+          if (item.type === "shift") {
+            if (appState.shiftState === "once") btn.classList.add("key-shift-active");
+            if (appState.shiftState === "lock") btn.classList.add("key-shift-lock");
+            btn.title = "A01: Beralih Level 1 / Level 2 (Klik 2x: Lock)";
+            btn.innerHTML = `<span class="vk-action-label">&#8679;<br><small style="font-size:0.55rem;">${
+              appState.shiftState === "lock" ? "L2*" : appState.shiftState === "once" ? "L2" : "L1"
+            }</small></span>`;
+            btn.addEventListener("click", () => cycleShiftState(false));
+            btn.addEventListener("dblclick", (e) => {
+              e.preventDefault();
+              cycleShiftState(true);
+            });
+            rowDiv.appendChild(btn);
+            return;
+          }
+
+          if (item.type === "globe") {
+            btn.classList.add("key-special-text");
+            btn.title = "A02: Beralih Level 1 (Gambar 13) / Level 2 (Gambar 14)";
+            btn.innerHTML = `<span class="vk-action-label" style="font-size:0.95rem;">&#127760;</span>`;
+            btn.addEventListener("click", () => {
+              appState.shiftState = appState.shiftState === "off" ? "lock" : "off";
+              renderVirtualKeyboard();
+            });
+            rowDiv.appendChild(btn);
+            return;
+          }
+
+          if (item.type === "zwnj_zwj") {
+            btn.classList.add("key-special-text");
+            const label = shiftOn ? "ZWJ" : "ZWNJ";
+            const charToInsert = shiftOn ? "\u200D" : "\u200C";
+            btn.title = shiftOn
+              ? "D11 (Level 2): Sisipkan Zero Width Joiner (ZWJ)"
+              : "D11 (Level 1): Sisipkan Zero Width Non-Joiner (ZWNJ) pemutus pasangan";
+            btn.innerHTML = `<span class="vk-action-label" style="font-size:0.64rem;font-weight:800;">${label}</span>`;
+            btn.addEventListener("click", () => {
+              insertAtCursor(el.jawaInput, charToInsert);
+              showToast(`${label} disisipkan.`);
+            });
+            rowDiv.appendChild(btn);
+            return;
+          }
+
+          if (item.type === "space") {
+            btn.classList.add("key-space");
+            btn.title = "A05–A07: Spasi";
+            btn.innerHTML = `<span class="vk-action-label" style="font-size:0.75rem;color:#7c4d63;">spasi</span>`;
+            btn.addEventListener("click", () => insertAtCursor(el.jawaInput, " "));
+            rowDiv.appendChild(btn);
+            return;
+          }
+
+          if (item.type === "enter") {
+            btn.classList.add("key-enter");
+            btn.title = "A10–A11: Periksa & Nilai Jawaban";
+            btn.innerHTML = `<span class="vk-action-label" style="font-size:0.95rem;">&#8629;</span>`;
+            btn.addEventListener("click", evaluateCurrentAnswer);
+            rowDiv.appendChild(btn);
+            return;
+          }
+
+          if (item.type === "backspace") {
+            btn.classList.add("key-special-text");
+            btn.title = "B11: Hapus satu karakter terakhir";
+            btn.innerHTML = `<span class="vk-action-label" style="font-size:0.95rem;">&#9003;</span>`;
+            btn.addEventListener("click", () => {
+              const chars = Array.from(el.jawaInput.value);
+              chars.pop();
+              el.jawaInput.value = chars.join("");
+              if (!detectIsMobileDevice() && appState.viewMode !== "mobile") {
+                el.jawaInput.focus();
+              }
+              updateCharCounter();
+            });
+            rowDiv.appendChild(btn);
+            return;
+          }
+
+          if (shiftOn) {
+            btn.classList.add("shift-view");
+          }
+
+          const activeChar = shiftOn ? item.shift : item.normal;
+          const activeSub = shiftOn ? item.shiftSub : item.normalSub;
+          btn.title = `[${item.pos}] ${item.name}`;
+
+          const mainSpan = document.createElement("span");
+          mainSpan.className = "vk-main-glyph";
+          mainSpan.style.marginTop = "0";
+          mainSpan.textContent = formatDisplayGlyph(activeChar);
+
+          const subSpan = document.createElement("span");
+          subSpan.style.fontSize = "0.56rem";
+          subSpan.style.lineHeight = "1";
+          subSpan.style.color = shiftOn ? "#be185d" : "#7c4d63";
+          subSpan.style.fontWeight = "600";
+          subSpan.textContent = activeSub || "";
+
+          btn.appendChild(mainSpan);
+          btn.appendChild(subSpan);
+
+          btn.addEventListener("click", () => {
+            insertAtCursor(el.jawaInput, activeChar);
+            if (appState.shiftState === "once") {
+              appState.shiftState = "off";
+              renderVirtualKeyboard();
+            }
+          });
+
+          rowDiv.appendChild(btn);
+        });
+
+        el.vkRows.appendChild(rowDiv);
+      });
+    }
+
+    function insertAtCursor(textarea, text) {
+      if (text && text.length > 0) {
+        ensureTimerStarted();
+      }
+      const start = textarea.selectionStart ?? textarea.value.length;
+      const end = textarea.selectionEnd ?? textarea.value.length;
+      const before = textarea.value.substring(0, start);
+      const after = textarea.value.substring(end);
+
+      // Jika sebelum kursor ada pangkon (\uA9C0) dan karakter berikutnya Aksara Swara (ꦄ ꦆ ꦈ ꦌ ꦎ),
+      // sisipkan ZWNJ (\u200C) otomatis agar font Nyk Ngayogyan tidak merendernya sebagai pasangan.
+      let prefixZwj = "";
+      if (before.endsWith("\uA9C0") && /^[\uA984-\uA98E]/.test(text)) {
+        prefixZwj = "\u200C";
+      }
+
+      const rawCombined = before + prefixZwj + text + after;
+      const finalValue = applySwaraZwjRule(normalizeSniSequence(rawCombined));
+      const deltaLen = finalValue.length - rawCombined.length;
+      const newPos = Math.max(0, start + prefixZwj.length + text.length + deltaLen);
+
+      textarea.value = finalValue;
+      const isMobileActive = appState.viewMode === "mobile" || (appState.viewMode === "auto" && detectIsMobileDevice());
+      if (!isMobileActive) {
+        textarea.focus();
+      }
+      textarea.setSelectionRange(newPos, newPos);
+      updateCharCounter();
+    }
+
+    // =========================================================================
+    // 8. MODAL REKAP SKOR & MODE GURU (EDIT / TAMBAH SOAL)
+    // =========================================================================
+    function renderRecapModal() {
+      const container = document.getElementById("recapBody");
+      const name = appState.studentName.trim() || "Peserta Tanpa Nama";
+      const cls = appState.studentClass.trim() || "-";
+
+      let html = `
+        <div class="bg-pink-50 rounded-2xl p-4 border border-pink-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold uppercase text-pink-600">Identitas Peserta</div>
+            <div class="text-base font-extrabold text-pink-950">${name} <span class="text-xs font-semibold text-pink-700">(Kelas: ${cls})</span></div>
+          </div>
+          <div class="text-xs font-bold text-pink-800 bg-white px-3 py-1.5 rounded-xl border border-pink-200">
+            KKM Berlaku: ${appState.kkm}%
+          </div>
+        </div>
+      `;
+
+      ["SD", "SMP", "SMA"].forEach((g) => {
+        const list = getGradeQuestions(g);
+        let passed = 0;
+        let sum = 0;
+        let count = 0;
+        list.forEach((q) => {
+          const sc = appState.scores[g]?.[q.id];
+          if (typeof sc === "number") {
+            count++;
+            sum += sc;
+            if (sc >= appState.kkm) passed++;
+          }
+        });
+        const avg = count > 0 ? Math.round(sum / count) : 0;
+
+        html += `
+          <div class="border border-pink-200 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm text-pink-900">Jenjang ${g}</span>
+              <span class="text-xs font-bold text-pink-700">Lulus: ${passed}/${list.length} &bull; Rata-rata: ${avg}%</span>
+            </div>
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+              ${list
+                .map((q, i) => {
+                  const sc = appState.scores[g]?.[q.id];
+                  const label = typeof sc === "number" ? `${sc}%` : "-";
+                  const clsBadge =
+                    typeof sc === "number"
+                      ? sc >= appState.kkm
+                        ? "bg-emerald-100 text-emerald-900 border-emerald-300"
+                        : "bg-amber-100 text-amber-900 border-amber-300"
+                      : "bg-pink-50 text-pink-400 border-pink-200";
+                  return `<div class="p-1.5 rounded-lg border text-center ${clsBadge}">
+                    <div class="text-[10px] font-bold">#${i + 1}</div>
+                    <div class="text-xs font-extrabold">${label}</div>
+                  </div>`;
+                })
+                .join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openPinAuthModal() {
+      if (appState.teacherAuthenticated) {
+        openTeacherModal();
+        return;
+      }
+      document.getElementById("teacherPinInput").value = "";
+      document.getElementById("pinErrorMsg").classList.add("hidden");
+      document.getElementById("modalPinAuth").classList.remove("hidden");
+      setTimeout(() => document.getElementById("teacherPinInput").focus(), 50);
+    }
+
+    function openTeacherModal() {
+      appState.teacherFilterGrade = appState.grade;
+      document.getElementById("teacherKkmInput").value = appState.kkm;
+      resetTeacherQuestionForm();
+      renderTeacherModal();
+      document.getElementById("modalTeacher").classList.remove("hidden");
+    }
+
+    function resetTeacherQuestionForm() {
+      appState.editingQuestionId = null;
+      document.getElementById("teacherFormTitle").textContent = "Tambah Soal Baru";
+      document.getElementById("btnSaveQuestionForm").textContent = "Simpan Soal Baru";
+      document.getElementById("btnCancelEditQuestion").classList.add("hidden");
+      document.getElementById("teacherGradeSelect").value = appState.teacherFilterGrade;
+      document.getElementById("teacherTopicInput").value = "";
+      document.getElementById("teacherLatinInput").value = "";
+      document.getElementById("teacherJawaInput").value = "";
+      document.getElementById("teacherHintInput").value = "";
+    }
+
+    function startEditQuestion(grade, questionId) {
+      const list = getGradeQuestions(grade);
+      const q = list.find((item) => item.id === questionId);
+      if (!q) return;
+
+      appState.editingQuestionId = questionId;
+      document.getElementById("teacherFormTitle").textContent = `Edit Soal (${grade})`;
+      document.getElementById("btnSaveQuestionForm").textContent = "Simpan Perubahan Soal";
+      document.getElementById("btnCancelEditQuestion").classList.remove("hidden");
+
+      document.getElementById("teacherGradeSelect").value = grade;
+      document.getElementById("teacherTopicInput").value = q.topic || "";
+      document.getElementById("teacherLatinInput").value = q.latin || "";
+      document.getElementById("teacherJawaInput").value = applySwaraZwjRule(q.jawa || "");
+      document.getElementById("teacherHintInput").value = q.hint || "";
+      document.getElementById("teacherLatinInput").focus();
+    }
+
+    function renderTeacherModal() {
+      document.querySelectorAll(".teacher-filter-btn").forEach((btn) => {
+        const g = btn.getAttribute("data-teacher-filter");
+        const active = g === appState.teacherFilterGrade;
+        btn.className = `teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold transition ${
+          active ? "bg-pink-600 text-white" : "text-pink-800 hover:bg-pink-200/70"
+        }`;
+      });
+
+      const listEl = document.getElementById("teacherQuestionList");
+      const list = getGradeQuestions(appState.teacherFilterGrade);
+      listEl.innerHTML = "";
+
+      list.forEach((q, idx) => {
+        const row = document.createElement("div");
+        row.className = "p-3 bg-white hover:bg-pink-50/50 flex flex-wrap items-center justify-between gap-3";
+        row.innerHTML = `
+          <div class="space-y-0.5 flex-1 min-w-[200px]">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-pink-100 text-pink-800 text-[11px] font-extrabold">#${idx + 1}</span>
+              <span class="text-xs font-bold text-pink-700">${q.topic}</span>
+            </div>
+            <div class="text-sm font-bold text-pink-950">${q.latin}</div>
+            <div class="font-jawa text-xl text-pink-900">${applySwaraZwjRule(q.jawa)}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" class="btn-edit-q px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold transition">
+              Edit
+            </button>
+            <button type="button" class="btn-del-q px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold transition">
+              Hapus
+            </button>
+          </div>
+        `;
+        row.querySelector(".btn-edit-q").addEventListener("click", () => startEditQuestion(appState.teacherFilterGrade, q.id));
+        row.querySelector(".btn-del-q").addEventListener("click", () => {
+          if (list.length <= 1) {
+            showToast("Minimal harus tersisa 1 soal pada jenjang ini.");
+            return;
+          }
+          appState.questions[appState.teacherFilterGrade] = list.filter((item) => item.id !== q.id);
+          saveState();
+          renderTeacherModal();
+          renderWorkspace();
+          showToast("Soal berhasil dihapus.");
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS & INISIALISASI
+    // =========================================================================
+    function bindEvents() {
+      // Pemilih mode tampilan HP / Desktop / Otomatis
+      document.querySelectorAll(".view-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.viewMode = btn.getAttribute("data-view");
+          applyViewMode();
+          saveState();
+          showToast(`Mode tampilan: ${btn.textContent.trim()}`);
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (appState.viewMode === "auto") {
+          applyViewMode();
+        }
+      });
+
+      // Tab jenjang SD / SMP / SMA
+      document.querySelectorAll(".grade-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.grade = btn.getAttribute("data-grade");
+          appState.questionIndex = 0;
+          el.evaluationPanel.classList.add("hidden");
+          saveState();
+          renderWorkspace();
+        });
+      });
+
+      // Identitas siswa
+      el.studentName.addEventListener("input", (e) => {
+        appState.studentName = e.target.value;
+        saveState();
+      });
+      el.studentClass.addEventListener("input", (e) => {
+        appState.studentClass = e.target.value;
+        saveState();
+      });
+
+      // Navigasi soal
+      el.btnPrevQuestion.addEventListener("click", () => {
+        const list = getGradeQuestions();
+        if (!list.length) return;
+        appState.questionIndex = (appState.questionIndex - 1 + list.length) % list.length;
+        el.evaluationPanel.classList.add("hidden");
+        saveState();
+        renderWorkspace();
+      });
+
+      el.btnNextQuestion.addEventListener("click", () => {
+        const list = getGradeQuestions();
+        if (!list.length) return;
+        appState.questionIndex = (appState.questionIndex + 1) % list.length;
+        el.evaluationPanel.classList.add("hidden");
+        saveState();
+        renderWorkspace();
+      });
+
+      // Input textarea jawaban (SNI 9048:2021 + Nataksara + Auto ZWNJ Swara)
+      el.jawaInput.addEventListener("keydown", (e) => {
+        if (!appState.physicalKeyboardSni) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const mapping = CODE_TO_SNI_MAP[e.code];
+        if (mapping) {
+          e.preventDefault();
+          const ch = e.shiftKey ? mapping.shift : mapping.normal;
+          insertAtCursor(el.jawaInput, ch);
+        }
+      });
+
+      el.jawaInput.addEventListener("input", () => {
+        ensureTimerStarted();
+        const curPos = el.jawaInput.selectionStart ?? el.jawaInput.value.length;
+        const normalized = applySwaraZwjRule(normalizeSniSequence(el.jawaInput.value));
+        if (el.jawaInput.value !== normalized) {
+          const diff = normalized.length - el.jawaInput.value.length;
+          el.jawaInput.value = normalized;
+          const nextPos = Math.max(0, curPos + diff);
+          el.jawaInput.setSelectionRange(nextPos, nextPos);
+        }
+        updateCharCounter();
+      });
+
+      el.btnClearInput.addEventListener("click", () => {
+        el.jawaInput.value = "";
+        el.evaluationPanel.classList.add("hidden");
+        updateCharCounter();
+      });
+
+      document.getElementById("btnInsertZwj").addEventListener("click", () => {
+        const val = el.jawaInput.value;
+        const pos = el.jawaInput.selectionStart ?? val.length;
+        const before = val.slice(0, pos);
+        if (before.endsWith("\uA9C0")) {
+          insertAtCursor(el.jawaInput, "\u200D");
+        } else {
+          insertAtCursor(el.jawaInput, "\uA9C0\u200D");
+        }
+        showToast("Pemutus pasangan (pangkon + ZWJ/ZWNJ) disisipkan.");
+      });
+
+      el.btnInsertSpace.addEventListener("click", () => {
+        insertAtCursor(el.jawaInput, " ");
+      });
+
+      el.btnCheckAnswer.addEventListener("click", evaluateCurrentAnswer);
+
+      // Kontrol papan ketik virtual
+      el.btnToggleShiftTop.addEventListener("click", () => cycleShiftState(false));
+      el.btnTogglePhysicalSni.addEventListener("click", () => {
+        appState.physicalKeyboardSni = !appState.physicalKeyboardSni;
+        saveState();
+        renderVirtualKeyboard();
+        showToast(
+          appState.physicalKeyboardSni
+            ? "Mode Keyboard Fisik: QWERTY → SNI aktif"
+            : "Mode Keyboard Fisik: NATIV / NATAKSARA aktif"
+        );
+      });
+
+      // Modal buttons
+      document.getElementById("btnOpenGuide").addEventListener("click", () => {
+        document.getElementById("modalGuide").classList.remove("hidden");
+      });
+
+      document.getElementById("btnOpenRecap").addEventListener("click", () => {
+        renderRecapModal();
+        document.getElementById("modalRecap").classList.remove("hidden");
+      });
+
+      document.getElementById("btnOpenTeacher").addEventListener("click", openPinAuthModal);
+
+      document.getElementById("btnVerifyPin").addEventListener("click", () => {
+        const val = document.getElementById("teacherPinInput").value.trim();
+        if (val === TEACHER_PASSCODE) {
+          appState.teacherAuthenticated = true;
+          document.getElementById("modalPinAuth").classList.add("hidden");
+          openTeacherModal();
+        } else {
+          document.getElementById("pinErrorMsg").classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("teacherPinInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          document.getElementById("btnVerifyPin").click();
+        }
+      });
+
+      document.getElementById("btnLockTeacherSession").addEventListener("click", () => {
+        appState.teacherAuthenticated = false;
+        document.getElementById("modalTeacher").classList.add("hidden");
+        showToast("Sesi Mode Guru dikunci kembali.");
+      });
+
+      // Simpan KKM & Reset Bank Soal
+      document.getElementById("btnSaveKkm").addEventListener("click", () => {
+        const num = parseInt(document.getElementById("teacherKkmInput").value, 10);
+        if (isNaN(num) || num < 1 || num > 100) {
+          showToast("Masukkan nilai KKM antara 1 hingga 100.");
+          return;
+        }
+        appState.kkm = num;
+        saveState();
+        renderWorkspace();
+        showToast(`KKM diperbarui menjadi ${num}%.`);
+      });
+
+      document.getElementById("btnResetDefaultQuestions").addEventListener("click", () => {
+        appState.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+        appState.questionIndex = 0;
+        saveState();
+        renderTeacherModal();
+        renderWorkspace();
+        showToast("20 soal bawaan untuk semua jenjang berhasil dipulihkan.");
+      });
+
+      document.getElementById("btnCopyLockedCode").addEventListener("click", () => {
+        const snapshot = JSON.stringify(appState.questions, null, 2);
+        const temp = document.createElement("textarea");
+        temp.value = snapshot;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("Data bank soal terkunci berhasil disalin ke clipboard.");
+      });
+
+      document.getElementById("btnExportBankJson").addEventListener("click", () => {
+        const dataStr = JSON.stringify({ kkm: appState.kkm, questions: appState.questions }, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "bank-soal-gladhen-aksara-jawa.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup bank soal berhasil diunduh.");
+      });
+
+      document.getElementById("inputImportBankJson").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed.questions && parsed.questions.SD && parsed.questions.SMP && parsed.questions.SMA) {
+              appState.questions = parsed.questions;
+              if (typeof parsed.kkm === "number") appState.kkm = parsed.kkm;
+              saveState();
+              renderTeacherModal();
+              renderWorkspace();
+              showToast("Bank soal berhasil dimuat dari file backup.");
+            } else {
+              showToast("Format file JSON tidak valid.");
+            }
+          } catch (err) {
+            showToast("Gagal membaca file backup JSON.");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      // Input Kunci Jawaban di Mode Guru mendukung SNI & ZWNJ Swara otomatis
+      const teacherJawaEl = document.getElementById("teacherJawaInput");
+      teacherJawaEl.addEventListener("keydown", (e) => {
+        if (!appState.physicalKeyboardSni) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const mapping = CODE_TO_SNI_MAP[e.code];
+        if (mapping) {
+          e.preventDefault();
+          const ch = e.shiftKey ? mapping.shift : mapping.normal;
+          insertAtCursor(teacherJawaEl, ch);
+        }
+      });
+
+      teacherJawaEl.addEventListener("input", () => {
+        teacherJawaEl.value = applySwaraZwjRule(normalizeSniSequence(teacherJawaEl.value));
+      });
+
+      document.getElementById("btnCancelEditQuestion").addEventListener("click", resetTeacherQuestionForm);
+
+      document.getElementById("btnSaveQuestionForm").addEventListener("click", () => {
+        const targetGrade = document.getElementById("teacherGradeSelect").value;
+        const topic = document.getElementById("teacherTopicInput").value.trim() || "Latihan Aksara";
+        const latin = document.getElementById("teacherLatinInput").value.trim();
+        const jawa = applySwaraZwjRule(normalizeSniSequence(document.getElementById("teacherJawaInput").value.trim()));
+        const hint = document.getElementById("teacherHintInput").value.trim() || "Perhatikan sandhangan lan pasangan.";
+
+        if (!latin || !jawa) {
+          showToast("Soal Teks Latin dan Kunci Jawaban Aksara Jawa wajib diisi.");
+          return;
+        }
+
+        if (appState.editingQuestionId) {
+          // Hapus dari jenjang lama bila jenjang berubah
+          ["SD", "SMP", "SMA"].forEach((g) => {
+            const idx = appState.questions[g].findIndex((item) => item.id === appState.editingQuestionId);
+            if (idx !== -1) {
+              if (g === targetGrade) {
+                appState.questions[g][idx] = { id: appState.editingQuestionId, topic, latin, jawa, hint };
+              } else {
+                appState.questions[g].splice(idx, 1);
+                appState.questions[targetGrade].push({ id: appState.editingQuestionId, topic, latin, jawa, hint });
+              }
+            }
+          });
+          showToast("Perubahan soal berhasil disimpan.");
+        } else {
+          const newId = `${targetGrade.toLowerCase()}-${Date.now()}`;
+          appState.questions[targetGrade].push({ id: newId, topic, latin, jawa, hint });
+          showToast("Soal baru berhasil ditambahkan.");
+        }
+
+        appState.teacherFilterGrade = targetGrade;
+        resetTeacherQuestionForm();
+        saveState();
+        renderTeacherModal();
+        renderWorkspace();
+      });
+
+      // Penutup seluruh modal
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-close-modal");
+          document.getElementById(id).classList.add("hidden");
+        });
+      });
+    }
+
+    function initApp() {
+      try {
+        loadState();
+      } catch (e) {
+        console.warn(e);
+      }
+      applyViewMode();
+      renderVirtualKeyboard();
+      renderWorkspace();
+      bindEvents();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
