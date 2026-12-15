@@ -1353,24 +1353,34 @@
             </button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnExportDeployHtml" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-700 text-xs font-extrabold shadow-xs transition" title="Unduh file HTML lengkap dengan soal & KKM terbaru untuk langsung diunggah ke hosting online">
+              🚀 Unduh HTML Siap Online
+            </button>
             <button type="button" id="btnCopyLockedCode" class="px-3.5 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 border border-pink-300 text-xs font-bold transition" title="Salin susunan soal saat ini untuk dikunci di kode sumber">
-              Salin Data Soal Terkunci
+              Salin JSON Soal
             </button>
             <button type="button" id="btnExportBankJson" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold transition">
-              Unduh Backup Soal (JSON)
+              Unduh Backup (JSON)
             </button>
             <label class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold transition cursor-pointer">
-              Muat Backup Soal
+              Muat Backup
               <input type="file" id="inputImportBankJson" accept=".json" class="hidden" />
             </label>
             <button type="button" id="btnResetDefaultQuestions" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 text-xs font-bold transition">
-              Pulihkan 20 Soal Bawaan
+              Pulihkan Soal Bawaan
             </button>
           </div>
         </div>
 
+        <!-- Panduan Singkat Deploy Online -->
+        <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl px-3.5 py-2.5 text-[11px] sm:text-xs text-indigo-950 flex flex-wrap items-center justify-between gap-2">
+          <span>
+            <strong>Tips Mode Online:</strong> Setelah selesai menambah/mengedit soal, klik <strong>Unduh HTML Siap Online</strong> lalu unggah file tersebut ke server/hosting (GitHub Pages, Netlify, cPanel, dll.) agar seluruh siswa otomatis menerima bank soal &amp; KKM terbaru.
+          </span>
+        </div>
+
         <!-- Form Tambah / Edit Soal -->
-        <div class="bg-white rounded-2xl border border-pink-200 p-4 space-y-3">
+        <div id="teacherEditorCard" class="bg-white rounded-2xl border-2 border-pink-200 p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 id="teacherFormTitle" class="text-sm font-extrabold text-pink-900">Tambah Soal Baru</h3>
             <button type="button" id="btnCancelEditQuestion" class="hidden text-xs font-bold text-rose-600 hover:underline">Batal Edit</button>
@@ -1397,13 +1407,39 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-pink-800 mb-1">Kunci Jawaban Aksara Jawa (Unicode)</label>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-pink-800">Kunci Jawaban Aksara Jawa (Unicode)</label>
+                <div class="flex items-center gap-1">
+                  <button type="button" id="btnTeacherToggleMiniKb" class="px-2 py-0.5 rounded-md bg-pink-100 text-pink-800 text-[11px] font-bold hover:bg-pink-200">
+                    ⌨️ Papan Ketik Jawa
+                  </button>
+                  <button type="button" id="btnTeacherInsertZwnj" class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold hover:bg-amber-200" title="Sisipkan pemutus pasangan (ZWNJ)">
+                    <span class="font-jawa">꧀</span>+ZWNJ
+                  </button>
+                </div>
+              </div>
               <input id="teacherJawaInput" type="text" placeholder="Contoh: ꦩꦔꦤ꧀ꦱꦼꦒ" class="font-jawa w-full px-3 py-2 rounded-xl border border-pink-300 text-xl" />
             </div>
             <div>
               <label class="block text-xs font-bold text-pink-800 mb-1">Catatan Kaidah Paugeran</label>
               <input id="teacherHintInput" type="text" placeholder="Penjelasan singkat aturan..." class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm" />
             </div>
+          </div>
+
+          <!-- Papan Ketik Mini Aksara Jawa untuk Admin Mode Guru -->
+          <div id="teacherMiniKeyboard" class="bg-pink-50/90 border border-pink-200 rounded-xl p-2.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-pink-800">
+              <span>Klik karakter untuk menyisipkan ke Kunci Jawaban Aksara Jawa:</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="btnTeacherMiniShift" class="px-2.5 py-1 rounded-lg bg-white border border-pink-300 text-pink-900 font-bold">
+                  Level 1 (Nglegena &amp; Sandhangan)
+                </button>
+                <button type="button" id="btnTeacherMiniBackspace" class="px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-rose-800 font-bold">
+                  ⌫ Hapus
+                </button>
+              </div>
+            </div>
+            <div id="teacherMiniKbKeys" class="flex flex-wrap gap-1"></div>
           </div>
 
           <div class="flex justify-end">
@@ -1416,11 +1452,17 @@
         <!-- Daftar Soal Per Jenjang -->
         <div class="space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-extrabold text-pink-900">Daftar Bank Soal</h3>
-            <div class="inline-flex bg-pink-100 p-1 rounded-xl border border-pink-300">
-              <button type="button" data-teacher-filter="SD" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SD</button>
-              <button type="button" data-teacher-filter="SMP" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMP</button>
-              <button type="button" data-teacher-filter="SMA" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMA</button>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-extrabold text-pink-900">Daftar Bank Soal</h3>
+              <span id="teacherQuestionCountBadge" class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-800 text-[11px] font-bold">20 soal</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="teacherSearchInput" type="text" placeholder="Cari soal / topik..." class="px-3 py-1.5 rounded-xl border border-pink-300 text-xs w-44 sm:w-56" />
+              <div class="inline-flex bg-pink-100 p-1 rounded-xl border border-pink-300">
+                <button type="button" data-teacher-filter="SD" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SD</button>
+                <button type="button" data-teacher-filter="SMP" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMP</button>
+                <button type="button" data-teacher-filter="SMA" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMA</button>
+              </div>
             </div>
           </div>
           <div id="teacherQuestionList" class="border border-pink-200 rounded-2xl overflow-hidden divide-y divide-pink-100"></div>
@@ -1440,6 +1482,7 @@
     // aturan Paugeran Sriwedari, dan tampilan HP/Desktop dikunci pada baseline ini.
     const LOCKED_BASELINE_VERSION = "2026.12.14-locked-v1";
     const STORAGE_KEY = "gladhen_aksara_jawa_bank_v1";
+    const DEFAULT_KKM = 75;
     const LEGACY_STORAGE_KEYS = [
       "gladhen_aksara_jawa_v9",
       "gladhen_aksara_jawa_v8",
@@ -1456,194 +1499,194 @@
     const DEFAULT_QUESTIONS = {
       SD: [
         { id: "sd-1", topic: "Nglegena & Suku", latin: "maca buku", jawa: "ꦩꦕꦧꦸꦏꦸ", hint: "Aksara nglegena lan sandhangan swara suku (ꦸ)." },
-        { id: "sd-2", topic: "Taling", latin: "saté lélé", jawa: "ꦱꦠꦺꦭꦺꦭꦺ", hint: "Sandhangan swara taling (ꦺ) kanggé swara é." },
-        { id: "sd-3", topic: "Taling Tarung", latin: "tuku soto", jawa: "ꦠꦸꦏꦸꦱꦺꦴꦠꦺꦴ", hint: "Sandhangan swara taling tarung (ꦺꦴ) kanggé swara o." },
-        { id: "sd-4", topic: "Wulu & Wignyan", latin: "siji loro telu", jawa: "ꦱꦶꦗꦶꦭꦺꦴꦫꦺꦴꦠꦼꦭꦸ", hint: "Sandhangan wulu (ꦶ), taling tarung (ꦺꦴ), lan pepet (ꦼ)." },
-        { id: "sd-5", topic: "Layar", latin: "pasar gedhé", jawa: "ꦥꦱꦂꦒꦼꦣꦺ", hint: "Panyigeg layar (ꦂ) kanggé sigeg r lan aksara dha (ꦣ)." },
-        { id: "sd-6", topic: "Cecak & Pa Cerek", latin: "kucing ireng", jawa: "ꦏꦸꦕꦶꦁꦲꦶꦉꦁ", hint: "Panyigeg cecak (ꦁ), aksara ha kawiwitan wulu (ꦲꦶ), lan swara re nganggo pa cerek (ꦉ)." },
-        { id: "sd-7", topic: "Wignyan", latin: "gajah putih", jawa: "ꦒꦗꦃꦥꦸꦠꦶꦃ", hint: "Panyigeg wignyan (ꦃ) kanggé sigeg h." },
-        { id: "sd-8", topic: "Pasangan Dasar", latin: "anak gajah", jawa: "ꦲꦤꦏ꧀ꦒꦗꦃ", hint: "Sigeg ka ketemu ga nganggo pasangan ga (꧀ꦒ)." },
-        { id: "sd-9", topic: "Pepet & Wulu", latin: "sega pecel", jawa: "ꦱꦼꦒꦥꦼꦕꦼꦭ꧀", hint: "Sandhangan pepet (ꦼ) lan pangkon (꧀) ing pungkasaning ukara." },
-        { id: "sd-10", topic: "Taling & Layar", latin: "mangan saté", jawa: "ꦩꦔꦤ꧀ꦱꦠꦺ", hint: "Sigeg na ketemu sa nganggo pasangan sa (꧀ꦱ)." },
-        { id: "sd-11", topic: "Pasangan", latin: "tuku klapa", jawa: "ꦠꦸꦏꦸꦏ꧀ꦭꦥ", hint: "Pasangan la (꧀ꦭ) ing sangisoring aksara ka." },
-        { id: "sd-12", topic: "Wulu & Layar", latin: "bapak tindak", jawa: "ꦧꦥꦏ꧀ꦠꦶꦤ꧀ꦢꦏ꧀", hint: "Pasangan ta (꧀ꦠ) lan pasangan da (꧀ꦢ)." },
-        { id: "sd-13", topic: "Swara A", latin: "ibu masak", jawa: "ꦲꦶꦧꦸꦩꦱꦏ꧀", hint: "Tembung wiwitan swara i ditulis nganggo aksara ha wulu (ꦲꦶ)." },
-        { id: "sd-14", topic: "Sandhangan Swara", latin: "sekolah ésuk", jawa: "ꦱꦼꦏꦺꦴꦭꦃꦲꦺꦱꦸꦏ꧀", hint: "Wignyan ketemu ha taling (ꦃꦲꦺ) lan pangkon ing pungkasaning ukara." },
-        { id: "sd-15", topic: "Cakra", latin: "krama alus", jawa: "ꦏꦿꦩꦲꦭꦸꦱ꧀", hint: "Wyanjana cakra (ꦿ) kanggé seselan r." },
-        { id: "sd-16", topic: "Layar & Wulu", latin: "lari pagi", jawa: "ꦭꦫꦶꦥꦒꦶ", hint: "Sandhangan wulu (ꦶ) ing aksara ra lan ga." },
-        { id: "sd-17", topic: "Pepet & Cecak", latin: "wedang jaé", jawa: "ꦮꦼꦢꦁꦗꦲꦺ", hint: "Pepet (ꦼ), cecak (ꦁ), lan ha taling (ꦲꦺ)." },
-        { id: "sd-18", topic: "Pasangan Ba", latin: "sambel teri", jawa: "ꦱꦩ꧀ꦧꦼꦭ꧀ꦠꦼꦫꦶ", hint: "Pasangan ba (꧀ꦧ) lan pasangan ta (꧀ꦠ)." },
-        { id: "sd-19", topic: "Wignyan & Pepet", latin: "sawah jembar", jawa: "ꦱꦮꦃꦗꦼꦩ꧀ꦧꦂ", hint: "Wignyan (ꦃ), pasangan ba (꧀ꦧ), lan layar (ꦂ)." },
-        { id: "sd-20", topic: "Ukara Prasaja", latin: "aku sinau maca", jawa: "ꦲꦏꦸꦱꦶꦤꦲꦸꦩꦕ", hint: "Aksara ha (ꦲ) kanggé wiwitan swara a." }
+        { id: "sd-2", topic: "Wulu & Taling", latin: "tuku sété", jawa: "ꦠꦸꦏꦸꦱꦺꦠꦺ", hint: "Sandhangan suku (ꦸ) lan taling (ꦺ)." },
+        { id: "sd-3", topic: "Taling Tarung", latin: "soto babat", jawa: "ꦱꦺꦴꦠꦺꦴꦧꦧꦠ꧀", hint: "Sandhangan taling tarung (ꦺꦴ) lan pangkon (꧀)." },
+        { id: "sd-4", topic: "Pepet & Layar", latin: "segar bener", jawa: "ꦱꦼꦒꦂꦧꦼꦤꦼꦂ", hint: "Sandhangan pepet (ꦼ) lan layar (ꦂ)." },
+        { id: "sd-5", topic: "Cecak & Wignyan", latin: "sawah padhang", jawa: "ꦱꦮꦃꦥꦝꦁ", hint: "Wignyan (ꦃ) kanggo sigeg h lan cecak (ꦁ) kanggo sigeg ng." },
+        { id: "sd-6", topic: "Pa Cerek", latin: "kucing ireng", jawa: "ꦏꦸꦕꦶꦁꦲꦶꦉꦁ", hint: "Swara re ditulis nganggo pa cerek (ꦉ)." },
+        { id: "sd-7", topic: "Nga Lelet", latin: "lemah teles", jawa: "ꦊꦩꦃꦠꦼꦊꦱ꧀", hint: "Swara le ditulis nganggo nga lelet (ꦊ)." },
+        { id: "sd-8", topic: "Pasangan Ga", latin: "anak gajah", jawa: "ꦲꦤꦏ꧀ꦒꦗꦃ", hint: "Sigeg k ketemu g nganggo pasangan ga (꧀ꦒ)." },
+        { id: "sd-9", topic: "Pasangan Sa", latin: "mangan sega", jawa: "ꦩꦔꦤ꧀ꦱꦼꦒ", hint: "Sigeg n ketemu s nganggo pasangan sa (꧀ꦱ)." },
+        { id: "sd-10", topic: "Pasangan Ba", latin: "iwak bandeng", jawa: "ꦲꦶꦮꦏ꧀ꦧꦤ꧀ꦢꦼꦁ", hint: "Pasangan ba (꧀ꦧ) lan pasangan da (꧀ꦢ)." },
+        { id: "sd-11", topic: "Cakra", latin: "krama inggil", jawa: "ꦏꦿꦩꦲꦶꦁꦒꦶꦭ꧀", hint: "Sandhangan wyanjana cakra (ꦿ)." },
+        { id: "sd-12", topic: "Keret", latin: "sregep sinau", jawa: "ꦱꦽꦒꦼꦥ꧀ꦱꦶꦤꦲꦸ", hint: "Swara re ing klaster nganggo keret (ꦽ)." },
+        { id: "sd-13", topic: "Pengkal", latin: "kyaiku", jawa: "ꦏꦾꦲꦶꦏꦸ", hint: "Sandhangan wyanjana pengkal (ꦾ)." },
+        { id: "sd-14", topic: "Pasangan Ca", latin: "panca sila", jawa: "ꦥꦚ꧀ꦕꦱꦶꦭ", hint: "Sigeg n ketemu c dadi ny + pasangan ca (ꦚ꧀ꦕ)." },
+        { id: "sd-15", topic: "Pasangan Ja", latin: "kanca jawa", jawa: "ꦏꦺꦴꦚ꧀ꦕꦗꦮ", hint: "Sigeg n ketemu j dadi ny + pasangan ja (ꦚ꧀ꦗ)." },
+        { id: "sd-16", topic: "Pasangan Ta", latin: "bapak tindak", jawa: "ꦧꦥꦏ꧀ꦠꦶꦤ꧀ꦢꦏ꧀", hint: "Pasangan ta (꧀ꦠ) lan pasangan da (꧀ꦢ)." },
+        { id: "sd-17", topic: "Pasangan Pa", latin: "mangan pelem", jawa: "ꦩꦔꦤ꧀ꦥꦼꦊꦩ꧀", hint: "Pasangan pa (꧀ꦥ) lan nga lelet (ꦊ)." },
+        { id: "sd-18", topic: "Pasangan La", latin: "wulan lima", jawa: "ꦮꦸꦭꦤ꧀ꦭꦶꦩ", hint: "Pasangan la (꧀ꦭ)." },
+        { id: "sd-19", topic: "Pasangan Wa", latin: "saben wengi", jawa: "ꦱꦧꦼꦤ꧀ꦮꦼꦔꦶ", hint: "Pasangan wa (꧀ꦮ)." },
+        { id: "sd-20", topic: "Pasangan Ma", latin: "anak manis", jawa: "ꦲꦤꦏ꧀ꦩꦤꦶꦱ꧀", hint: "Pasangan ma (꧀ꦩ) lan pangkon ing pungkasan." }
       ],
       SMP: [
-        { id: "smp-1", topic: "Dwita -é", latin: "dalané bapaké", jawa: "ꦢꦭꦤ꧀ꦤꦺꦧꦥꦏ꧀ꦏꦺ", hint: "Tembung lingga sigeg entuk panambang -é ditulis rangkep (ꦢꦭꦤ꧀ꦤꦺ, ꦧꦥꦏ꧀ꦏꦺ)." },
-        { id: "smp-2", topic: "Dwita Wignyan", latin: "omahé simbah", jawa: "ꦲꦺꦴꦩꦃꦲꦺꦱꦶꦩ꧀ꦧꦃ", hint: "Omah + -é ditulis ꦲꦺꦴꦩꦃꦲꦺ (wignyan + ha taling)." },
-        { id: "smp-3", topic: "Dwita Layar", latin: "pasaré ramé", jawa: "ꦥꦱꦂꦫꦺꦫꦩꦺ", hint: "Pasar + -é ditulis ꦥꦱꦂꦫꦺ (layar + ra taling)." },
-        { id: "smp-4", topic: "Dwita Cecak", latin: "kembangé wangi", jawa: "ꦏꦼꦩ꧀ꦧꦁꦔꦺꦮꦔꦶ", hint: "Kembang + -é ditulis ꦏꦼꦩ꧀ꦧꦁꦔꦺ (cecak + nga taling)." },
-        { id: "smp-5", topic: "Dwita -aké", latin: "jupukaké buku", jawa: "ꦗꦸꦥꦸꦏ꧀ꦏꦏꦺꦧꦸꦏꦸ", hint: "Jupuk + -aké ditulis rangkep (ꦗꦸꦥꦸꦏ꧀ꦏꦏꦺ)." },
-        { id: "smp-6", topic: "Pa Cerek & Nga Lelet", latin: "regané lemah", jawa: "ꦉꦒꦤꦺꦊꦩꦃ", hint: "Swara re nganggo pa cerek (ꦉ) lan swara le nganggo nga lelet (ꦊ)." },
-        { id: "smp-7", topic: "Larangan Tumpuk Tiga", latin: "sampun klèntu", jawa: "ꦱꦩ꧀ꦥꦸꦤ꧀‌ꦏ꧀ꦭꦺꦤ꧀ꦠꦸ", hint: "Paugeran Sriwedari: ora kena pasangan tumpuk telu, pangkon ing sampun diputus (ꦱꦩ꧀ꦥꦸꦤ꧀‌ꦏ꧀ꦭꦺꦤ꧀ꦠꦸ)." },
-        { id: "smp-8", topic: "Dwita -an", latin: "ngaturaké panuwun", jawa: "ꦔꦠꦸꦂꦫꦏꦺꦥꦤꦸꦮꦸꦤ꧀", hint: "Atur + -aké ditulis ꦔꦠꦸꦂꦫꦏꦺ (layar + ra)." },
-        { id: "smp-9", topic: "Konsonan Da", latin: "ngunggahaké gendéra", jawa: "ꦔꦸꦁꦒꦃꦲꦏꦺꦒꦼꦤ꧀ꦢꦺꦫ", hint: "Wignyan + ha (ꦃꦲ) lan aksara da (ꦢ) taling." },
-        { id: "smp-10", topic: "Dwita -an & Taling", latin: "panganan énak", jawa: "ꦥꦔꦤ꧀ꦤꦤ꧀ꦲꦺꦤꦏ꧀", hint: "Pangan + -an ditulis rangkep (ꦥꦔꦤ꧀ꦤꦤ꧀), sigeg na ketemu ha taling (ꦤ꧀ꦲꦺ)." },
-        { id: "smp-11", topic: "Pa Cerek & Nga Lelet", latin: "reksa lemah", jawa: "ꦉꦏ꧀ꦱꦊꦩꦃ", hint: "Swara re nganggo pa cerek (ꦉ) lan swara le nganggo nga lelet (ꦊ)." },
-        { id: "smp-12", topic: "Pasangan Nya", latin: "kanca raket", jawa: "ꦏꦺꦴꦚ꧀ꦕꦫꦏꦼꦠ꧀", hint: "Sigeg na ketemu ca owah dadi nya + pasangan ca (ꦚ꧀ꦕ)." },
-        { id: "smp-13", topic: "Pengkal", latin: "kyaiku rawuh", jawa: "ꦏꦾꦲꦶꦏꦸꦫꦮꦸꦃ", hint: "Wyanjana pengkal (ꦾ) kanggé seselan y." },
-        { id: "smp-14", topic: "Keret", latin: "sregep sinau", jawa: "ꦱꦿꦼꦒꦼꦥ꧀ꦱꦶꦤꦲꦸ", hint: "Wyanjana cakra pepet (ꦱꦿꦼ) utawa keret." },
-        { id: "smp-15", topic: "Dwita -i", latin: "ngresiki kelas", jawa: "ꦔꦿꦼꦱꦶꦏ꧀ꦏꦶꦏꦼꦭꦱ꧀", hint: "Resik + -i ditulis rangkep (ꦔꦿꦼꦱꦶꦏ꧀ꦏꦶ)." },
-        { id: "smp-16", topic: "Pasangan Tha", latin: "kanthi bungah", jawa: "ꦏꦤ꧀ꦛꦶꦧꦸꦔꦃ", hint: "Pasangan tha (꧀ꦛ) wulu ing sangisoring na." },
-        { id: "smp-17", topic: "Pasangan Dha", latin: "kandha marang", jawa: "ꦏꦤ꧀ꦝꦩꦫꦁ", hint: "Pasangan dha (꧀ꦝ) ing sangisoring na." },
-        { id: "smp-18", topic: "Dwita -a", latin: "mlebua omah", jawa: "ꦩ꧀ꦊꦧꦸꦮꦲꦺꦴꦩꦃ", hint: "Mlebu + -a ditulis nganggo wa (ꦩ꧀ꦊꦧꦸꦮ)." },
-        { id: "smp-19", topic: "Pasangan Pa", latin: "tumpeng kuning", jawa: "ꦠꦸꦩ꧀ꦥꦼꦁꦏꦸꦤꦶꦁ", hint: "Pasangan pa (꧀ꦥ) pepet lan cecak (ꦁ)." },
-        { id: "smp-20", topic: "Ukara Pepak", latin: "tandurané subur makmur", jawa: "ꦠꦤ꧀ꦢꦸꦫꦤ꧀ꦤꦺꦱꦸꦧꦸꦂꦩꦏ꧀ꦩꦸꦂ", hint: "Tanduran + -é ditulis rangkep (ꦠꦤ꧀ꦢꦸꦫꦤ꧀ꦤꦺ)." }
+        { id: "smp-1", topic: "Dwita Panambang -é", latin: "dalané alus", jawa: "ꦢꦭꦤ꧀ꦤꦺꦲꦭꦸꦱ꧀", hint: "Panulis rangkep (dwita): dalan + é -> ꦢꦭꦤ꧀ꦤꦺ." },
+        { id: "smp-2", topic: "Dwita Panambang -aké", latin: "nyepakaké", jawa: "ꦚꦼꦥꦏ꧀ꦏꦏꦺ", hint: "Dwita: cepak + aké -> ꦚꦼꦥꦏ꧀ꦏꦏꦺ." },
+        { id: "smp-3", topic: "Dwita Panambang -i", latin: "ngresiki", jawa: "ꦔꦽꦱꦶꦏ꧀ꦏꦶ", hint: "Dwita: resik + i -> ꦔꦽꦱꦶꦏ꧀ꦏꦶ." },
+        { id: "smp-4", topic: "Pasangan Nya", latin: "tansah nyambut", jawa: "ꦠꦤ꧀ꦱꦃꦚꦩ꧀ꦧꦸꦠ꧀", hint: "Sigeg h nganggo wignyan (ꦃ) banjur nya (ꦚ)." },
+        { id: "smp-5", topic: "Pasangan Dha", latin: "klapa dhedhek", jawa: "ꦏ꧀ꦭꦥꦣꦼꦣꦼꦏ꧀", hint: "Aksara dha kandel (ꦣ)." },
+        { id: "smp-6", topic: "Pa Cerek & Nga Lelet", latin: "regané lemah", jawa: "ꦉꦒꦤꦺꦊꦩꦃ", hint: "Re nganggo pa cerek (ꦉ), le nganggo nga lelet (ꦊ)." },
+        { id: "smp-7", topic: "Larangan Tumpuk Telu", latin: "sampun klèntu", jawa: "ꦱꦩ꧀ꦥꦸꦤ꧀‌ꦏ꧀ꦭꦺꦤ꧀ꦠꦸ", hint: "Paugeran Sriwedari: ora kena tumpuk telu, nganggo ZWNJ sawisé pangkon." },
+        { id: "smp-8", topic: "Pasangan Tha", latin: "kethoprak", jawa: "ꦏꦼꦛꦺꦴꦥꦿꦏ꧀", hint: "Aksara tha kandel (ꦛ) lan cakra (ꦿ)." },
+        { id: "smp-9", topic: "Sandhangan Taling", latin: "ngunggahaké gendéra", jawa: "ꦔꦸꦁꦒꦃꦲꦏꦺꦒꦼꦤ꧀ꦢꦺꦫ", hint: "Gendéra nganggo konsonan da (ꦢ)." },
+        { id: "smp-10", topic: "Dwita Panambang -an", latin: "panganan énak", jawa: "ꦥꦔꦤ꧀ꦤꦤ꧀ꦲꦺꦤꦏ꧀", hint: "Dwita: pangan + an -> ꦥꦔꦤ꧀ꦤꦤ꧀." },
+        { id: "smp-11", topic: "Pa Cerek & Nga Lelet", latin: "reksa lemah", jawa: "ꦉꦏ꧀ꦱꦊꦩꦃ", hint: "Re nganggo pa cerek (ꦉ) lan le nganggo nga lelet (ꦊ)." },
+        { id: "smp-12", topic: "Luluh Ny + Ca", latin: "kanca raket", jawa: "ꦏꦺꦴꦚ꧀ꦕꦫꦏꦼꦠ꧀", hint: "N ketemu c luluh dadi ny + pasangan ca (ꦚ꧀ꦕ)." },
+        { id: "smp-13", topic: "Wyanjana Cakra", latin: "pramuka", jawa: "ꦥꦿꦩꦸꦏ", hint: "Cakra (ꦿ) ing wanda pra." },
+        { id: "smp-14", topic: "Pasangan Ha", latin: "anak halilintar", jawa: "ꦲꦤꦏ꧀ꦲꦭꦶꦭꦶꦤ꧀ꦠꦂ", hint: "Pasangan ha (꧀ꦲ) ditulis ing sisih tengen." },
+        { id: "smp-15", topic: "Cakra + Suku", latin: "guru praja", jawa: "ꦒꦸꦫꦸꦥꦿꦗ", hint: "Sandhangan suku lan cakra." },
+        { id: "smp-16", topic: "Pasangan Sa + Cakra", latin: "tansah sengkut", jawa: "ꦠꦤ꧀ꦱꦃꦱꦼꦁꦏꦸꦠ꧀", hint: "Wignyan lan cecak ing sajroning ukara." },
+        { id: "smp-17", topic: "Dwita -aké", latin: "nuduhaké", jawa: "ꦤꦸꦢꦸꦃꦲꦏꦺ", hint: "Wignyan ketemu ater-ater/panambang." },
+        { id: "smp-18", topic: "Pasangan Ga + Cakra", latin: "nagara agraris", jawa: "ꦤꦒꦫꦲꦒꦿꦫꦶꦱ꧀", hint: "Cakra ing aksara ga (ꦒꦿ)." },
+        { id: "smp-19", topic: "Keret & Layar", latin: "sregep makarya", jawa: "ꦱꦽꦒꦼꦥ꧀ꦩꦏꦂꦪ", hint: "Keret (ꦽ) lan layar (ꦂ)." },
+        { id: "smp-20", topic: "Pada Lingsa & Lungsi", latin: "sinau maca.", jawa: "ꦱꦶꦤꦲꦸꦩꦕ꧉", hint: "Pada lungsi (꧉) kanggo mungkasi ukara." }
       ],
       SMA: [
-        { id: "sma-1", topic: "Aksara Murda", latin: "Karaton Ngayugyakarta", jawa: "ꦑꦫꦠꦺꦴꦤ꧀ꦔꦪꦸꦒꦾꦏꦂꦠ", hint: "Aksara Murda Ka (ꦑ) ing wiwitan asma papan, Ngayugyakarta nganggo pengkal (ꦒꦾ)." },
-        { id: "sma-2", topic: "Aksara Murda", latin: "Prabu Brawijaya", jawa: "ꦦꦿꦧꦸꦨꦿꦮꦶꦗꦪ", hint: "Murda Pa (ꦦ) lan Murda Ba (ꦨ) nganggo cakra (ꦿ)." },
-        { id: "sma-3", topic: "Pada Adeg-adeg & Lungsi", latin: "Ibu saré, bapak maos.", jawa: "꧋ꦲꦶꦧꦸꦱꦫꦺ꧈ꦧꦥꦏ꧀ꦩꦲꦺꦴꦱ꧀꧉", hint: "Wiwitan ukara nganggo pada adeg-adeg (꧋), koma pada lingsa (꧈), titik pada lungsi (꧉)." },
-        { id: "sma-4", topic: "Aksara Swara", latin: "wulan Agustus", jawa: "ꦮꦸꦭꦤ꧀‌ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀", hint: "Aksara Swara A (ꦄ) ora kena dadi pasangan; sigeg na dipangku utuh (ꦤ꧀‌ꦄ)." },
-        { id: "sma-5", topic: "Aksara Rekan", latin: "zakat fitrah", jawa: "ꦗ꦳ꦏꦠ꧀ꦥ꦳ꦶꦠꦿꦃ", hint: "Aksara rekan za (ꦗ꦳) lan fa (ꦥ꦳) nganggo cecak telu." },
-        { id: "sma-6", topic: "Angka Jawa", latin: "taun 2026", jawa: "ꦠꦲꦸꦤ꧀꧇꧒꧐꧒꧖꧇", hint: "Angka Jawa diapit pada pangkat (꧇...꧇)." },
-        { id: "sma-7", topic: "Murda & Pasangan", latin: "Radèn Kartini", jawa: "ꦫꦢꦺꦤ꧀ꦑꦂꦠꦶꦤꦶ", hint: "Murda Ka (ꦑ) ing asma Kartini, sigeg na dipangku amarga Murda ora dadi pasangan." },
-        { id: "sma-8", topic: "Murda Papan", latin: "Kutha Wonosobo", jawa: "ꦑꦸꦛꦮꦤꦱꦧ", hint: "Murda Ka (ꦑ) ing Kutha, Wonosobo ditulis miturut wewaton aksara Jawa (ꦮꦤꦱꦧ)." },
-        { id: "sma-9", topic: "Aksara Rekan", latin: "khatib Jumat", jawa: "ꦏ꦳ꦠꦶꦧ꧀ꦗꦸꦩꦲꦠ꧀", hint: "Aksara rekan kha (ꦏ꦳) lan pasangan ja (꧀ꦗ)." },
-        { id: "sma-10", topic: "Murda Gelar", latin: "Gusti Pangéran", jawa: "ꦓꦸꦱ꧀ꦠꦶꦦꦔꦺꦫꦤ꧀", hint: "Murda Ga (ꦓ) lan Murda Pa (ꦦ)." },
-        { id: "sma-11", topic: "Murda Sastra", latin: "Serat Wedhatama", jawa: "ꦱꦼꦫꦠ꧀ꦮꦺꦣꦠꦩ", hint: "Konsonan dha (ꦣ) ing Wedhatama." },
-        { id: "sma-12", topic: "Aksara Swara É", latin: "benua Éropa", jawa: "ꦧꦼꦤꦸꦮꦌꦫꦺꦴꦥꦃ", hint: "Aksara Swara É (ꦌ) ing tembung manca Éropa lan dipungkasi wignyan (ꦃ)." },
-        { id: "sma-13", topic: "Angka & Wektu", latin: "jam 10 ésuk", jawa: "ꦗꦩ꧀꧇꧑꧐꧇ꦲꦺꦱꦸꦏ꧀", hint: "Angka 10 diapit pada pangkat (꧇꧑꧐꧇)." },
-        { id: "sma-14", topic: "Aksara Swara O", latin: "sasi Oktober", jawa: "ꦱꦱꦶꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ", hint: "Aksara Swara O (ꦎ) ing sasi Oktober." },
-        { id: "sma-15", topic: "Murda Sa & Ta", latin: "Sri Sultan", jawa: "ꦯꦿꦶꦯꦸꦭ꧀ꦡꦤ꧀", hint: "Murda Sa (ꦯ) cakra lan pasangan Murda Ta (꧀ꦡ)." },
-        { id: "sma-16", topic: "Aksara Swara U", latin: "Umar bin Khattab", jawa: "ꦈꦩꦂꦧꦶꦤ꧀ꦏ꦳ꦠ꧀ꦠꦧ꧀", hint: "Aksara Swara U (ꦈ) lan rekan kha (ꦏ꦳)." },
-        { id: "sma-17", topic: "Murda Na", latin: "Narendra", jawa: "ꦟꦫꦺꦤ꧀ꦢꦿ", hint: "Murda Na (ꦟ) lan pasangan da cakra (꧀ꦢꦿ)." },
+        { id: "sma-1", topic: "Aksara Murda Na", latin: "Nagari Ngayogyakarta", jawa: "ꦟꦒꦫꦶꦔꦪꦺꦴꦒꦾꦏꦂꦠ", hint: "Aksara Murda Na (ꦟ) kanggo tata praja/papan." },
+        { id: "sma-2", topic: "Aksara Murda Ka", latin: "Kraton Surakarta", jawa: "ꦑꦿꦠꦺꦴꦤ꧀ꦯꦸꦫꦏꦂꦠ", hint: "Murda Ka (ꦑ) lan Murda Sa (ꦯ)." },
+        { id: "sma-3", topic: "Aksara Swara A", latin: "Agustus", jawa: "ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀", hint: "Aksara Swara A (ꦄ) kanggo sasi/jeneng manca." },
+        { id: "sma-4", topic: "Angka Jawa", latin: "taun 1945", jawa: "ꦠꦲꦸꦤ꧀꧇꧑꧙꧔꧕꧇", hint: "Angka Jawa diapit pada pangkat (꧇...꧇)." },
+        { id: "sma-5", topic: "Murda Pa & Ba", latin: "Prabu Brawijaya", jawa: "ꦦꦿꦧꦸꦨꦿꦮꦶꦗꦪ", hint: "Murda Pa (ꦦ) lan Murda Ba (ꦨ)." },
+        { id: "sma-6", topic: "Murda ora dadi pasangan", latin: "Sultan Agung", jawa: "ꦯꦸꦭ꧀ꦠꦤ꧀ꦄꦒꦸꦁ", hint: "Sigeg sadurungé Aksara Swara dipangku utuh." },
+        { id: "sma-7", topic: "Aksara Rekan Fa", latin: "fakir miskin", jawa: "ꦥ꦳ꦏꦶꦂꦩꦶꦱ꧀ꦏꦶꦤ꧀", hint: "Pa + cecak telu (ꦥ꦳) kanggo swara fa." },
+        { id: "sma-8", topic: "Aksara Rekan Za", latin: "zakat fitrah", jawa: "ꦗ꦳ꦏꦠ꧀ꦥ꦳ꦶꦠꦿꦃ", hint: "Ja + cecak telu (ꦗ꦳) lan Pa + cecak telu (ꦥ꦳)." },
+        { id: "sma-9", topic: "Aksara Rekan Kha", latin: "khatib", jawa: "ꦏ꦳ꦠꦶꦧ꧀", hint: "Ka + cecak telu (ꦏ꦳) kanggo swara kha." },
+        { id: "sma-10", topic: "Aksara Rekan Gha", latin: "ghaib", jawa: "ꦒ꦳ꦲꦶꦧ꧀", hint: "Ga + cecak telu (ꦒ꦳) kanggo swara gha." },
+        { id: "sma-11", topic: "Aksara Swara O", latin: "Oktober", jawa: "ꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ", hint: "Aksara Swara O (ꦎ)." },
+        { id: "sma-12", topic: "Aksara Swara É", latin: "benua Éropa", jawa: "ꦧꦼꦤꦸꦮꦌꦫꦺꦴꦥꦃ", hint: "Aksara Swara É (ꦌ) lan wignyan." },
+        { id: "sma-13", topic: "Aksara Swara U", latin: "Universitas", jawa: "ꦈꦤꦶꦮ꦳ꦼꦂꦱꦶꦠꦱ꧀", hint: "Aksara Swara U (ꦈ) lan Wa + cecak telu (ꦮ꦳)." },
+        { id: "sma-14", topic: "Angka Jawa & Tanggal", latin: "tanggal 17", jawa: "ꦠꦁꦒꦭ꧀꧇꧑꧗꧇", hint: "Angka Jawa diapit pada pangkat (꧇꧑꧗꧇)." },
+        { id: "sma-15", topic: "Pasangan Murda Ta", latin: "Sri Sultan", jawa: "ꦯꦿꦶꦯꦸꦭ꧀ꦡꦤ꧀", hint: "Pasangan Murda Ta (꧀ꦡ) ing tembung Sultan." },
+        { id: "sma-16", topic: "Murda Ga", latin: "Gusti Allah", jawa: "ꦓꦸꦱ꧀ꦠꦶꦄꦭ꧀ꦭꦃ", hint: "Murda Ga (ꦓ) lan Swara A (ꦄ)." },
+        { id: "sma-17", topic: "Murda Ca", latin: "Candhi Borobudur", jawa: "ꦖꦤ꧀ꦝꦶꦨꦺꦴꦫꦺꦴꦧꦸꦢꦸꦂ", hint: "Murda Ca (ꦖ) lan Murda Ba (ꦨ)." },
         { id: "sma-18", topic: "Aksara Swara I", latin: "India", jawa: "ꦆꦤ꧀ꦝꦶꦪ", hint: "Aksara Swara I (ꦆ) lan pasangan dha (꧀ꦝ)." },
-        { id: "sma-19", topic: "Murda Ba", latin: "Bupati Bantul", jawa: "ꦨꦸꦥꦠꦶꦨꦤ꧀ꦠꦸꦭ꧀", hint: "Murda Ba (ꦨ) ing tembung Bupati lan Bantul." },
-        { id: "sma-20", topic: "Angka & Mata Uang", latin: "Regané Rp. 5000", jawa: "ꦉꦒꦤꦺRp.5000", hint: "Regané nganggo pa cerek (ꦉ) lan Rp.5000 ditulis mirunggan tanpa spasi." }
+        { id: "sma-19", topic: "Murda Nya", latin: "Nyai Ageng", jawa: "ꦘꦲꦶꦄꦒꦼꦁ", hint: "Murda Nya (ꦘ) lan Swara A (ꦄ)." },
+        { id: "sma-20", topic: "Adangiyah & Murda", latin: "Dinas Kebudayaan", jawa: "ꦣꦶꦤꦱ꧀ꦏꦼꦧꦸꦢꦪꦲꦤ꧀", hint: "Panulisan lembaga resmi miturut Paugeran Sriwedari." }
       ]
     };
 
     // =========================================================================
-    // 2. PEMETAAN PAPAN KETIK VIRTUAL RESMI SNI 9048:2021 (GAMBAR 13 & 14)
+    // 2. PEMETAAN PAPAN KETIK SNI 9048:2021 (GAMBAR 13 LEVEL 1 & GAMBAR 14 LEVEL 2)
     // =========================================================================
-    const SNI_VIRTUAL_11_ROWS = [
-      // Baris E (01 - 11)
+    const CODE_TO_SNI_MAP = {
+      Backquote: ["꧇", "꧋"],
+      Digit1: ["꧑", "ꦴ"],
+      Digit2: ["꧒", "ꧏ"],
+      Digit3: ["꧓", "ꦾ"],
+      Digit4: ["꧔", "ꦽ"],
+      Digit5: ["꧕", "ꦛ"],
+      Digit6: ["꧖", "ꦾ"],
+      Digit7: ["꧗", "ꦈ"],
+      Digit8: ["꧘", "ꦆ"],
+      Digit9: ["꧙", "ꦎ"],
+      Digit0: ["꧐", "ꦦ"],
+      Minus: ["꧉", "꧌"],
+      Equal: ["꧈", "꧍"],
+      KeyQ: ["꧀", "ꦐ"],
+      KeyW: ["ꦮ", "ꦻ"],
+      KeyE: ["ꦺ", "ꦌ"],
+      KeyR: ["ꦫ", "ꦉ"],
+      KeyT: ["ꦠ", "ꦡ"],
+      KeyY: ["ꦪ", "ꦾ"],
+      KeyU: ["ꦸ", "ꦈ"],
+      KeyI: ["ꦶ", "ꦆ"],
+      KeyO: ["ꦺꦴ", "ꦎ"],
+      KeyP: ["ꦥ", "ꦦ"],
+      BracketLeft: ["ꦟ", "꧌"],
+      BracketRight: ["ꦑ", "꧍"],
+      Backslash: ["꧈", "꧊"],
+      KeyA: ["ꦔ", "ꦄ"],
+      KeyS: ["ꦱ", "ꦯ"],
+      KeyD: ["ꦢ", "ꦣ"],
+      KeyF: ["ꦉ", "ꦽ"],
+      KeyG: ["ꦒ", "ꦓ"],
+      KeyH: ["ꦲ", "ꦃ"],
+      KeyJ: ["ꦗ", "ꦘ"],
+      KeyK: ["ꦏ", "ꦑ"],
+      KeyL: ["ꦭ", "ꦴ"],
+      Semicolon: ["ꦝ", "ꦝ"],
+      Quote: ["ꦛ", "ꦛ"],
+      KeyZ: ["ꦚ", "ꦰ"],
+      KeyX: ["ꦼ", "ꦬ"],
+      KeyC: ["ꦕ", "ꦖ"],
+      KeyV: ["ꦊ", "ꦋ"],
+      KeyB: ["ꦧ", "ꦨ"],
+      KeyN: ["ꦤ", "ꦟ"],
+      KeyM: ["ꦩ", "ꦻ"],
+      Comma: ["꧈", "ꦹ"],
+      Period: ["꧉", "ꦷ"],
+      Slash: ["꧉", "ꦷ"]
+    };
+
+    const SNI_9048_ROWS = [
+      // Baris E (E01 - E11)
       [
-        { pos: "E01", normal: "꧇", normalSub: "pangkat", shift: "꧊", shiftSub: "adeg", name: "Pada Pangkat / Pada Adeg" },
-        { pos: "E02", normal: "꧑", normalSub: "1", shift: "ꦴ", shiftSub: "+ā", name: "Angka 1 / Tarung" },
-        { pos: "E03", normal: "꧒", normalSub: "2", shift: "ꧏ", shiftSub: "²", name: "Angka 2 / Pangrangkep" },
-        { pos: "E04", normal: "꧓", normalSub: "3", shift: "꧐", shiftSub: "windu", name: "Angka 3 / Pada Windu" },
-        { pos: "E05", normal: "꧔", normalSub: "4", shift: "꧕", shiftSub: "tirta", name: "Angka 4 / Pada Tirta" },
-        { pos: "E06", normal: "꧕", normalSub: "5", shift: "꧖", shiftSub: "isen", name: "Angka 5 / Isen-isen" },
-        { pos: "E07", normal: "꧖", normalSub: "6", shift: "꧁", shiftSub: "rerenggan", name: "Angka 6 / Rerenggan Kiri" },
-        { pos: "E08", normal: "꧗", normalSub: "7", shift: "꧂", shiftSub: "rerenggan", name: "Angka 7 / Rerenggan Kanan" },
-        { pos: "E09", normal: "꧘", normalSub: "8", shift: "꧃", shiftSub: "pamada", name: "Angka 8 / Pada Andhap" },
-        { pos: "E10", normal: "꧙", normalSub: "9", shift: "꧌", shiftSub: "(", name: "Angka 9 / Pada Piseleh" },
-        { pos: "E11", normal: "꧐", normalSub: "0", shift: "꧍", shiftSub: ")", name: "Angka 0 / Pada Piseleh Tutup" }
+        { code: "Backquote", key: "`", l1: "꧇", l2: "꧋", label1: "pada pangkat", label2: "adeg" },
+        { code: "Digit1", key: "1", l1: "꧑", l2: "ꦴ", label1: "1", label2: "+ā" },
+        { code: "Digit2", key: "2", l1: "꧒", l2: "ꧏ", label1: "2", label2: "²" },
+        { code: "Digit3", key: "3", l1: "꧓", l2: "ꦾ", label1: "3", label2: "pada windu" },
+        { code: "Digit4", key: "4", l1: "꧔", l2: "ꦽ", label1: "4", label2: "pada tirta" },
+        { code: "Digit5", key: "5", l1: "꧕", l2: "ꦛ", label1: "5", label2: "isen-isen" },
+        { code: "Digit6", key: "6", l1: "꧖", l2: "꧆", label1: "6", label2: "pada" },
+        { code: "Digit7", key: "7", l1: "꧗", l2: "꧅", label1: "7", label2: "luhur" },
+        { code: "Digit8", key: "8", l1: "꧘", l2: "꧄", label1: "8", label2: "madya" },
+        { code: "Digit9", key: "9", l1: "꧙", l2: "꧌", label1: "9", label2: "(" },
+        { code: "Digit0", key: "0", l1: "꧐", l2: "꧍", label1: "0", label2: ")" }
       ],
-      // Baris D (01 - 11)
+      // Baris D (D01 - D11)
       [
-        { pos: "D01", normal: "꧀", normalSub: "/mati", shift: "ꦐ", shiftSub: "qa", name: "Pangkon / Ka Sasak" },
-        { pos: "D02", normal: "ꦮ", normalSub: "wa", shift: "ꦻ", shiftSub: "+ai", name: "Wa / Dirga Mure" },
-        { pos: "D03", normal: "ꦺ", normalSub: "+é", shift: "ꦌ", shiftSub: "é", name: "Taling / Swara É" },
-        { pos: "D04", normal: "ꦫ", normalSub: "ra", shift: "ꦂ", shiftSub: "+ŕ", name: "Ra / Layar" },
-        { pos: "D05", normal: "ꦠ", normalSub: "ta", shift: "ꦡ", shiftSub: "tha", name: "Ta / Murda Ta" },
-        { pos: "D06", normal: "ꦪ", normalSub: "ya", shift: "ꦾ", shiftSub: "+ya", name: "Ya / Pengkal" },
-        { pos: "D07", normal: "ꦸ", normalSub: "+u", shift: "ꦈ", shiftSub: "u", name: "Suku / Swara U" },
-        { pos: "D08", normal: "ꦶ", normalSub: "+i", shift: "ꦆ", shiftSub: "i", name: "Wulu / Swara I" },
-        { pos: "D09", normal: "ꦺꦴ", normalSub: "+o", shift: "ꦎ", shiftSub: "o", name: "Taling Tarung / Swara O" },
-        { pos: "D10", normal: "ꦥ", normalSub: "pa", shift: "ꦦ", shiftSub: "pa", name: "Pa / Murda Pa" },
-        { type: "zwnj_zwj" }
+        { code: "KeyQ", key: "Q", l1: "꧀", l2: "ꦐ", label1: "/mati", label2: "qa" },
+        { code: "KeyW", key: "W", l1: "ꦮ", l2: "ꦻ", label1: "wa", label2: "+ai" },
+        { code: "KeyE", key: "E", l1: "ꦺ", l2: "ꦌ", label1: "+é", label2: "é" },
+        { code: "KeyR", key: "R", l1: "ꦫ", l2: "ꦽ", label1: "ra", label2: "+r̥" },
+        { code: "KeyT", key: "T", l1: "ꦠ", l2: "ꦡ", label1: "ta", label2: "tha" },
+        { code: "KeyY", key: "Y", l1: "ꦪ", l2: "ꦾ", label1: "ya", label2: "+ya" },
+        { code: "KeyU", key: "U", l1: "ꦸ", l2: "ꦈ", label1: "+u", label2: "u" },
+        { code: "KeyI", key: "I", l1: "ꦶ", l2: "ꦆ", label1: "+i", label2: "i" },
+        { code: "KeyO", key: "O", l1: "ꦺꦴ", l2: "ꦎ", label1: "+o", label2: "o" },
+        { code: "KeyP", key: "P", l1: "ꦥ", l2: "ꦦ", label1: "pa", label2: "pha" },
+        { action: "zwnj_zwj", wide: true }
       ],
-      // Baris C (01 - 11)
+      // Baris C (C01 - C11)
       [
-        { pos: "C01", normal: "ꦔ", normalSub: "nga", shift: "ꦄ", shiftSub: "a", name: "Nga / Swara A" },
-        { pos: "C02", normal: "ꦱ", normalSub: "sa", shift: "ꦯ", shiftSub: "śa", name: "Sa / Murda Sa" },
-        { pos: "C03", normal: "ꦢ", normalSub: "da", shift: "ꦣ", shiftSub: "dha", name: "Da / Dha" },
-        { pos: "C04", normal: "ꦉ", normalSub: "rĕ", shift: "ꦽ", shiftSub: "+rĕ", name: "Pa Cerek / Keret" },
-        { pos: "C05", normal: "ꦒ", normalSub: "ga", shift: "ꦓ", shiftSub: "gha", name: "Ga / Murda Ga" },
-        { pos: "C06", normal: "ꦲ", normalSub: "ha", shift: "ꦃ", shiftSub: "ḥa", name: "Ha / Wignyan" },
-        { pos: "C07", normal: "ꦗ", normalSub: "ja", shift: "ꦙ", shiftSub: "nya", name: "Ja / Ja Mahaprana" },
-        { pos: "C08", normal: "ꦏ", normalSub: "ka", shift: "ꦑ", shiftSub: "kha", name: "Ka / Murda Ka" },
-        { pos: "C09", normal: "ꦭ", normalSub: "la", shift: "ꦴ", shiftSub: "+ā", name: "La / Tarung" },
-        { pos: "C10", normal: "ꦝ", normalSub: "ḍa", shift: "ꦞ", shiftSub: "ḍha", name: "Dha / Dha Mahaprana" },
-        { pos: "C11", normal: "ꦛ", normalSub: "ṭa", shift: "ꦜ", shiftSub: "ṭha", name: "Tha / Tha Mahaprana" }
+        { code: "KeyA", key: "A", l1: "ꦔ", l2: "ꦄ", label1: "nga", label2: "a" },
+        { code: "KeyS", key: "S", l1: "ꦱ", l2: "ꦯ", label1: "sa", label2: "śa" },
+        { code: "KeyD", key: "D", l1: "ꦢ", l2: "ꦣ", label1: "da", label2: "dha" },
+        { code: "KeyF", key: "F", l1: "ꦉ", l2: "ꦽ", label1: "rĕ", label2: "+rĕ" },
+        { code: "KeyG", key: "G", l1: "ꦒ", l2: "ꦓ", label1: "ga", label2: "gha" },
+        { code: "KeyH", key: "H", l1: "ꦲ", l2: "ꦃ", label1: "ha", label2: "ḥa" },
+        { code: "KeyJ", key: "J", l1: "ꦗ", l2: "ꦘ", label1: "ja", label2: "nya" },
+        { code: "KeyK", key: "K", l1: "ꦏ", l2: "ꦑ", label1: "ka", label2: "kha" },
+        { code: "KeyL", key: "L", l1: "ꦭ", l2: "ꦴ", label1: "la", label2: "+ā" },
+        { code: "Semicolon", key: ";", l1: "ꦝ", l2: "ꦝ", label1: "ḍa", label2: "ḍa" },
+        { code: "Quote", key: "'", l1: "ꦛ", l2: "ꦛ", label1: "ṭa", label2: "ṭha" }
       ],
-      // Baris B (01 - 11)
+      // Baris B (B01 - B11)
       [
-        { pos: "B01", normal: "ꦚ", normalSub: "nya", shift: "ꦰ", shiftSub: "ṣa", name: "Nya / Sa Mahaprana" },
-        { pos: "B02", normal: "ꦼ", normalSub: "+ĕ", shift: "ꦬ", shiftSub: "ṟa", name: "Pepet / Ra Agung" },
-        { pos: "B03", normal: "ꦕ", normalSub: "ca", shift: "ꦖ", shiftSub: "ça", name: "Ca / Ca Mahaprana" },
-        { pos: "B04", normal: "ꦊ", normalSub: "lĕ", shift: "ꦋ", shiftSub: "lō", name: "Nga Lelet / Nga Lelet Raswadi" },
-        { pos: "B05", normal: "ꦧ", normalSub: "ba", shift: "ꦨ", shiftSub: "ḅa", name: "Ba / Murda Ba" },
-        { pos: "B06", normal: "ꦤ", normalSub: "na", shift: "ꦟ", shiftSub: "ña", name: "Na / Murda Na" },
-        { pos: "B07", normal: "ꦩ", normalSub: "ma", shift: "ꦍ", shiftSub: "ai", name: "Ma / Swara Ai" },
-        { pos: "B08", normal: "꧈", normalSub: ",", shift: "ꦹ", shiftSub: "+ū", name: "Pada Lingsa / Suku Mendut" },
-        { pos: "B09", normal: "꧉", normalSub: ".", shift: "ꦇ", shiftSub: "i (kawi)", name: "Pada Lungsi / Swara Ii" },
-        { pos: "B10", normal: "꧋", normalSub: "adeg", shift: "ꦷ", shiftSub: "ī", name: "Pada Adeg-adeg / Dirga Melik" },
-        { type: "backspace" }
+        { code: "KeyZ", key: "Z", l1: "ꦚ", l2: "ꦰ", label1: "nya", label2: "ṣa" },
+        { code: "KeyX", key: "X", l1: "ꦼ", l2: "ꦬ", label1: "+ĕ", label2: "ṛa" },
+        { code: "KeyC", key: "C", l1: "ꦕ", l2: "ꦖ", label1: "ca", label2: "ça" },
+        { code: "KeyV", key: "V", l1: "ꦊ", l2: "ꦋ", label1: "lĕ", label2: "lȫ" },
+        { code: "KeyB", key: "B", l1: "ꦧ", l2: "ꦨ", label1: "ba", label2: "bha" },
+        { code: "KeyN", key: "N", l1: "ꦤ", l2: "ꦟ", label1: "na", label2: "ṇa" },
+        { code: "KeyM", key: "M", l1: "ꦩ", l2: "ꦻ", label1: "ma", label2: "ai" },
+        { code: "Comma", key: ",", l1: "꧈", l2: "ꦹ", label1: ",", label2: "+ū" },
+        { code: "Period", key: ".", l1: "꧉", l2: "ꦷ", label1: ".", label2: "ī" },
+        { code: "Slash", key: "/", l1: "꧋", l2: "ꦷ", label1: "adeg-adeg", label2: "ī" },
+        { action: "backspace", wide: true }
       ],
-      // Baris A (01 - 11)
+      // Baris A (A01 - A11)
       [
-        { type: "shift" },
-        { type: "globe" },
-        { pos: "A03", normal: "꦳", normalSub: "cecak telu", shift: "ꦷ", shiftSub: "+ī", name: "Cecak Telu / Dirga Melik" },
-        { pos: "A04", normal: "ꦁ", normalSub: "+ng", shift: "ꦘ", shiftSub: "ja", name: "Cecak / Murda Nya" },
-        { type: "space" },
-        { pos: "A08", normal: "ꦿ", normalSub: "+ṛ", shift: "꧄", shiftSub: "madya", name: "Cakra / Pada Madya" },
-        { pos: "A09", normal: "ꦀ", normalSub: "+ṃ/+ng", shift: "꧅", shiftSub: "luhur", name: "Panyangga / Pada Luhur" },
-        { type: "enter" }
+        { action: "shift" },
+        { action: "level_globe" },
+        { code: "BracketLeft", key: "[", l1: "꦳", l2: "ꦷ", label1: "cecak telu", label2: "+ī" },
+        { code: "BracketRight", key: "]", l1: "ꦁ", l2: "ꦙ", label1: "+ng", label2: "jha" },
+        { action: "space", space: true },
+        { code: "Minus", key: "-", l1: "ꦂ", l2: "꧊", label1: "+r", label2: "pada" },
+        { code: "Equal", key: "=", l1: "ꦃ", l2: "꧋", label1: "+h", label2: "adeg" },
+        { action: "enter", enter: true }
       ]
     ];
-
-    const CODE_TO_SNI_MAP = {
-      Backquote: { normal: "ꧏ", shift: "꧊" },
-      Digit1: { normal: "꧑", shift: "!" },
-      Digit2: { normal: "꧒", shift: "@" },
-      Digit3: { normal: "꧓", shift: "#" },
-      Digit4: { normal: "꧔", shift: "$" },
-      Digit5: { normal: "꧕", shift: "%" },
-      Digit6: { normal: "꧖", shift: "^" },
-      Digit7: { normal: "꧗", shift: "&" },
-      Digit8: { normal: "꧘", shift: "*" },
-      Digit9: { normal: "꧙", shift: "(" },
-      Digit0: { normal: "꧐", shift: ")" },
-      Minus: { normal: "꧋", shift: "꧊" },
-      Equal: { normal: "꧇", shift: "ꧏ" },
-      KeyQ: { normal: "꧀", shift: "ꦐ" },
-      KeyW: { normal: "ꦮ", shift: "ꦻ" },
-      KeyE: { normal: "ꦺ", shift: "ꦌ" },
-      KeyR: { normal: "ꦫ", shift: "ꦂ" },
-      KeyT: { normal: "ꦠ", shift: "ꦡ" },
-      KeyY: { normal: "ꦪ", shift: "ꦾ" },
-      KeyU: { normal: "ꦸ", shift: "ꦈ" },
-      KeyI: { normal: "ꦶ", shift: "ꦆ" },
-      KeyO: { normal: "ꦺꦴ", shift: "ꦎ" },
-      KeyP: { normal: "ꦥ", shift: "ꦦ" },
-      BracketLeft: { normal: "ꦹ", shift: "ꦇ" },
-      BracketRight: { normal: "ꦽ", shift: "ꦄ" },
-      Backslash: { normal: "ꦉ", shift: "ꦊ" },
-      KeyA: { normal: "ꦄ", shift: "ꦄ" },
-      KeyS: { normal: "ꦱ", shift: "ꦯ" },
-      KeyD: { normal: "ꦢ", shift: "ꦣ" },
-      KeyF: { normal: "ꦛ", shift: "ꦜ" },
-      KeyG: { normal: "ꦒ", shift: "ꦓ" },
-      KeyH: { normal: "ꦲ", shift: "ꦃ" },
-      KeyJ: { normal: "ꦗ", shift: "ꦙ" },
-      KeyK: { normal: "ꦏ", shift: "ꦑ" },
-      KeyL: { normal: "ꦭ", shift: "ꦋ" },
-      Semicolon: { normal: "ꦀ", shift: "꦳" },
-      Quote: { normal: "ꦴ", shift: "ꦵ" },
-      KeyZ: { normal: "ꦚ", shift: "ꦘ" },
-      KeyX: { normal: "ꦼ", shift: "ꦬ" },
-      KeyC: { normal: "ꦕ", shift: "ꦖ" },
-      KeyV: { normal: "ꦿ", shift: "ꦽ" },
-      KeyB: { normal: "ꦧ", shift: "ꦨ" },
-      KeyN: { normal: "ꦤ", shift: "ꦟ" },
-      KeyM: { normal: "ꦩ", shift: "ꦁ" },
-      Comma: { normal: "꧈", shift: "꧊" },
-      Period: { normal: "꧉", shift: "꧋" },
-      Slash: { normal: "꧇", shift: "?" }
-    };
 
     // =========================================================================
     // 3. STATE APLIKASI & PENYIMPANAN LOKAL
@@ -1652,7 +1695,7 @@
       grade: "SD",
       questionIndex: 0,
       questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)),
-      kkm: 75,
+      kkm: DEFAULT_KKM,
       scores: { SD: {}, SMP: {}, SMA: {} },
       answers: { SD: {}, SMP: {}, SMA: {} },
       studentName: "",
@@ -1662,76 +1705,71 @@
       physicalKeyboardSni: false,
       teacherAuthenticated: false,
       teacherFilterGrade: "SD",
+      teacherSearchQuery: "",
+      teacherMiniShift: false,
       editingQuestionId: null,
+      editingOriginalGrade: null,
       timerSeconds: 0,
       timerRunning: false
     };
 
     const el = {
-      studentName: document.getElementById("studentName"),
-      studentClass: document.getElementById("studentClass"),
-      badgeGradeTopic: document.getElementById("badgeGradeTopic"),
-      badgeQuestionNumber: document.getElementById("badgeQuestionNumber"),
-      questionCircleNum: document.getElementById("questionCircleNum"),
-      topbarSessionLabel: document.getElementById("topbarSessionLabel"),
-      questionLatinText: document.getElementById("questionLatinText"),
-      questionNumberGrid: document.getElementById("questionNumberGrid"),
-      kkmLabel: document.getElementById("kkmLabel"),
-      kkmStripLabel: document.getElementById("kkmStripLabel"),
-      statPassed: document.getElementById("statPassed"),
-      statAvg: document.getElementById("statAvg"),
-      timerDisplay: document.getElementById("timerDisplay"),
       jawaInput: document.getElementById("jawaInput"),
-      charCounter: document.getElementById("charCounter"),
       vkRows: document.getElementById("vkRows"),
       shiftStateText: document.getElementById("shiftStateText"),
       physicalStateText: document.getElementById("physicalStateText"),
-      btnPrevQuestion: document.getElementById("btnPrevQuestion"),
-      btnNextQuestion: document.getElementById("btnNextQuestion"),
-      btnClearInput: document.getElementById("btnClearInput"),
-      btnInsertZwj: document.getElementById("btnInsertZwj"),
-      btnCheckAnswer: document.getElementById("btnCheckAnswer"),
-      btnToggleShiftTop: document.getElementById("btnToggleShiftTop"),
-      btnTogglePhysicalSni: document.getElementById("btnTogglePhysicalSni"),
+      questionNumberGrid: document.getElementById("questionNumberGrid"),
+      questionLatinText: document.getElementById("questionLatinText"),
+      questionCircleNum: document.getElementById("questionCircleNum"),
+      badgeQuestionNumber: document.getElementById("badgeQuestionNumber"),
+      badgeGradeTopic: document.getElementById("badgeGradeTopic"),
+      topbarSessionLabel: document.getElementById("topbarSessionLabel"),
+      charCounter: document.getElementById("charCounter"),
+      statPassed: document.getElementById("statPassed"),
+      statAvg: document.getElementById("statAvg"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      kkmLabel: document.getElementById("kkmLabel"),
+      kkmStripLabel: document.getElementById("kkmStripLabel"),
+      legendPassedCount: document.getElementById("legendPassedCount"),
+      legendFailedCount: document.getElementById("legendFailedCount"),
+      legendUnansweredCount: document.getElementById("legendUnansweredCount"),
       evaluationPanel: document.getElementById("evaluationPanel"),
       evalStatusTitle: document.getElementById("evalStatusTitle"),
       evalStatusDesc: document.getElementById("evalStatusDesc"),
       evalScoreBadge: document.getElementById("evalScoreBadge"),
       clusterComparison: document.getElementById("clusterComparison"),
       referenceKeyText: document.getElementById("referenceKeyText"),
-      toastBanner: document.getElementById("toastBanner")
+      studentName: document.getElementById("studentName"),
+      studentClass: document.getElementById("studentClass")
     };
 
-    // =========================================================================
-    // 4. UTILITAS PENYIMPANAN, TIMER, & NORMALISASI PAUGERAN SRIWEDARI
-    // =========================================================================
+    let toastTimer = null;
     function showToast(msg) {
-      if (!el.toastBanner) return;
-      el.toastBanner.textContent = msg;
-      el.toastBanner.classList.remove("hidden");
-      clearTimeout(showToast._tid);
-      showToast._tid = setTimeout(() => {
-        el.toastBanner.classList.add("hidden");
-      }, 2800);
+      const banner = document.getElementById("toastBanner");
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add("hidden"), 3000);
     }
 
     function saveState() {
       try {
         const payload = {
           version: LOCKED_BASELINE_VERSION,
-          grade: appState.grade,
-          questionIndex: appState.questionIndex,
-          questions: appState.questions,
           kkm: appState.kkm,
+          questions: appState.questions,
           scores: appState.scores,
           answers: appState.answers,
           studentName: appState.studentName,
           studentClass: appState.studentClass,
+          grade: appState.grade,
+          questionIndex: appState.questionIndex,
           viewMode: appState.viewMode
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (err) {
-        console.warn("Gagal menyimpan ke localStorage:", err);
+        console.warn("Gagal menyimpan state ke localStorage:", err);
       }
     }
 
@@ -1749,224 +1787,97 @@
         }
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (parsed.questions && parsed.questions.SD && parsed.questions.SMP && parsed.questions.SMA) {
-          appState.questions = parsed.questions;
-        }
-        if (typeof parsed.kkm === "number" && parsed.kkm >= 1 && parsed.kkm <= 100) {
-          appState.kkm = parsed.kkm;
-        }
-        if (parsed.scores) appState.scores = Object.assign({ SD: {}, SMP: {}, SMA: {} }, parsed.scores);
-        if (parsed.answers) appState.answers = Object.assign({ SD: {}, SMP: {}, SMA: {} }, parsed.answers);
-        if (typeof parsed.studentName === "string") appState.studentName = parsed.studentName;
-        if (typeof parsed.studentClass === "string") appState.studentClass = parsed.studentClass;
-        if (parsed.grade && appState.questions[parsed.grade]) appState.grade = parsed.grade;
-        if (typeof parsed.questionIndex === "number") appState.questionIndex = parsed.questionIndex;
-      } catch (err) {
-        console.warn("Gagal memuat localStorage:", err);
-      }
-    }
-
-    function startTimerIfNeeded() {
-      if (appState.timerRunning) return;
-      appState.timerRunning = true;
-      setInterval(() => {
-        appState.timerSeconds += 1;
-        const mins = String(Math.floor(appState.timerSeconds / 60)).padStart(2, "0");
-        const secs = String(appState.timerSeconds % 60).padStart(2, "0");
-        if (el.timerDisplay) el.timerDisplay.textContent = `${mins}:${secs}`;
-      }, 1000);
-    }
-
-    // Mencegah pasangan tumpuk tiga (Paugeran Sriwedari) & pasangan Aksara Swara
-    function enforcePaugeranSriwedari(text) {
-      if (!text) return text;
-      const CONSONANTS = "\uA98F-\uA9B2";
-      const SWARA = "\uA984\uA986\uA988\uA98C\uA98E";
-      let out = text;
-      // Putus pangkon sebelum Aksara Swara
-      out = out.replace(new RegExp(`(\uA9C0)(?=[${SWARA}])`, "g"), "$1\u200C");
-      // Putus pangkon kedua pada potensi pasangan tumpuk tiga (C1 + virama + C2 + virama + C3)
-      out = out.replace(
-        new RegExp(`([${CONSONANTS}]\uA9C0[${CONSONANTS}]\uA9C0)(?=[${CONSONANTS}])`, "g"),
-        "$1\u200C"
-      );
-      return out;
-    }
-
-    function insertAtCursor(str) {
-      startTimerIfNeeded();
-      const input = el.jawaInput;
-      if (!input) return;
-      const start = input.selectionStart ?? input.value.length;
-      const end = input.selectionEnd ?? input.value.length;
-      const rawNext = input.value.slice(0, start) + str + input.value.slice(end);
-      const next = enforcePaugeranSriwedari(rawNext);
-      const diff = next.length - rawNext.length;
-      input.value = next;
-      const cursorPos = Math.max(0, start + str.length + diff);
-      input.setSelectionRange(cursorPos, cursorPos);
-      input.focus();
-      onInputChanged();
-    }
-
-    function backspaceAtCursor() {
-      const input = el.jawaInput;
-      if (!input) return;
-      const start = input.selectionStart ?? input.value.length;
-      const end = input.selectionEnd ?? input.value.length;
-      if (start !== end) {
-        input.value = input.value.slice(0, start) + input.value.slice(end);
-        input.setSelectionRange(start, start);
-      } else if (start > 0) {
-        const chars = Array.from(input.value.slice(0, start));
-        const removed = chars.pop() || "";
-        const prefix = chars.join("");
-        input.value = prefix + input.value.slice(start);
-        const pos = Math.max(0, start - removed.length);
-        input.setSelectionRange(pos, pos);
-      }
-      input.focus();
-      onInputChanged();
-    }
-
-    function onInputChanged() {
-      const val = el.jawaInput.value;
-      el.charCounter.textContent = `${Array.from(val).length} karakter`;
-      const q = getCurrentQuestion();
-      if (q) {
-        appState.answers[appState.grade][q.id] = val;
-        saveState();
-      }
-    }
-
-    // =========================================================================
-    // 5. RENDER PAPAN KETIK VIRTUAL SNI 9048:2021 (GAMBAR 13 & 14)
-    // =========================================================================
-    function renderVirtualKeyboard() {
-      const container = el.vkRows || document.getElementById("vkRows");
-      if (!container) return;
-
-      const isShift = appState.shiftState !== "off";
-      if (el.shiftStateText) {
-        el.shiftStateText.textContent =
-          appState.shiftState === "lock" ? "LOCK (LEVEL 2)" : isShift ? "ON (LEVEL 2)" : "OFF (LEVEL 1)";
-      }
-
-      container.innerHTML = "";
-
-      SNI_VIRTUAL_11_ROWS.forEach((rowItems) => {
-        const rowDiv = document.createElement("div");
-        rowDiv.className = "vk-row";
-
-        rowItems.forEach((keyDef) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-
-          if (keyDef.type === "zwnj_zwj") {
-            btn.className = "vk-key key-special-text";
-            btn.title = isShift
-              ? "Zero Width Joiner (ZWJ) — D11 Level 2"
-              : "Zero Width Non-Joiner (ZWNJ) — Pemutus pasangan tumpuk tiga (D11 Level 1)";
-            btn.innerHTML = `
-              <span class="vk-qwerty">D11</span>
-              <span class="vk-action-label">${isShift ? "ZWJ" : "ZWNJ"}</span>
-            `;
-            btn.addEventListener("click", () => {
-              insertAtCursor(isShift ? "\u200D" : "\u200C");
-              showToast(isShift ? "ZWJ disisipkan" : "ZWNJ (pemutus pasangan) disisipkan");
-              if (appState.shiftState === "once") {
-                appState.shiftState = "off";
-                renderVirtualKeyboard();
-              }
-            });
-          } else if (keyDef.type === "backspace") {
-            btn.className = "vk-key key-wide";
-            btn.title = "Hapus karakter (Backspace)";
-            btn.innerHTML = `<span class="vk-action-label">⌫ Hapus</span>`;
-            btn.addEventListener("click", backspaceAtCursor);
-          } else if (keyDef.type === "shift") {
-            btn.className = `vk-key ${isShift ? "key-shift-lock" : "key-wide"}`;
-            btn.title = "Shift / Pindah Level 1 & Level 2 SNI 9048:2021";
-            btn.innerHTML = `<span class="vk-action-label">${
-              appState.shiftState === "lock" ? "⇪ Lock" : isShift ? "⇧ Level 2" : "⇧ Shift"
-            }</span>`;
-            btn.addEventListener("click", () => {
-              appState.shiftState =
-                appState.shiftState === "off" ? "once" : appState.shiftState === "once" ? "lock" : "off";
-              renderVirtualKeyboard();
-            });
-          } else if (keyDef.type === "globe") {
-            btn.className = "vk-key key-special-text";
-            btn.title = "Tukar Level 1 / Level 2 (Gambar 13 ↔ Gambar 14)";
-            btn.innerHTML = `<span class="vk-action-label">🌐 L${isShift ? "2" : "1"}</span>`;
-            btn.addEventListener("click", () => {
-              appState.shiftState = isShift ? "off" : "lock";
-              renderVirtualKeyboard();
-            });
-          } else if (keyDef.type === "space") {
-            btn.className = "vk-key key-space";
-            btn.title = "Spasi";
-            btn.innerHTML = `<span class="vk-action-label">spasi</span>`;
-            btn.addEventListener("click", () => insertAtCursor(" "));
-          } else if (keyDef.type === "enter") {
-            btn.className = "vk-key key-enter";
-            btn.title = "Periksa & Nilai Jawaban";
-            btn.innerHTML = `<span class="vk-action-label">↵ Nilai</span>`;
-            btn.addEventListener("click", evaluateCurrentAnswer);
-          } else {
-            const activeChar = isShift ? keyDef.shift : keyDef.normal;
-            const activeSub = isShift ? keyDef.shiftSub : keyDef.normalSub;
-            const altChar = isShift ? keyDef.normal : keyDef.shift;
-            btn.className = `vk-key ${isShift ? "shift-view" : ""}`;
-            btn.title = `${keyDef.pos} • ${keyDef.name} (${activeSub})`;
-            btn.innerHTML = `
-              <span class="vk-qwerty">${activeSub || keyDef.pos}</span>
-              <span class="vk-shift-hint">${altChar || ""}</span>
-              <span class="vk-main-glyph font-jawa">${activeChar}</span>
-            `;
-            btn.addEventListener("click", () => {
-              insertAtCursor(activeChar);
-              if (appState.shiftState === "once") {
-                appState.shiftState = "off";
-                renderVirtualKeyboard();
-              }
-            });
+        if (parsed && typeof parsed === "object") {
+          if (typeof parsed.kkm === "number" && parsed.kkm >= 1 && parsed.kkm <= 100) {
+            appState.kkm = parsed.kkm;
           }
-
-          rowDiv.appendChild(btn);
-        });
-
-        container.appendChild(rowDiv);
-      });
+          if (parsed.questions && parsed.questions.SD && parsed.questions.SMP && parsed.questions.SMA) {
+            appState.questions = parsed.questions;
+          }
+          if (parsed.scores) appState.scores = { SD: {}, SMP: {}, SMA: {}, ...parsed.scores };
+          if (parsed.answers) appState.answers = { SD: {}, SMP: {}, SMA: {}, ...parsed.answers };
+          if (typeof parsed.studentName === "string") appState.studentName = parsed.studentName;
+          if (typeof parsed.studentClass === "string") appState.studentClass = parsed.studentClass;
+          if (["SD", "SMP", "SMA"].includes(parsed.grade)) appState.grade = parsed.grade;
+          if (typeof parsed.questionIndex === "number" && parsed.questionIndex >= 0) {
+            appState.questionIndex = parsed.questionIndex;
+          }
+          if (["desktop", "auto", "mobile"].includes(parsed.viewMode)) {
+            appState.viewMode = parsed.viewMode;
+          }
+        }
+      } catch (err) {
+        console.warn("Gagal memuat state dari localStorage:", err);
+      }
     }
 
     // =========================================================================
-    // 6. LOGIKA PENILAIAN KLASTER AKSARA JAWA & RENDER UI UTAMA
+    // 4. LOGIKA PAUGERAN SRIWEDARI & EVALUASI KLASTER AKSARA JAWA
     // =========================================================================
-    function getCurrentQuestion() {
-      const list = appState.questions[appState.grade] || [];
-      if (list.length === 0) return null;
-      if (appState.questionIndex >= list.length) appState.questionIndex = 0;
-      if (appState.questionIndex < 0) appState.questionIndex = 0;
-      return list[appState.questionIndex];
+    const JAVANESE_CONSONANTS = new Set([
+      "ꦲ","ꦤ","ꦕ","ꦫ","ꦏ","ꦢ","ꦠ","ꦱ","ꦮ","ꦭ",
+      "ꦥ","ꦣ","ꦗ","ꦪ","ꦚ","ꦩ","ꦒ","ꦧ","ꦛ","ꦔ",
+      "ꦉ","ꦊ","ꦑ","ꦓ","ꦖ","ꦘ","ꦟ","ꦡ","ꦦ","ꦨ","ꦯ","ꦰ","ꦬ","ꦐ","ꦙ"
+    ]);
+    const PANGKON = "\uA9C0"; // ꧀
+    const ZWNJ = "\u200C";
+
+    function enforcePaugeranSriwedari(text) {
+      if (!text) return "";
+      let normalized = text.replace(/\u200D/g, ZWNJ);
+      // Cegah pasangan tumpuk tiga (Konsonan + Pangkon + Konsonan + Pangkon + Konsonan)
+      const chars = Array.from(normalized);
+      const out = [];
+      for (let i = 0; i < chars.length; i++) {
+        out.push(chars[i]);
+        if (
+          chars[i] === PANGKON &&
+          i >= 3 &&
+          chars[i - 2] === PANGKON &&
+          JAVANESE_CONSONANTS.has(chars[i - 3]) &&
+          JAVANESE_CONSONANTS.has(chars[i - 1]) &&
+          i + 1 < chars.length &&
+          JAVANESE_CONSONANTS.has(chars[i + 1])
+        ) {
+          out.push(ZWNJ);
+        }
+      }
+      return out.join("");
     }
 
-    function splitJavaneseClusters(text) {
-      const cleaned = (text || "").replace(/\s+/g, "");
-      if (!cleaned) return [];
+    function normalizeForScoring(text) {
+      return (text || "")
+        .replace(/[\u200B\u200C\u200D\s]/g, "")
+        .trim();
+    }
+
+    function segmentAksharaClusters(str) {
+      const clean = (str || "").replace(/\s+/g, "");
+      if (!clean) return [];
       const clusters = [];
       let current = "";
-      for (const ch of cleaned) {
-        const code = ch.codePointAt(0);
-        const isCombiningOrMark =
-          (code >= 0xA9B3 && code <= 0xA9C0) ||
-          code === 0x200C ||
-          code === 0x200D ||
-          (code >= 0xA980 && code <= 0xA983);
-        if (current && (isCombiningOrMark || current.endsWith("\uA9C0"))) {
+      const codePoints = Array.from(clean);
+
+      for (let i = 0; i < codePoints.length; i++) {
+        const ch = codePoints[i];
+        const cp = ch.codePointAt(0);
+        const isBase =
+          (cp >= 0xA984 && cp <= 0xA9B2) ||
+          (cp >= 0xA9D0 && cp <= 0xA9D9) ||
+          (cp >= 0xA9C1 && cp <= 0xA9CF);
+        const isMark =
+          (cp >= 0xA980 && cp <= 0xA983) ||
+          (cp >= 0xA9B3 && cp <= 0xA9C0) ||
+          ch === ZWNJ;
+
+        if (!current) {
+          current = ch;
+        } else if (isMark) {
+          current += ch;
+        } else if (isBase && current.endsWith(PANGKON)) {
           current += ch;
         } else {
-          if (current) clusters.push(current);
+          clusters.push(current);
           current = ch;
         }
       }
@@ -1974,173 +1885,66 @@
       return clusters;
     }
 
-    function evaluateCurrentAnswer() {
-      const q = getCurrentQuestion();
-      if (!q) return;
-      startTimerIfNeeded();
+    function evaluateJavaneseAnswer(userRaw, keyRaw) {
+      const userNorm = normalizeForScoring(userRaw);
+      const keyNorm = normalizeForScoring(keyRaw);
+      const keyClusters = segmentAksharaClusters(keyRaw.replace(/\u200C/g, ""));
+      const userClusters = segmentAksharaClusters(userRaw.replace(/\u200C/g, ""));
 
-      const userRaw = el.jawaInput.value.trim();
-      const targetRaw = q.jawa.trim();
-
-      if (!userRaw) {
-        showToast("Tulis dhisik wangsulan aksara Jawané.");
-        el.jawaInput.focus();
-        return;
+      if (!userNorm) {
+        return {
+          score: 0,
+          passed: false,
+          details: keyClusters.map((k) => ({ expected: k, actual: "—", match: false }))
+        };
       }
 
-      const normUser = userRaw.replace(/\s+/g, "");
-      const normTarget = targetRaw.replace(/\s+/g, "");
+      if (userNorm === keyNorm) {
+        return {
+          score: 100,
+          passed: true,
+          details: keyClusters.map((k) => ({ expected: k, actual: k, match: true }))
+        };
+      }
 
-      const targetClusters = splitJavaneseClusters(normTarget);
-      const userClusters = splitJavaneseClusters(normUser);
+      const maxLen = Math.max(keyClusters.length, userClusters.length, 1);
+      let matched = 0;
+      const details = [];
 
-      let score = 0;
-      if (normUser === normTarget) {
-        score = 100;
-      } else {
-        const maxLen = Math.max(targetClusters.length, userClusters.length, 1);
-        let matched = 0;
-        for (let i = 0; i < targetClusters.length; i++) {
-          if (userClusters[i] === targetClusters[i]) matched += 1;
+      for (let i = 0; i < maxLen; i++) {
+        const exp = keyClusters[i] || "";
+        const act = userClusters[i] || "";
+        const isMatch = exp !== "" && exp === act;
+        if (isMatch) matched++;
+        if (exp || act) {
+          details.push({
+            expected: exp || "(lebih)",
+            actual: act || "(kosong)",
+            match: isMatch
+          });
         }
-        score = Math.round((matched / maxLen) * 100);
       }
 
-      appState.scores[appState.grade][q.id] = score;
-      appState.answers[appState.grade][q.id] = userRaw;
-      saveState();
-
-      const passed = score >= appState.kkm;
-      el.evaluationPanel.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "bg-rose-50", "border-rose-300");
-      if (passed) {
-        el.evaluationPanel.classList.add("bg-emerald-50", "border-emerald-300");
-        el.evalStatusTitle.textContent = score === 100 ? "Sampurna! Wangsulan Trep 100%" : "Lulus KKM! Wangsulan Wis Becik";
-        el.evalStatusTitle.className = "text-sm sm:text-base font-extrabold text-emerald-900";
-        el.evalStatusDesc.textContent = q.hint || "Panulisan wis cocog karo Paugeran Sriwedari.";
-        el.evalScoreBadge.className = "px-4 py-2 rounded-xl text-lg font-black shadow-xs bg-emerald-600 text-white";
-      } else {
-        el.evaluationPanel.classList.add("bg-rose-50", "border-rose-300");
-        el.evalStatusTitle.textContent = "Durung Trep KKM — Mangga Dipriksa Manèh";
-        el.evalStatusTitle.className = "text-sm sm:text-base font-extrabold text-rose-900";
-        el.evalStatusDesc.textContent = q.hint || "Priksa manèh sandhangan, pasangan, utawa panulis rangkep.";
-        el.evalScoreBadge.className = "px-4 py-2 rounded-xl text-lg font-black shadow-xs bg-rose-600 text-white";
-      }
-      el.evalScoreBadge.textContent = `${score}%`;
-
-      el.clusterComparison.innerHTML = "";
-      const maxClusters = Math.max(targetClusters.length, userClusters.length);
-      for (let i = 0; i < maxClusters; i++) {
-        const exp = targetClusters[i] || "∅";
-        const got = userClusters[i] || "∅";
-        const ok = exp === got;
-        const chip = document.createElement("div");
-        chip.className = `px-2.5 py-1.5 rounded-xl border text-center ${
-          ok ? "bg-emerald-100/80 border-emerald-300 text-emerald-950" : "bg-rose-100/80 border-rose-300 text-rose-950"
-        }`;
-        chip.innerHTML = `
-          <div class="font-jawa text-lg leading-snug">${got}</div>
-          <div class="text-[10px] font-bold">${ok ? "✓ Trep" : `Kuduné: <span class="font-jawa text-xs">${exp}</span>`}</div>
-        `;
-        el.clusterComparison.appendChild(chip);
-      }
-
-      el.referenceKeyText.textContent = targetRaw;
-      renderStatsAndGrid();
+      const score = Math.round((matched / maxLen) * 100);
+      return {
+        score,
+        passed: score >= appState.kkm,
+        details
+      };
     }
 
-    function renderStatsAndGrid() {
-      const list = appState.questions[appState.grade] || [];
-      const gradeScores = appState.scores[appState.grade] || {};
-      let passedCount = 0;
-      let failedCount = 0;
-      let totalScore = 0;
-
-      el.kkmLabel.textContent = String(appState.kkm);
-      if (el.kkmStripLabel) el.kkmStripLabel.textContent = String(appState.kkm);
-      el.questionNumberGrid.innerHTML = "";
-
-      list.forEach((item, idx) => {
-        const sc = gradeScores[item.id];
-        const isPassed = typeof sc === "number" && sc >= appState.kkm;
-        if (typeof sc === "number") {
-          totalScore += sc;
-          if (isPassed) passedCount += 1;
-          else failedCount += 1;
-        }
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = String(idx + 1);
-        const isActive = idx === appState.questionIndex;
-
-        if (isPassed) {
-          btn.style.background = "#10b981";
-          btn.style.borderColor = "#059669";
-          btn.style.color = "#ffffff";
-        } else if (typeof sc === "number") {
-          btn.style.background = "#fef3c7";
-          btn.style.borderColor = "#f59e0b";
-          btn.style.color = "#92400e";
-        }
-
-        if (isActive) {
-          btn.style.outline = "2.5px solid #db2777";
-          btn.style.outlineOffset = "2px";
-        }
-
-        btn.addEventListener("click", () => {
-          appState.questionIndex = idx;
-          saveState();
-          renderCurrentQuestion();
-        });
-        el.questionNumberGrid.appendChild(btn);
-      });
-
-      const unansweredCount = Math.max(0, list.length - passedCount - failedCount);
-      const legendPassed = document.getElementById("legendPassedCount");
-      const legendFailed = document.getElementById("legendFailedCount");
-      const legendUnanswered = document.getElementById("legendUnansweredCount");
-      if (legendPassed) legendPassed.textContent = String(passedCount);
-      if (legendFailed) legendFailed.textContent = String(failedCount);
-      if (legendUnanswered) legendUnanswered.textContent = String(unansweredCount);
-
-      const avg = list.length > 0 ? Math.round(totalScore / list.length) : 0;
-      el.statPassed.textContent = `${passedCount} / ${list.length}`;
-      el.statAvg.textContent = `${avg}%`;
-    }
-
-    function renderCurrentQuestion() {
-      const list = appState.questions[appState.grade] || [];
-      const q = getCurrentQuestion();
-      if (!q) return;
-
-      el.badgeGradeTopic.textContent = `${appState.grade} • ${q.topic}`;
-      el.badgeQuestionNumber.textContent = `${appState.questionIndex + 1}`;
-      if (el.questionCircleNum) el.questionCircleNum.textContent = `${appState.questionIndex + 1}`;
-      if (el.topbarSessionLabel) el.topbarSessionLabel.textContent = `Sesi Nyerat Aksara Jawa (${appState.grade})`;
-      el.questionLatinText.textContent = q.latin;
-
-      const savedAns = appState.answers[appState.grade][q.id] || "";
-      el.jawaInput.value = savedAns;
-      el.charCounter.textContent = `${Array.from(savedAns).length} karakter`;
-      el.evaluationPanel.classList.add("hidden");
-
-      document.querySelectorAll(".grade-tab").forEach((tab) => {
-        const active = tab.dataset.grade === appState.grade;
-        tab.classList.toggle("active", active);
-        if (!tab.classList.contains("sidebar-grade-btn")) {
-          tab.style.background = active ? "#db2777" : "transparent";
-          tab.style.color = active ? "#ffffff" : "#9d174d";
-        }
-      });
-
-      renderStatsAndGrid();
-    }
-
-    function applyViewMode() {
+    // =========================================================================
+    // 5. RENDER TAMPILAN, PAPAN KETIK SNI 9048:2021, & STATISTIK
+    // =========================================================================
+    function applyResponsiveViewMode() {
       const mode = appState.viewMode;
-      const isMobile = mode === "mobile" || (mode === "auto" && window.innerWidth < 768);
-      document.body.classList.toggle("mobile-mode", isMobile);
+      const isNarrow = window.innerWidth <= 640;
+      const useMobile = mode === "mobile" || (mode === "auto" && isNarrow);
+      document.body.classList.toggle("mobile-mode", useMobile);
+
+      if (el.jawaInput) {
+        el.jawaInput.setAttribute("inputmode", useMobile ? "none" : "text");
+      }
 
       document.querySelectorAll(".view-mode-btn").forEach((btn) => {
         const active = btn.dataset.view === mode;
@@ -2149,246 +1953,749 @@
       });
     }
 
-    function updateFullscreenButton() {
-      const btn = document.getElementById("btnToggleFullscreen");
-      if (!btn) return;
-      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-      btn.textContent = isFs ? "Exit Fullscreen" : "Fullscreen";
+    function insertTextAtCursor(textToInsert) {
+      const input = el.jawaInput;
+      if (!input) return;
+      startTimerIfNeeded();
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      const rawNext = input.value.slice(0, start) + textToInsert + input.value.slice(end);
+      const enforced = enforcePaugeranSriwedari(rawNext);
+      const diff = enforced.length - rawNext.length;
+      input.value = enforced;
+      const newPos = Math.max(0, start + textToInsert.length + diff);
+      input.setSelectionRange(newPos, newPos);
+      input.focus();
+      onAnswerInputChanged();
+    }
+
+    function handleVirtualBackspace() {
+      const input = el.jawaInput;
+      if (!input) return;
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      if (start !== end) {
+        input.value = input.value.slice(0, start) + input.value.slice(end);
+        input.setSelectionRange(start, start);
+      } else if (start > 0) {
+        const prefixChars = Array.from(input.value.slice(0, start));
+        const removed = prefixChars.pop() || "";
+        input.value = prefixChars.join("") + input.value.slice(start);
+        const pos = Math.max(0, start - removed.length);
+        input.setSelectionRange(pos, pos);
+      }
+      input.focus();
+      onAnswerInputChanged();
+    }
+
+    function cycleShiftState() {
+      if (appState.shiftState === "off") appState.shiftState = "once";
+      else if (appState.shiftState === "once") appState.shiftState = "lock";
+      else appState.shiftState = "off";
+      renderVirtualKeyboard();
+    }
+
+    function renderVirtualKeyboard() {
+      if (!el.vkRows) return;
+      const isShift = appState.shiftState !== "off";
+
+      if (el.shiftStateText) {
+        if (appState.shiftState === "lock") el.shiftStateText.textContent = "CAPS LOCK (LEVEL 2)";
+        else if (appState.shiftState === "once") el.shiftStateText.textContent = "ON (LEVEL 2)";
+        else el.shiftStateText.textContent = "OFF (LEVEL 1)";
+      }
+
+      if (el.physicalStateText) {
+        el.physicalStateText.textContent = appState.physicalKeyboardSni
+          ? "KONVERSI QWERTY → SNI"
+          : "NATIV / NATAKSARA";
+      }
+
+      el.vkRows.innerHTML = "";
+      SNI_9048_ROWS.forEach((rowDef) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "vk-row";
+
+        rowDef.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vk-key";
+          if (item.wide) btn.classList.add("key-wide");
+          if (item.space) btn.classList.add("key-space");
+          if (item.enter) btn.classList.add("key-enter");
+
+          if (item.action === "shift") {
+            if (appState.shiftState === "lock") btn.classList.add("key-shift-lock");
+            btn.innerHTML = `<span class="vk-action-label">${appState.shiftState === "lock" ? "⇪ Lock" : "⇧ Shift"}</span>`;
+            btn.addEventListener("click", cycleShiftState);
+          } else if (item.action === "level_globe") {
+            btn.classList.add("key-special-text");
+            btn.innerHTML = `<span class="vk-action-label">🌐 ${isShift ? "L2" : "L1"}</span>`;
+            btn.addEventListener("click", () => {
+              appState.shiftState = isShift ? "off" : "lock";
+              renderVirtualKeyboard();
+            });
+          } else if (item.action === "zwnj_zwj") {
+            btn.classList.add("key-special-text");
+            btn.title = "Sisipkan pemutus pasangan (ZWNJ) untuk mencegah pasangan tumpuk tiga";
+            btn.innerHTML = `<span class="vk-action-label">ZWNJ</span>`;
+            btn.addEventListener("click", () => {
+              insertTextAtCursor(ZWNJ);
+              showToast("Pemutus pasangan (ZWNJ) disisipkan.");
+            });
+          } else if (item.action === "backspace") {
+            btn.innerHTML = `<span class="vk-action-label">⌫ Hapus</span>`;
+            btn.addEventListener("click", handleVirtualBackspace);
+          } else if (item.action === "space") {
+            btn.innerHTML = `<span class="vk-action-label">spasi</span>`;
+            btn.addEventListener("click", () => insertTextAtCursor(" "));
+          } else if (item.action === "enter") {
+            btn.innerHTML = `<span class="vk-action-label">↵ Periksa</span>`;
+            btn.addEventListener("click", checkCurrentAnswer);
+          } else {
+            const activeGlyph = isShift ? item.l2 : item.l1;
+            const altGlyph = isShift ? item.l1 : item.l2;
+            if (isShift) btn.classList.add("shift-view");
+            btn.title = `${item.key || ""} • ${isShift ? item.label2 : item.label1}`;
+            btn.innerHTML = `
+              <span class="vk-qwerty">${item.key || ""}</span>
+              <span class="vk-shift-hint">${altGlyph}</span>
+              <span class="vk-main-glyph">${activeGlyph}</span>
+            `;
+            btn.addEventListener("click", () => {
+              insertTextAtCursor(activeGlyph);
+              if (appState.shiftState === "once") {
+                appState.shiftState = "off";
+                renderVirtualKeyboard();
+              }
+            });
+          }
+
+          rowEl.appendChild(btn);
+        });
+
+        el.vkRows.appendChild(rowEl);
+      });
+    }
+
+    function onAnswerInputChanged() {
+      const grade = appState.grade;
+      const list = appState.questions[grade] || [];
+      const currentQ = list[appState.questionIndex];
+      if (!currentQ) return;
+      const val = el.jawaInput.value;
+      appState.answers[grade][currentQ.id] = val;
+      if (el.charCounter) {
+        el.charCounter.textContent = `${Array.from(val).length} karakter`;
+      }
+      saveState();
+    }
+
+    function renderCurrentQuestion() {
+      const grade = appState.grade;
+      const list = appState.questions[grade] || [];
+      if (list.length === 0) return;
+      if (appState.questionIndex >= list.length) appState.questionIndex = 0;
+
+      const q = list[appState.questionIndex];
+      const num = appState.questionIndex + 1;
+
+      if (el.questionCircleNum) el.questionCircleNum.textContent = String(num);
+      if (el.badgeQuestionNumber) el.badgeQuestionNumber.textContent = String(num);
+      if (el.badgeGradeTopic) el.badgeGradeTopic.textContent = `${grade} • ${q.topic}`;
+      if (el.topbarSessionLabel) el.topbarSessionLabel.textContent = `Sesi Nyerat Aksara Jawa (${grade})`;
+      if (el.questionLatinText) el.questionLatinText.textContent = q.latin;
+
+      const savedAnswer = appState.answers[grade]?.[q.id] || "";
+      if (el.jawaInput) {
+        el.jawaInput.value = savedAnswer;
+      }
+      if (el.charCounter) {
+        el.charCounter.textContent = `${Array.from(savedAnswer).length} karakter`;
+      }
+
+      // Highlight tab jenjang di sidebar & topbar
+      document.querySelectorAll(".grade-tab").forEach((btn) => {
+        const active = btn.dataset.grade === grade;
+        btn.classList.toggle("active", active);
+        if (!btn.classList.contains("sidebar-grade-btn")) {
+          btn.style.background = active ? "#db2777" : "transparent";
+          btn.style.color = active ? "#ffffff" : "#9d174d";
+        }
+      });
+
+      const existingScore = appState.scores[grade]?.[q.id];
+      if (typeof existingScore === "number") {
+        displayEvaluationResult(savedAnswer, q, false);
+      } else if (el.evaluationPanel) {
+        el.evaluationPanel.classList.add("hidden");
+      }
+
+      renderStatsAndGrid();
+    }
+
+    function renderStatsAndGrid() {
+      const grade = appState.grade;
+      const list = appState.questions[grade] || [];
+      const gradeScores = appState.scores[grade] || {};
+
+      let passedCount = 0;
+      let failedCount = 0;
+      let totalScore = 0;
+      let gradedCount = 0;
+
+      list.forEach((q) => {
+        const sc = gradeScores[q.id];
+        if (typeof sc === "number") {
+          gradedCount++;
+          totalScore += sc;
+          if (sc >= appState.kkm) passedCount++;
+          else failedCount++;
+        }
+      });
+
+      const unansweredCount = Math.max(0, list.length - gradedCount);
+      const avgScore = gradedCount > 0 ? Math.round(totalScore / gradedCount) : 0;
+
+      if (el.statPassed) el.statPassed.textContent = `${passedCount} / ${list.length}`;
+      if (el.statAvg) el.statAvg.textContent = `${avgScore}%`;
+      if (el.kkmLabel) el.kkmLabel.textContent = String(appState.kkm);
+      if (el.kkmStripLabel) el.kkmStripLabel.textContent = String(appState.kkm);
+      if (el.legendPassedCount) el.legendPassedCount.textContent = String(passedCount);
+      if (el.legendFailedCount) el.legendFailedCount.textContent = String(failedCount);
+      if (el.legendUnansweredCount) el.legendUnansweredCount.textContent = String(unansweredCount);
+
+      if (!el.questionNumberGrid) return;
+      el.questionNumberGrid.innerHTML = "";
+
+      list.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(idx + 1);
+        const sc = gradeScores[q.id];
+        const isCurrent = idx === appState.questionIndex;
+
+        if (typeof sc === "number") {
+          if (sc >= appState.kkm) {
+            btn.style.background = "#10b981";
+            btn.style.borderColor = "#059669";
+            btn.style.color = "#ffffff";
+          } else {
+            btn.style.background = "#fef3c7";
+            btn.style.borderColor = "#f59e0b";
+            btn.style.color = "#92400e";
+          }
+        }
+
+        if (isCurrent) {
+          btn.style.boxShadow = "0 0 0 2.5px #db2777";
+          if (typeof sc !== "number") {
+            btn.style.background = "#fce7f3";
+            btn.style.borderColor = "#db2777";
+          }
+        }
+
+        btn.addEventListener("click", () => {
+          appState.questionIndex = idx;
+          saveState();
+          renderCurrentQuestion();
+        });
+
+        el.questionNumberGrid.appendChild(btn);
+      });
+    }
+
+    function displayEvaluationResult(userRaw, questionObj, notify) {
+      const res = evaluateJavaneseAnswer(userRaw, questionObj.jawa);
+      if (!el.evaluationPanel) return;
+
+      el.evaluationPanel.classList.remove("hidden");
+      if (res.passed) {
+        el.evaluationPanel.style.background = "#ecfdf5";
+        el.evaluationPanel.style.borderColor = "#6ee7b7";
+        el.evalStatusTitle.style.color = "#065f46";
+        el.evalStatusTitle.textContent = "Lulus KKM! Penulisan Aksara Jawa Tepat.";
+        el.evalStatusDesc.textContent = questionObj.hint || "Sesuai kaidah Paugeran Sriwedari.";
+        el.evalScoreBadge.style.background = "#10b981";
+        el.evalScoreBadge.style.color = "#ffffff";
+      } else {
+        el.evaluationPanel.style.background = "#fffbeb";
+        el.evaluationPanel.style.borderColor = "#fcd34d";
+        el.evalStatusTitle.style.color = "#92400e";
+        el.evalStatusTitle.textContent = "Perlu Perbaikan (Belum Mencapai KKM)";
+        el.evalStatusDesc.textContent = questionObj.hint || "Periksa kembali sandhangan, pasangan, atau pemutus ZWNJ.";
+        el.evalScoreBadge.style.background = "#f59e0b";
+        el.evalScoreBadge.style.color = "#ffffff";
+      }
+      el.evalScoreBadge.textContent = `${res.score}%`;
+
+      el.clusterComparison.innerHTML = "";
+      res.details.forEach((d) => {
+        const chip = document.createElement("div");
+        chip.className = "px-2.5 py-1 rounded-lg border text-xs flex items-center gap-1.5";
+        chip.style.background = d.match ? "#d1fae5" : "#fee2e2";
+        chip.style.borderColor = d.match ? "#34d399" : "#fca5a5";
+        chip.style.color = d.match ? "#065f46" : "#991b1b";
+        chip.innerHTML = `<span class="font-jawa text-lg">${d.actual}</span> <span>${d.match ? "✓" : `→ <strong class="font-jawa text-base">${d.expected}</strong>`}</span>`;
+        el.clusterComparison.appendChild(chip);
+      });
+
+      if (el.referenceKeyText) {
+        el.referenceKeyText.textContent = questionObj.jawa;
+      }
+
+      if (notify) {
+        showToast(res.passed ? `Selamat! Skor ${res.score}% (Lulus KKM)` : `Skor ${res.score}% — silakan perbaiki dan coba lagi.`);
+      }
+    }
+
+    function checkCurrentAnswer() {
+      const grade = appState.grade;
+      const list = appState.questions[grade] || [];
+      const q = list[appState.questionIndex];
+      if (!q) return;
+
+      const userRaw = el.jawaInput.value;
+      const res = evaluateJavaneseAnswer(userRaw, q.jawa);
+      appState.answers[grade][q.id] = userRaw;
+      appState.scores[grade][q.id] = res.score;
+      saveState();
+      displayEvaluationResult(userRaw, q, true);
+      renderStatsAndGrid();
     }
 
     // =========================================================================
-    // 7. MODE GURU & REKAP SKOR
+    // 6. TIMER, REKAP SKOR, & MODAL MODE GURU
     // =========================================================================
+    function startTimerIfNeeded() {
+      if (appState.timerRunning) return;
+      appState.timerRunning = true;
+      setInterval(() => {
+        appState.timerSeconds++;
+        const mins = String(Math.floor(appState.timerSeconds / 60)).padStart(2, "0");
+        const secs = String(appState.timerSeconds % 60).padStart(2, "0");
+        if (el.timerDisplay) el.timerDisplay.textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
     function openRecapModal() {
       const body = document.getElementById("recapBody");
-      const list = appState.questions[appState.grade] || [];
-      const scores = appState.scores[appState.grade] || {};
-      const answers = appState.answers[appState.grade] || {};
+      if (!body) return;
+      const name = appState.studentName.trim() || "Peserta Latihan";
+      const cls = appState.studentClass.trim() || "—";
 
       let html = `
-        <div class="bg-pink-50 border border-pink-200 rounded-xl p-3 text-xs sm:text-sm">
-          <div><strong>Nama Peserta:</strong> ${appState.studentName || "-"}</div>
-          <div><strong>Kelas:</strong> ${appState.studentClass || "-"} &bull; <strong>Jenjang:</strong> ${appState.grade} &bull; <strong>KKM:</strong> ${appState.kkm}%</div>
+        <div class="p-3.5 rounded-xl bg-pink-50 border border-pink-200 flex flex-wrap justify-between gap-2 text-xs sm:text-sm">
+          <div><strong>Nama Peserta:</strong> ${name}</div>
+          <div><strong>Kelas:</strong> ${cls}</div>
+          <div><strong>KKM:</strong> ${appState.kkm}%</div>
         </div>
-        <div class="divide-y divide-pink-100 border border-pink-200 rounded-xl overflow-hidden text-xs">
       `;
 
-      list.forEach((q, idx) => {
-        const sc = scores[q.id];
-        const ans = answers[q.id] || "-";
-        const status = typeof sc === "number" ? (sc >= appState.kkm ? `Lulus (${sc}%)` : `Belum (${sc}%)`) : "Belum dikerjakan";
+      ["SD", "SMP", "SMA"].forEach((g) => {
+        const list = appState.questions[g] || [];
+        const scMap = appState.scores[g] || {};
+        let passed = 0;
+        let sum = 0;
+        let count = 0;
+        list.forEach((q) => {
+          if (typeof scMap[q.id] === "number") {
+            count++;
+            sum += scMap[q.id];
+            if (scMap[q.id] >= appState.kkm) passed++;
+          }
+        });
+        const avg = count > 0 ? Math.round(sum / count) : 0;
         html += `
-          <div class="p-2.5 flex flex-wrap items-center justify-between gap-2 bg-white">
+          <div class="p-3.5 rounded-xl border border-pink-200 bg-white flex items-center justify-between">
             <div>
-              <span class="font-bold text-pink-900">${idx + 1}. ${q.latin}</span>
-              <div class="font-jawa text-base text-pink-950 mt-0.5">${ans}</div>
+              <div class="font-extrabold text-pink-950 text-sm">Jenjang ${g}</div>
+              <div class="text-xs text-pink-700">Dikerjakan: ${count} / ${list.length} soal &bull; Lulus KKM: ${passed} soal</div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg font-bold ${
-              typeof sc === "number" && sc >= appState.kkm ? "bg-emerald-100 text-emerald-800" : "bg-pink-100 text-pink-800"
-            }">${status}</span>
+            <div class="text-right">
+              <div class="text-lg font-black text-pink-700">${avg}%</div>
+              <div class="text-[11px] text-pink-600">Rata-rata nilai</div>
+            </div>
           </div>
         `;
       });
-      html += `</div>`;
+
       body.innerHTML = html;
       document.getElementById("modalRecap").classList.remove("hidden");
     }
 
-    function openTeacherModal() {
-      document.getElementById("teacherKkmInput").value = appState.kkm;
-      renderTeacherQuestionList();
-      document.getElementById("modalTeacher").classList.remove("hidden");
+    const TEACHER_MINI_KEYS_L1 = [
+      "ꦲ","ꦤ","ꦕ","ꦫ","ꦏ","ꦢ","ꦠ","ꦱ","ꦮ","ꦭ",
+      "ꦥ","ꦣ","ꦗ","ꦪ","ꦚ","ꦩ","ꦒ","ꦧ","ꦛ","ꦔ",
+      "ꦉ","ꦊ","꧀","ꦶ","ꦸ","ꦺ","ꦺꦴ","ꦼ","ꦁ","ꦂ","ꦃ","ꦿ","ꦽ","ꦾ","꦳","꧇","꧈","꧉"
+    ];
+
+    const TEACHER_MINI_KEYS_L2 = [
+      "ꦟ","ꦑ","ꦓ","ꦖ","ꦘ","ꦡ","ꦦ","ꦨ","ꦯ","ꦰ",
+      "ꦄ","ꦆ","ꦈ","ꦌ","ꦎ","ꦐ","ꦙ","ꦬ","ꦋ",
+      "꧐","꧑","꧒","꧓","꧔","꧕","꧖","꧗","꧘","꧙","꧋","꧊","꧌","꧍"
+    ];
+
+    function insertIntoTeacherJawa(ch) {
+      const input = document.getElementById("teacherJawaInput");
+      if (!input) return;
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      const rawNext = input.value.slice(0, start) + ch + input.value.slice(end);
+      const enforced = enforcePaugeranSriwedari(rawNext);
+      const diff = enforced.length - rawNext.length;
+      input.value = enforced;
+      const pos = Math.max(0, start + ch.length + diff);
+      input.setSelectionRange(pos, pos);
+      input.focus();
+    }
+
+    function renderTeacherMiniKeyboard() {
+      const container = document.getElementById("teacherMiniKbKeys");
+      const shiftBtn = document.getElementById("btnTeacherMiniShift");
+      if (!container) return;
+
+      const isL2 = appState.teacherMiniShift;
+      if (shiftBtn) {
+        shiftBtn.textContent = isL2
+          ? "Level 2 (Murda, Swara & Angka)"
+          : "Level 1 (Nglegena & Sandhangan)";
+        shiftBtn.style.background = isL2 ? "#be185d" : "#ffffff";
+        shiftBtn.style.color = isL2 ? "#ffffff" : "#831843";
+      }
+
+      const glyphs = isL2 ? TEACHER_MINI_KEYS_L2 : TEACHER_MINI_KEYS_L1;
+      container.innerHTML = "";
+      glyphs.forEach((g) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "font-jawa px-2.5 py-1.5 rounded-lg bg-white border border-pink-300 text-base text-pink-950 hover:bg-pink-100 transition";
+        btn.textContent = g;
+        btn.addEventListener("click", () => insertIntoTeacherJawa(g));
+        container.appendChild(btn);
+      });
     }
 
     function renderTeacherQuestionList() {
-      const container = document.getElementById("teacherQuestionList");
-      const grade = appState.teacherFilterGrade;
-      const list = appState.questions[grade] || [];
+      const listEl = document.getElementById("teacherQuestionList");
+      const countBadge = document.getElementById("teacherQuestionCountBadge");
+      if (!listEl) return;
+
+      const filterGrade = appState.teacherFilterGrade || "SD";
+      const query = (appState.teacherSearchQuery || "").trim().toLowerCase();
 
       document.querySelectorAll(".teacher-filter-btn").forEach((btn) => {
-        const active = btn.dataset.teacherFilter === grade;
+        const active = btn.dataset.teacherFilter === filterGrade;
         btn.style.background = active ? "#db2777" : "transparent";
         btn.style.color = active ? "#ffffff" : "#9d174d";
       });
 
-      container.innerHTML = "";
-      list.forEach((q, idx) => {
+      const allItems = appState.questions[filterGrade] || [];
+      if (countBadge) countBadge.textContent = `${allItems.length} soal`;
+
+      const filtered = allItems
+        .map((q, originalIndex) => ({ q, originalIndex }))
+        .filter(({ q }) => {
+          if (!query) return true;
+          return (
+            q.latin.toLowerCase().includes(query) ||
+            q.topic.toLowerCase().includes(query) ||
+            q.jawa.includes(query)
+          );
+        });
+
+      listEl.innerHTML = "";
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-4 text-center text-xs text-pink-700">Tidak ada soal yang cocok dengan filter pencarian.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ q, originalIndex }) => {
         const row = document.createElement("div");
-        row.className = "p-3 bg-white flex flex-wrap items-center justify-between gap-2 text-xs";
+        row.className = "p-3 bg-white hover:bg-pink-50/60 flex flex-wrap items-center justify-between gap-2";
         row.innerHTML = `
-          <div class="space-y-0.5">
-            <div class="font-extrabold text-pink-950">${idx + 1}. ${q.latin} <span class="text-pink-600 font-semibold">(${q.topic})</span></div>
-            <div class="font-jawa text-lg text-pink-900">${q.jawa}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-pink-100 text-pink-800 text-[11px] font-extrabold">#${originalIndex + 1}</span>
+              <span class="text-[11px] font-bold text-pink-600">${q.topic}</span>
+            </div>
+            <div class="text-sm font-bold text-pink-950 mt-0.5">${q.latin}</div>
+            <div class="font-jawa text-xl text-pink-900 mt-0.5">${q.jawa}</div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" class="btn-edit-q px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 font-bold">Edit</button>
-            <button type="button" class="btn-del-q px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 font-bold">Hapus</button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-action="up" class="px-2 py-1 rounded-lg border border-pink-200 bg-pink-50 text-xs font-bold text-pink-800 hover:bg-pink-100" title="Geser naik">↑</button>
+            <button type="button" data-action="down" class="px-2 py-1 rounded-lg border border-pink-200 bg-pink-50 text-xs font-bold text-pink-800 hover:bg-pink-100" title="Geser turun">↓</button>
+            <button type="button" data-action="dup" class="px-2.5 py-1 rounded-lg border border-sky-200 bg-sky-50 text-xs font-bold text-sky-800 hover:bg-sky-100">Duplikat</button>
+            <button type="button" data-action="edit" class="px-2.5 py-1 rounded-lg border border-amber-300 bg-amber-50 text-xs font-bold text-amber-900 hover:bg-amber-100">Edit</button>
+            <button type="button" data-action="del" class="px-2.5 py-1 rounded-lg border border-rose-300 bg-rose-50 text-xs font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
           </div>
         `;
-        row.querySelector(".btn-edit-q").addEventListener("click", () => {
+
+        row.querySelector('[data-action="up"]').addEventListener("click", () => {
+          if (originalIndex > 0) {
+            const arr = appState.questions[filterGrade];
+            [arr[originalIndex - 1], arr[originalIndex]] = [arr[originalIndex], arr[originalIndex - 1]];
+            saveState();
+            renderTeacherQuestionList();
+            renderCurrentQuestion();
+          }
+        });
+
+        row.querySelector('[data-action="down"]').addEventListener("click", () => {
+          const arr = appState.questions[filterGrade];
+          if (originalIndex < arr.length - 1) {
+            [arr[originalIndex], arr[originalIndex + 1]] = [arr[originalIndex + 1], arr[originalIndex]];
+            saveState();
+            renderTeacherQuestionList();
+            renderCurrentQuestion();
+          }
+        });
+
+        row.querySelector('[data-action="dup"]').addEventListener("click", () => {
+          const clone = {
+            ...q,
+            id: `${filterGrade.toLowerCase()}-${Date.now()}`,
+            latin: `${q.latin} (salinan)`
+          };
+          appState.questions[filterGrade].splice(originalIndex + 1, 0, clone);
+          saveState();
+          renderTeacherQuestionList();
+          renderCurrentQuestion();
+          showToast("Soal berhasil diduplikasi.");
+        });
+
+        row.querySelector('[data-action="edit"]').addEventListener("click", () => {
           appState.editingQuestionId = q.id;
-          appState.editingOriginalGrade = grade;
-          document.getElementById("teacherFormTitle").textContent = `Edit Soal #${idx + 1} (${grade})`;
+          appState.editingOriginalGrade = filterGrade;
+          document.getElementById("teacherFormTitle").textContent = `Edit Soal #${originalIndex + 1} (${filterGrade})`;
           document.getElementById("btnCancelEditQuestion").classList.remove("hidden");
-          document.getElementById("teacherGradeSelect").value = grade;
+          document.getElementById("teacherGradeSelect").value = filterGrade;
           document.getElementById("teacherTopicInput").value = q.topic;
           document.getElementById("teacherLatinInput").value = q.latin;
           document.getElementById("teacherJawaInput").value = q.jawa;
           document.getElementById("teacherHintInput").value = q.hint || "";
-          const formEl = document.getElementById("teacherFormTitle");
-          if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          const editorCard = document.getElementById("teacherEditorCard");
+          if (editorCard) editorCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
           document.getElementById("teacherLatinInput").focus();
-          showToast(`Mengedit Soal #${idx + 1} (${grade}) — silakan ubah di form atas lalu klik Simpan Soal.`);
+          showToast(`Menyunting soal #${originalIndex + 1}.`);
         });
-        row.querySelector(".btn-del-q").addEventListener("click", () => {
-          appState.questions[grade] = appState.questions[grade].filter((item) => item.id !== q.id);
+
+        row.querySelector('[data-action="del"]').addEventListener("click", () => {
+          if (appState.questions[filterGrade].length <= 1) {
+            showToast("Minimal harus tersisa 1 soal pada setiap jenjang.");
+            return;
+          }
+          appState.questions[filterGrade].splice(originalIndex, 1);
           saveState();
           renderTeacherQuestionList();
           renderCurrentQuestion();
-          showToast("Soal dihapus.");
+          showToast("Soal berhasil dihapus.");
         });
-        container.appendChild(row);
+
+        listEl.appendChild(row);
       });
     }
 
-    // =========================================================================
-    // 8. EVENT LISTENERS & INISIALISASI
-    // =========================================================================
-    function bindEvents() {
-      el.studentName.addEventListener("input", (e) => {
-        appState.studentName = e.target.value;
-        saveState();
-      });
-      el.studentClass.addEventListener("input", (e) => {
-        appState.studentClass = e.target.value;
-        saveState();
-      });
+    function openTeacherModal() {
+      document.getElementById("teacherKkmInput").value = String(appState.kkm);
+      appState.teacherFilterGrade = appState.grade;
+      resetTeacherForm();
+      renderTeacherMiniKeyboard();
+      renderTeacherQuestionList();
+      document.getElementById("modalTeacher").classList.remove("hidden");
+    }
 
-      document.querySelectorAll(".grade-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          appState.grade = tab.dataset.grade;
+    function exportStandaloneOnlineHtml() {
+      try {
+        let docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const kkmRegex = /const DEFAULT_KKM = \d+;/;
+        const qRegex = /const DEFAULT_QUESTIONS = \{[\s\S]*?\n    \};/;
+
+        docHtml = docHtml.replace(kkmRegex, `const DEFAULT_KKM = ${appState.kkm};`);
+        docHtml = docHtml.replace(
+          qRegex,
+          `const DEFAULT_QUESTIONS = ${JSON.stringify(appState.questions, null, 6)};`
+        );
+
+        const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "gladhen-aksara-jawa-online.html";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("File HTML Siap Online berhasil diunduh.");
+      } catch (err) {
+        console.error("Gagal mengekspor HTML siap online:", err);
+        showToast("Gagal mengekspor file HTML.");
+      }
+    }
+
+    // =========================================================================
+    // 7. EVENT LISTENERS & INISIALISASI APLIKASI
+    // =========================================================================
+    function resetTeacherForm() {
+      appState.editingQuestionId = null;
+      appState.editingOriginalGrade = null;
+      document.getElementById("teacherFormTitle").textContent = "Tambah Soal Baru";
+      document.getElementById("btnCancelEditQuestion").classList.add("hidden");
+      document.getElementById("teacherTopicInput").value = "";
+      document.getElementById("teacherLatinInput").value = "";
+      document.getElementById("teacherJawaInput").value = "";
+      document.getElementById("teacherHintInput").value = "";
+    }
+
+    function bindEvents() {
+      // Pemilih Jenjang (Sidebar & Topbar HP)
+      document.querySelectorAll(".grade-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.grade = btn.dataset.grade;
           appState.questionIndex = 0;
           saveState();
           renderCurrentQuestion();
         });
       });
 
+      // Pemilih Mode Tampilan (Otomatis / HP / Desktop)
       document.querySelectorAll(".view-mode-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           appState.viewMode = btn.dataset.view;
           saveState();
-          applyViewMode();
+          applyResponsiveViewMode();
         });
       });
 
-      document.getElementById("btnToggleFullscreen").addEventListener("click", () => {
-        const docEl = document.documentElement;
-        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-          if (docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
-          else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
-        } else {
-          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        }
-      });
-      document.addEventListener("fullscreenchange", updateFullscreenButton);
-      document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+      window.addEventListener("resize", applyResponsiveViewMode);
 
-      el.btnPrevQuestion.addEventListener("click", () => {
-        const len = (appState.questions[appState.grade] || []).length;
-        if (len === 0) return;
-        appState.questionIndex = (appState.questionIndex - 1 + len) % len;
-        saveState();
-        renderCurrentQuestion();
+      // Fullscreen Toggle
+      const btnFs = document.getElementById("btnToggleFullscreen");
+      if (btnFs) {
+        btnFs.addEventListener("click", () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().catch(() => {});
+          } else {
+            document.exitFullscreen?.().catch(() => {});
+          }
+        });
+        document.addEventListener("fullscreenchange", () => {
+          btnFs.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
+        });
+      }
+
+      // Identitas Peserta
+      if (el.studentName) {
+        el.studentName.addEventListener("input", (e) => {
+          appState.studentName = e.target.value;
+          saveState();
+        });
+      }
+      if (el.studentClass) {
+        el.studentClass.addEventListener("input", (e) => {
+          appState.studentClass = e.target.value;
+          saveState();
+        });
+      }
+
+      // Input Aksara Jawa & Konversi Keyboard Fisik SNI
+      if (el.jawaInput) {
+        el.jawaInput.addEventListener("input", () => {
+          startTimerIfNeeded();
+          const cur = el.jawaInput.value;
+          const enforced = enforcePaugeranSriwedari(cur);
+          if (enforced !== cur) {
+            const pos = el.jawaInput.selectionStart ?? enforced.length;
+            el.jawaInput.value = enforced;
+            el.jawaInput.setSelectionRange(pos + 1, pos + 1);
+          }
+          onAnswerInputChanged();
+        });
+
+        el.jawaInput.addEventListener("keydown", (e) => {
+          if (!appState.physicalKeyboardSni) return;
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          const pair = CODE_TO_SNI_MAP[e.code];
+          if (pair) {
+            e.preventDefault();
+            const ch = e.shiftKey ? pair[1] : pair[0];
+            insertTextAtCursor(ch);
+          }
+        });
+      }
+
+      // Tombol Bantu Input & Shift
+      document.getElementById("btnInsertZwj").addEventListener("click", () => {
+        insertTextAtCursor(ZWNJ);
+        showToast("Pemutus pasangan (ZWNJ) disisipkan.");
       });
 
-      el.btnNextQuestion.addEventListener("click", () => {
-        const len = (appState.questions[appState.grade] || []).length;
-        if (len === 0) return;
-        appState.questionIndex = (appState.questionIndex + 1) % len;
-        saveState();
-        renderCurrentQuestion();
-      });
-
-      el.btnClearInput.addEventListener("click", () => {
+      document.getElementById("btnClearInput").addEventListener("click", () => {
         el.jawaInput.value = "";
-        onInputChanged();
+        onAnswerInputChanged();
         el.evaluationPanel.classList.add("hidden");
         el.jawaInput.focus();
       });
 
-      el.btnInsertZwj.addEventListener("click", () => {
-        insertAtCursor("\u200C");
-        showToast("Pemutus pasangan (ZWNJ) disisipkan.");
-      });
+      document.getElementById("btnToggleShiftTop").addEventListener("click", cycleShiftState);
 
-      el.btnCheckAnswer.addEventListener("click", evaluateCurrentAnswer);
-
-      el.btnToggleShiftTop.addEventListener("click", () => {
-        appState.shiftState = appState.shiftState === "off" ? "lock" : "off";
-        renderVirtualKeyboard();
-      });
-
-      el.btnTogglePhysicalSni.addEventListener("click", () => {
+      document.getElementById("btnTogglePhysicalSni").addEventListener("click", () => {
         appState.physicalKeyboardSni = !appState.physicalKeyboardSni;
-        el.physicalStateText.textContent = appState.physicalKeyboardSni ? "QWERTY → SNI AKTIF" : "NATIV / NATAKSARA";
+        renderVirtualKeyboard();
         showToast(
           appState.physicalKeyboardSni
-            ? "Konversi keyboard fisik QWERTY → SNI diaktifkan."
-            : "Mode keyboard fisik Nataksara / OS diaktifkan."
+            ? "Mode Konversi Keyboard Fisik QWERTY → SNI aktif."
+            : "Mode Keyboard Fisik Nativ / Nataksara aktif."
         );
       });
 
-      el.jawaInput.addEventListener("keydown", (e) => {
-        if (!appState.physicalKeyboardSni) return;
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        const mapping = CODE_TO_SNI_MAP[e.code];
-        if (mapping) {
-          e.preventDefault();
-          insertAtCursor(e.shiftKey ? mapping.shift : mapping.normal);
+      // Navigasi Soal & Pemeriksaan
+      document.getElementById("btnPrevQuestion").addEventListener("click", () => {
+        if (appState.questionIndex > 0) {
+          appState.questionIndex--;
+          saveState();
+          renderCurrentQuestion();
         }
       });
 
-      el.jawaInput.addEventListener("input", () => {
-        const enforced = enforcePaugeranSriwedari(el.jawaInput.value);
-        if (enforced !== el.jawaInput.value) {
-          const pos = el.jawaInput.selectionStart || enforced.length;
-          el.jawaInput.value = enforced;
-          el.jawaInput.setSelectionRange(pos + 1, pos + 1);
+      document.getElementById("btnNextQuestion").addEventListener("click", () => {
+        const list = appState.questions[appState.grade] || [];
+        if (appState.questionIndex < list.length - 1) {
+          appState.questionIndex++;
+          saveState();
+          renderCurrentQuestion();
         }
-        onInputChanged();
       });
 
-      document.getElementById("btnOpenGuide").addEventListener("click", () => {
-        document.getElementById("modalGuide").classList.remove("hidden");
+      document.getElementById("btnCheckAnswer").addEventListener("click", checkCurrentAnswer);
+
+      // Modal Paugeran & Rekap (Sidebar + Topbar)
+      ["btnOpenGuide", "btnSidebarGuide"].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) node.addEventListener("click", () => document.getElementById("modalGuide").classList.remove("hidden"));
       });
-      const btnSidebarGuide = document.getElementById("btnSidebarGuide");
-      if (btnSidebarGuide) {
-        btnSidebarGuide.addEventListener("click", () => {
-          document.getElementById("modalGuide").classList.remove("hidden");
-        });
-      }
 
-      document.getElementById("btnOpenRecap").addEventListener("click", openRecapModal);
-      const btnSidebarRecap = document.getElementById("btnSidebarRecap");
-      if (btnSidebarRecap) btnSidebarRecap.addEventListener("click", openRecapModal);
+      ["btnOpenRecap", "btnSidebarRecap"].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) node.addEventListener("click", openRecapModal);
+      });
 
-      const openTeacherHandler = () => {
-        if (appState.teacherAuthenticated) {
-          openTeacherModal();
-        } else {
-          const pinInput = document.getElementById("teacherPinInput");
-          pinInput.value = "";
-          document.getElementById("pinErrorMsg").classList.add("hidden");
-          document.getElementById("modalPinAuth").classList.remove("hidden");
-          setTimeout(() => pinInput.focus(), 50);
+      // Modal Autentikasi & Mode Guru (Sidebar + Topbar)
+      ["btnOpenTeacher", "btnSidebarTeacher"].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) {
+          node.addEventListener("click", () => {
+            if (appState.teacherAuthenticated) {
+              openTeacherModal();
+            } else {
+              document.getElementById("teacherPinInput").value = "";
+              document.getElementById("pinErrorMsg").classList.add("hidden");
+              document.getElementById("modalPinAuth").classList.remove("hidden");
+              setTimeout(() => document.getElementById("teacherPinInput").focus(), 50);
+            }
+          });
         }
-      };
-      document.getElementById("btnOpenTeacher").addEventListener("click", openTeacherHandler);
-      const btnSidebarTeacher = document.getElementById("btnSidebarTeacher");
-      if (btnSidebarTeacher) btnSidebarTeacher.addEventListener("click", openTeacherHandler);
+      });
 
-      const verifyTeacherPin = () => {
+      document.getElementById("btnVerifyPin").addEventListener("click", () => {
         const val = document.getElementById("teacherPinInput").value.trim();
         if (val === TEACHER_PASSCODE) {
           appState.teacherAuthenticated = true;
@@ -2397,12 +2704,12 @@
         } else {
           document.getElementById("pinErrorMsg").classList.remove("hidden");
         }
-      };
-      document.getElementById("btnVerifyPin").addEventListener("click", verifyTeacherPin);
+      });
+
       document.getElementById("teacherPinInput").addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          verifyTeacherPin();
+          document.getElementById("btnVerifyPin").click();
         }
       });
 
@@ -2412,12 +2719,82 @@
         showToast("Sesi Mode Guru dikunci.");
       });
 
+      // Tutup Semua Modal
       document.querySelectorAll("[data-close-modal]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const targetId = btn.getAttribute("data-close-modal");
+          const targetId = btn.dataset.closeModal;
           const modal = document.getElementById(targetId);
           if (modal) modal.classList.add("hidden");
         });
+      });
+
+      // Simpan KKM & Form Soal Mode Guru
+      document.getElementById("btnSaveKkm").addEventListener("click", () => {
+        const val = parseInt(document.getElementById("teacherKkmInput").value, 10);
+        if (isNaN(val) || val < 1 || val > 100) {
+          showToast("Nilai KKM harus antara 1 sampai 100.");
+          return;
+        }
+        appState.kkm = val;
+        saveState();
+        renderCurrentQuestion();
+        showToast(`Batas KKM diperbarui menjadi ${val}%.`);
+      });
+
+      document.getElementById("btnCancelEditQuestion").addEventListener("click", resetTeacherForm);
+
+      document.getElementById("btnSaveQuestionForm").addEventListener("click", () => {
+        const targetGrade = document.getElementById("teacherGradeSelect").value;
+        const topic = document.getElementById("teacherTopicInput").value.trim() || "Materi Umum";
+        const latin = document.getElementById("teacherLatinInput").value.trim();
+        const jawa = enforcePaugeranSriwedari(document.getElementById("teacherJawaInput").value.trim());
+        const hint = document.getElementById("teacherHintInput").value.trim();
+
+        if (!latin || !jawa) {
+          showToast("Soal Teks Latin dan Kunci Jawaban Aksara Jawa wajib diisi.");
+          return;
+        }
+
+        if (appState.editingQuestionId) {
+          const origGrade = appState.editingOriginalGrade || targetGrade;
+          if (origGrade === targetGrade) {
+            const idx = appState.questions[targetGrade].findIndex((q) => q.id === appState.editingQuestionId);
+            if (idx !== -1) {
+              appState.questions[targetGrade][idx] = {
+                ...appState.questions[targetGrade][idx],
+                topic,
+                latin,
+                jawa,
+                hint
+              };
+            }
+          } else {
+            appState.questions[origGrade] = appState.questions[origGrade].filter((q) => q.id !== appState.editingQuestionId);
+            appState.questions[targetGrade].push({
+              id: `${targetGrade.toLowerCase()}-${Date.now()}`,
+              topic,
+              latin,
+              jawa,
+              hint
+            });
+          }
+          showToast("Perubahan soal berhasil disimpan.");
+        } else {
+          appState.questions[targetGrade].push({
+            id: `${targetGrade.toLowerCase()}-${Date.now()}`,
+            topic,
+            latin,
+            jawa,
+            hint
+          });
+          showToast("Soal baru berhasil ditambahkan.");
+        }
+
+        appState.teacherFilterGrade = targetGrade;
+        resetTeacherForm();
+        saveState();
+        renderTeacherQuestionList();
+        renderCurrentQuestion();
       });
 
       document.querySelectorAll(".teacher-filter-btn").forEach((btn) => {
@@ -2427,77 +2804,45 @@
         });
       });
 
-      document.getElementById("btnSaveKkm").addEventListener("click", () => {
-        const val = parseInt(document.getElementById("teacherKkmInput").value, 10);
-        if (val >= 1 && val <= 100) {
-          appState.kkm = val;
-          saveState();
-          renderStatsAndGrid();
-          showToast(`KKM diperbarui menjadi ${val}%.`);
-        }
-      });
-
-      document.getElementById("btnCancelEditQuestion").addEventListener("click", () => {
-        appState.editingQuestionId = null;
-        appState.editingOriginalGrade = null;
-        document.getElementById("teacherFormTitle").textContent = "Tambah Soal Baru";
-        document.getElementById("btnCancelEditQuestion").classList.add("hidden");
-        document.getElementById("teacherTopicInput").value = "";
-        document.getElementById("teacherLatinInput").value = "";
-        document.getElementById("teacherJawaInput").value = "";
-        document.getElementById("teacherHintInput").value = "";
-      });
-
-      document.getElementById("btnSaveQuestionForm").addEventListener("click", () => {
-        const grade = document.getElementById("teacherGradeSelect").value;
-        const topic = document.getElementById("teacherTopicInput").value.trim() || "Latihan";
-        const latin = document.getElementById("teacherLatinInput").value.trim();
-        const jawa = document.getElementById("teacherJawaInput").value.trim();
-        const hint = document.getElementById("teacherHintInput").value.trim();
-
-        if (!latin || !jawa) {
-          showToast("Soal Latin lan Kunci Aksara Jawa wajib diisi.");
-          return;
-        }
-
-        if (appState.editingQuestionId) {
-          const origGrade = appState.editingOriginalGrade || grade;
-          const origList = appState.questions[origGrade] || [];
-          const idx = origList.findIndex((q) => q.id === appState.editingQuestionId);
-          if (idx !== -1) {
-            const updatedItem = { ...origList[idx], topic, latin, jawa, hint };
-            if (origGrade === grade) {
-              appState.questions[grade][idx] = updatedItem;
-            } else {
-              appState.questions[origGrade].splice(idx, 1);
-              appState.questions[grade].push(updatedItem);
-            }
-          }
-          appState.editingQuestionId = null;
-          appState.editingOriginalGrade = null;
-          document.getElementById("teacherFormTitle").textContent = "Tambah Soal Baru";
-          document.getElementById("btnCancelEditQuestion").classList.add("hidden");
-        } else {
-          appState.questions[grade].push({
-            id: `${grade.toLowerCase()}-${Date.now()}`,
-            topic,
-            latin,
-            jawa,
-            hint
-          });
-        }
-
-        document.getElementById("teacherTopicInput").value = "";
-        document.getElementById("teacherLatinInput").value = "";
-        document.getElementById("teacherJawaInput").value = "";
-        document.getElementById("teacherHintInput").value = "";
-
-        appState.teacherFilterGrade = grade;
-        saveState();
+      document.getElementById("teacherSearchInput").addEventListener("input", (e) => {
+        appState.teacherSearchQuery = e.target.value;
         renderTeacherQuestionList();
-        renderCurrentQuestion();
-        showToast("Soal berhasil disimpan.");
       });
+
+      document.getElementById("btnTeacherToggleMiniKb").addEventListener("click", () => {
+        const kb = document.getElementById("teacherMiniKeyboard");
+        if (kb) kb.classList.toggle("hidden");
+      });
+
+      document.getElementById("btnTeacherInsertZwnj").addEventListener("click", () => {
+        insertIntoTeacherJawa(ZWNJ);
+        showToast("Pemutus pasangan (ZWNJ) disisipkan ke Kunci Jawaban.");
+      });
+
+      document.getElementById("btnTeacherMiniShift").addEventListener("click", () => {
+        appState.teacherMiniShift = !appState.teacherMiniShift;
+        renderTeacherMiniKeyboard();
+      });
+
+      document.getElementById("btnTeacherMiniBackspace").addEventListener("click", () => {
+        const input = document.getElementById("teacherJawaInput");
+        if (!input) return;
+        const start = input.selectionStart ?? input.value.length;
+        const end = input.selectionEnd ?? input.value.length;
+        if (start !== end) {
+          input.value = input.value.slice(0, start) + input.value.slice(end);
+          input.setSelectionRange(start, start);
+        } else if (start > 0) {
+          const chars = Array.from(input.value.slice(0, start));
+          const removed = chars.pop() || "";
+          input.value = chars.join("") + input.value.slice(start);
+          const pos = Math.max(0, start - removed.length);
+          input.setSelectionRange(pos, pos);
+        }
+        input.focus();
+      });
+
+      document.getElementById("btnExportDeployHtml").addEventListener("click", exportStandaloneOnlineHtml);
 
       document.getElementById("btnCopyLockedCode").addEventListener("click", () => {
         const text = JSON.stringify(appState.questions, null, 2);
@@ -2507,66 +2852,69 @@
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        showToast("Data soal terkunci berhasil disalin ke clipboard.");
+        showToast("Data JSON bank soal disalin ke papan klip.");
       });
 
       document.getElementById("btnExportBankJson").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(appState.questions, null, 2)], { type: "application/json" });
+        const payload = {
+          version: LOCKED_BASELINE_VERSION,
+          kkm: appState.kkm,
+          questions: appState.questions
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "bank-soal-aksara-jawa.json";
+        a.download = "backup-bank-soal-aksara-jawa.json";
         a.click();
         URL.revokeObjectURL(url);
+        showToast("Backup JSON bank soal berhasil diunduh.");
       });
 
       document.getElementById("inputImportBankJson").addEventListener("change", (e) => {
-        const file = e.target.files[0];
+        const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = (ev) => {
+        reader.onload = () => {
           try {
-            const data = JSON.parse(ev.target.result);
-            if (data.SD && data.SMP && data.SMA) {
-              appState.questions = data;
+            const parsed = JSON.parse(String(reader.result));
+            const importedQ = parsed.questions || parsed;
+            if (importedQ && importedQ.SD && importedQ.SMP && importedQ.SMA) {
+              appState.questions = importedQ;
+              if (typeof parsed.kkm === "number") appState.kkm = parsed.kkm;
               saveState();
               renderTeacherQuestionList();
               renderCurrentQuestion();
-              showToast("Backup soal berhasil dimuat.");
+              showToast("Bank soal dari file backup berhasil dimuat.");
+            } else {
+              showToast("Format file JSON tidak valid.");
             }
           } catch (err) {
-            showToast("Format file JSON tidak valid.");
+            showToast("Gagal membaca file backup JSON.");
           }
         };
         reader.readAsText(file);
+        e.target.value = "";
       });
 
       document.getElementById("btnResetDefaultQuestions").addEventListener("click", () => {
         appState.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+        appState.kkm = DEFAULT_KKM;
         saveState();
         renderTeacherQuestionList();
         renderCurrentQuestion();
-        showToast("20 soal bawaan per jenjang berhasil dipulihkan.");
+        showToast("Bank soal bawaan berhasil dipulihkan.");
       });
-
-      window.addEventListener("resize", applyViewMode);
     }
 
-    function initApp() {
-      loadState();
-      if (el.studentName) el.studentName.value = appState.studentName;
-      if (el.studentClass) el.studentClass.value = appState.studentClass;
-      renderVirtualKeyboard();
-      applyViewMode();
-      renderCurrentQuestion();
-      bindEvents();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initApp);
-    } else {
-      initApp();
-    }
+    // Inisialisasi saat halaman siap
+    loadState();
+    if (el.studentName) el.studentName.value = appState.studentName;
+    if (el.studentClass) el.studentClass.value = appState.studentClass;
+    applyResponsiveViewMode();
+    renderVirtualKeyboard();
+    bindEvents();
+    renderCurrentQuestion();
   </script>
 </body>
 </html>
