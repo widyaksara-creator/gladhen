@@ -986,10 +986,299 @@
     .animate-fade-up {
       animation: fadeSlideUp 0.25s ease-out;
     }
+
+    /* =====================================================================
+       LANDING PAGE (KACA GLADHÈN AKSARA JAWA - NUANSA PINK PLUM & MAGENTA)
+       ===================================================================== */
+    .landing-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(155deg, #3b0d24 0%, #5c1338 55%, #831843 100%);
+      color: #fff5f9;
+    }
+
+    .landing-navbar {
+      border-bottom: 1px solid rgba(251, 207, 232, 0.16);
+      background: rgba(42, 8, 25, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .landing-navbar-inner {
+      max-width: 74rem;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .landing-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .landing-brand-badge {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.65rem;
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      border: 1.5px solid #f9a8d4;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.35);
+    }
+
+    .landing-hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 2.75rem 1.5rem;
+    }
+
+    .landing-hero-grid {
+      max-width: 74rem;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .landing-hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3rem;
+      }
+    }
+
+    .landing-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .landing-title-pink {
+      color: #f9a8d4;
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    .landing-right-quote {
+      border-left: 1px solid rgba(249, 168, 212, 0.24);
+      padding-left: 2rem;
+    }
+
+    @media (max-width: 899px) {
+      .landing-right-quote {
+        border-left: none;
+        border-top: 1px solid rgba(249, 168, 212, 0.24);
+        padding-left: 0;
+        padding-top: 1.5rem;
+      }
+    }
+
+    .landing-footer-center {
+      background: #fdf2f6;
+      color: #500724;
+      border-top: 2px solid #f472b6;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+    }
+
+    #modalAuthPortal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(59, 13, 36, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #modalAuthPortal > div {
+      background: #ffffff;
+      color: #3f1d2e;
+      border: 2px solid #f472b6;
+      border-radius: 1.1rem;
+      width: 100%;
+      max-width: 26rem;
+      padding: 1.25rem;
+      box-shadow: 0 18px 40px rgba(80, 7, 36, 0.38);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <div class="app-shell">
+  <!-- =====================================================================
+       LANDING PAGE (KACA GLADHÈN AKSARA JAWA)
+       ===================================================================== -->
+  <section id="landingScreen" class="landing-screen">
+    <nav class="landing-navbar">
+      <div class="landing-navbar-inner">
+        <div class="landing-brand">
+          <div class="landing-brand-badge font-jawa">ꦱ</div>
+          <div>
+            <div class="text-sm sm:text-base font-extrabold tracking-wide text-white">KACA GLADHÈN AKSARA JAWA</div>
+            <div class="font-jawa text-xs text-pink-200/90">ꦒ꧀ꦭꦣꦺꦤ꧀ꦚꦼꦫꦠ꧀ꦲꦏ꧀ꦱꦫꦗꦮ</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnLandingLogin" class="px-4 py-1.5 rounded-lg border border-pink-200/35 text-xs sm:text-sm font-semibold text-pink-50 hover:bg-pink-500/20 transition">
+            Masuk
+          </button>
+          <button type="button" id="btnLandingRegister" class="px-4 py-1.5 rounded-lg bg-pink-500 hover:bg-pink-400 text-white text-xs sm:text-sm font-extrabold transition shadow-sm">
+            Daftar
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="landing-hero">
+      <div class="landing-hero-grid">
+        <!-- Kolom Kiri -->
+        <div class="space-y-4">
+          <h1 class="landing-title">
+            Kaca Gladhèn
+            <span class="landing-title-pink">Aksara Jawa.</span>
+          </h1>
+
+          <p class="font-jawa text-base sm:text-lg text-pink-100/95 leading-relaxed">
+            ꧋ꦥꦶꦫꦤ꧀ꦠꦶꦒ꧀ꦭꦣꦺꦤ꧀ꦲꦏ꧀ꦱꦫꦗꦮ꧉
+          </p>
+
+          <p class="text-xs sm:text-sm text-pink-100/80 leading-relaxed max-w-xl">
+            Sarana latihan menulis aksara Jawa digital jenjang SD, SMP, dan SMA berbasis kaidah Paugeran Sriwedari dengan evaluasi gugus aksara otomatis.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="button" id="btnHeroStart" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white text-xs sm:text-sm font-extrabold transition shadow-md">
+              Masuk Gladhèn &rarr;
+            </button>
+            <button type="button" id="btnHeroRecap" class="px-4 py-2.5 rounded-xl border border-pink-200/30 bg-white/10 hover:bg-white/15 text-pink-50 text-xs sm:text-sm font-semibold transition">
+              Lihat Hasil
+            </button>
+            <button type="button" id="btnHeroAdmin" class="px-4 py-2.5 rounded-xl border border-pink-300/50 text-pink-200 hover:bg-pink-500/20 text-xs sm:text-sm font-semibold transition">
+              Masuk Admin
+            </button>
+          </div>
+
+          <div class="pt-1 text-[11px] text-pink-200/75">
+            <span class="font-jawa text-sm text-pink-200 block mb-0.5">ꦌꦱ꧀꧈ꦣꦺ꧉ &bull; ꦌꦱ꧀꧈ꦌꦩ꧀꧈ꦥꦺ꧉ &bull; ꦌꦱ꧀꧈ꦌꦩ꧀꧈ꦄ꧉</span>
+            Jenjang SD (Dasar) &bull; SMP (Dwita) &bull; SMA (Murda &amp; Swara)
+          </div>
+        </div>
+
+        <!-- Kolom Kanan -->
+        <div class="landing-right-quote space-y-3">
+          <div class="font-jawa text-xl sm:text-2xl text-pink-100 leading-relaxed italic">
+            “ꦩꦂꦱꦸꦢꦶꦭꦁꦒꦼꦁꦔꦶꦁꦧꦱꦭꦤ꧀ꦲꦏ꧀ꦱꦫꦗꦮ꧈<br />ꦔꦽꦩ꧀ꦧꦏꦱꦼꦩ꧀ꦥꦸꦭꦸꦂꦱꦭꦮꦱ꧀ꦱꦺ”
+          </div>
+          <p class="font-jawa text-sm sm:text-base text-pink-100/85 leading-relaxed">
+            ꧋ꦱꦶꦤꦲꦸꦤꦸꦭꦶꦱ꧀ꦲꦏ꧀ꦱꦫꦗꦮꦏꦤ꧀ꦛꦶꦧꦼꦤꦼꦂꦩꦶꦠꦸꦫꦸꦠ꧀ꦥꦲꦸꦒꦼꦫꦤ꧀ꦏꦁꦮꦸꦱ꧀ꦠꦶꦤꦼꦠꦼꦥ꧀ꦥꦏꦺ꧉
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Center dengan Aksara Jawa -->
+    <footer class="landing-footer-center">
+      <div class="font-jawa text-xl sm:text-2xl font-semibold tracking-wide">ꦱꦼꦠꦾꦲꦩꦿꦶꦃꦥꦿꦱꦗ</div>
+      <div class="font-jawa text-lg sm:text-xl font-semibold">꧇꧑꧙꧖꧐꧇</div>
+    </footer>
+  </section>
+
+  <!-- MODAL PORTAL MASUK / DAFTAR PESERTA & ADMIN -->
+  <div id="modalAuthPortal" class="hidden">
+    <div class="space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-2.5">
+        <div class="flex gap-1.5 bg-pink-50 p-1 rounded-xl border border-pink-200">
+          <button type="button" data-auth-tab="register" class="auth-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold">Daftar Peserta</button>
+          <button type="button" data-auth-tab="login" class="auth-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold">Masuk Peserta</button>
+          <button type="button" data-auth-tab="admin" class="auth-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold">Admin</button>
+        </div>
+        <button type="button" data-close-modal="modalAuthPortal" class="text-xs font-bold text-pink-700 hover:text-pink-950">Tutup</button>
+      </div>
+
+      <!-- Tab Daftar Peserta Baru -->
+      <div id="authPaneRegister" class="space-y-3">
+        <p class="text-xs text-pink-900/80">Peserta baru wajib mendaftarkan identitas sebelum memasuki ruang gladhèn.</p>
+        <div>
+          <label class="block text-xs font-bold text-pink-900 mb-1">Nama Lengkap Peserta</label>
+          <input id="regStudentName" type="text" placeholder="Contoh: Raka Pratama" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-pink-900 mb-1">Kelas / Sekolah</label>
+            <input id="regStudentClass" type="text" placeholder="Contoh: VIII-A" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-pink-900 mb-1">Jenjang Awal</label>
+            <select id="regStudentGrade" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm font-semibold text-pink-950">
+              <option value="SD">SD</option>
+              <option value="SMP">SMP</option>
+              <option value="SMA">SMA</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-pink-900 mb-1">Buat PIN Peserta (4–6 digit)</label>
+          <input id="regStudentPin" type="password" placeholder="Misal: 1234" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+        <div id="regErrorMsg" class="hidden text-xs font-semibold text-rose-600"></div>
+        <button type="button" id="btnSubmitRegister" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white text-sm font-extrabold transition shadow-sm">
+          Daftar &amp; Mulai Gladhèn
+        </button>
+      </div>
+
+      <!-- Tab Masuk Peserta Terdaftar -->
+      <div id="authPaneLogin" class="hidden space-y-3">
+        <p class="text-xs text-pink-900/80">Masuk menggunakan Nama Lengkap dan PIN yang telah Anda daftarkan.</p>
+        <div>
+          <label class="block text-xs font-bold text-pink-900 mb-1">Nama Lengkap Peserta</label>
+          <input id="loginStudentName" type="text" placeholder="Ketik nama terdaftar..." class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-pink-900 mb-1">PIN Peserta</label>
+          <input id="loginStudentPin" type="password" placeholder="Masukkan PIN..." class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+        <div id="loginErrorMsg" class="hidden text-xs font-semibold text-rose-600"></div>
+        <button type="button" id="btnSubmitLogin" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white text-sm font-extrabold transition shadow-sm">
+          Masuk Ruang Gladhèn
+        </button>
+      </div>
+
+      <!-- Tab Masuk Admin / Guru -->
+      <div id="authPaneAdmin" class="hidden space-y-3">
+        <p class="text-xs text-pink-900/80">Masuk sebagai Admin / Guru untuk mengelola bank soal dan KKM.</p>
+        <div>
+          <label class="block text-xs font-bold text-pink-900 mb-1">Sandi Admin / Guru</label>
+          <input id="portalAdminPin" type="password" placeholder="Masukkan sandi guru..." class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+        <div id="portalAdminError" class="hidden text-xs font-semibold text-rose-600">Sandi admin tidak sesuai.</div>
+        <button type="button" id="btnSubmitPortalAdmin" class="w-full py-2.5 rounded-xl bg-pink-700 hover:bg-pink-800 text-white text-sm font-extrabold transition shadow-sm">
+          Masuk Admin &amp; Mode Guru
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
     <!-- SIDEBAR NAVIGASI KIRI (Seperti SIAP-JAWA) -->
     <aside class="app-sidebar">
       <div>
@@ -1032,6 +1321,9 @@
           </button>
           <button type="button" id="btnSidebarTeacher" class="sidebar-menu-btn">
             <span>🔐 Mode Guru</span>
+          </button>
+          <button type="button" id="btnSidebarBackLanding" class="sidebar-menu-btn">
+            <span>🏠 Kaca Ngarep (Keluar)</span>
           </button>
         </div>
 
@@ -1084,6 +1376,7 @@
             <button type="button" id="btnOpenGuide" class="nav-action-btn">Paugeran</button>
             <button type="button" id="btnOpenRecap" class="nav-action-btn">Rekap</button>
             <button type="button" id="btnOpenTeacher" class="nav-action-btn" style="background:linear-gradient(90deg,#db2777,#e11d48);color:#fff;border-color:#be185d;">Mode Guru</button>
+            <button type="button" id="btnBackToLanding" class="nav-action-btn" title="Kembali ke halaman depan">Beranda</button>
 
             <!-- Kartu Identitas Peserta di Kanan Atas (Seperti Peserta Amrih) -->
             <div class="identity-pill-group">
@@ -1482,6 +1775,7 @@
     // aturan Paugeran Sriwedari, dan tampilan HP/Desktop dikunci pada baseline ini.
     const LOCKED_BASELINE_VERSION = "2026.12.14-locked-v1";
     const STORAGE_KEY = "gladhen_aksara_jawa_bank_v1";
+    const USERS_STORAGE_KEY = "gladhen_aksara_jawa_users_v1";
     const DEFAULT_KKM = 75;
     const LEGACY_STORAGE_KEYS = [
       "gladhen_aksara_jawa_v9",
@@ -1569,19 +1863,19 @@
     // 2. PEMETAAN PAPAN KETIK SNI 9048:2021 (GAMBAR 13 LEVEL 1 & GAMBAR 14 LEVEL 2)
     // =========================================================================
     const CODE_TO_SNI_MAP = {
-      Backquote: ["꧇", "꧋"],
+      Backquote: ["꧇", "꧊"],
       Digit1: ["꧑", "ꦴ"],
-      Digit2: ["꧒", "ꧏ"],
-      Digit3: ["꧓", "ꦾ"],
-      Digit4: ["꧔", "ꦽ"],
-      Digit5: ["꧕", "ꦛ"],
-      Digit6: ["꧖", "ꦾ"],
-      Digit7: ["꧗", "ꦈ"],
-      Digit8: ["꧘", "ꦆ"],
+      Digit2: ["꧒", "ꦵ"],
+      Digit3: ["꧓", "꧆"],
+      Digit4: ["꧔", "꧞"],
+      Digit5: ["꧕", "꧟"],
+      Digit6: ["꧖", "꧃"],
+      Digit7: ["꧗", "꧄"],
+      Digit8: ["꧘", "꧅"],
       Digit9: ["꧙", "ꦎ"],
       Digit0: ["꧐", "ꦦ"],
-      Minus: ["꧉", "꧌"],
-      Equal: ["꧈", "꧍"],
+      Minus: ["꦳", "ꦷ"],
+      Equal: ["ꦀ", "ꦙ"],
       KeyQ: ["꧀", "ꦐ"],
       KeyW: ["ꦮ", "ꦻ"],
       KeyE: ["ꦺ", "ꦌ"],
@@ -1592,8 +1886,8 @@
       KeyI: ["ꦶ", "ꦆ"],
       KeyO: ["ꦺꦴ", "ꦎ"],
       KeyP: ["ꦥ", "ꦦ"],
-      BracketLeft: ["ꦟ", "꧌"],
-      BracketRight: ["ꦑ", "꧍"],
+      BracketLeft: ["ꦁ", "꧁"],
+      BracketRight: ["ꦂ", "꧂"],
       Backslash: ["꧈", "꧊"],
       KeyA: ["ꦔ", "ꦄ"],
       KeyS: ["ꦱ", "ꦯ"],
@@ -1612,24 +1906,24 @@
       KeyV: ["ꦊ", "ꦋ"],
       KeyB: ["ꦧ", "ꦨ"],
       KeyN: ["ꦤ", "ꦟ"],
-      KeyM: ["ꦩ", "ꦻ"],
+      KeyM: ["ꦩ", "ꦍ"],
       Comma: ["꧈", "ꦹ"],
-      Period: ["꧉", "ꦷ"],
-      Slash: ["꧉", "ꦷ"]
+      Period: ["꧉", "ꦅ"],
+      Slash: ["꧉", "ꦇ"]
     };
 
     const SNI_9048_ROWS = [
       // Baris E (E01 - E11)
       [
-        { code: "Backquote", key: "`", l1: "꧇", l2: "꧋", label1: "pada pangkat", label2: "adeg" },
+        { code: "Backquote", key: "`", l1: "꧇", l2: "꧊", label1: "pada pangkat", label2: "pada" },
         { code: "Digit1", key: "1", l1: "꧑", l2: "ꦴ", label1: "1", label2: "+ā" },
-        { code: "Digit2", key: "2", l1: "꧒", l2: "ꧏ", label1: "2", label2: "²" },
-        { code: "Digit3", key: "3", l1: "꧓", l2: "ꦾ", label1: "3", label2: "pada windu" },
-        { code: "Digit4", key: "4", l1: "꧔", l2: "ꦽ", label1: "4", label2: "pada tirta" },
-        { code: "Digit5", key: "5", l1: "꧕", l2: "ꦛ", label1: "5", label2: "isen-isen" },
-        { code: "Digit6", key: "6", l1: "꧖", l2: "꧆", label1: "6", label2: "pada" },
-        { code: "Digit7", key: "7", l1: "꧗", l2: "꧅", label1: "7", label2: "luhur" },
-        { code: "Digit8", key: "8", l1: "꧘", l2: "꧄", label1: "8", label2: "madya" },
+        { code: "Digit2", key: "2", l1: "꧒", l2: "ꦵ", label1: "2", label2: "tolong" },
+        { code: "Digit3", key: "3", l1: "꧓", l2: "꧆", label1: "3", label2: "pada" },
+        { code: "Digit4", key: "4", l1: "꧔", l2: "꧞", label1: "4", label2: "tirta" },
+        { code: "Digit5", key: "5", l1: "꧕", l2: "꧟", label1: "5", label2: "isen-isen" },
+        { code: "Digit6", key: "6", l1: "꧖", l2: "꧃", label1: "6", label2: "andap" },
+        { code: "Digit7", key: "7", l1: "꧗", l2: "꧄", label1: "7", label2: "madya" },
+        { code: "Digit8", key: "8", l1: "꧘", l2: "꧅", label1: "8", label2: "luhur" },
         { code: "Digit9", key: "9", l1: "꧙", l2: "꧌", label1: "9", label2: "(" },
         { code: "Digit0", key: "0", l1: "꧐", l2: "꧍", label1: "0", label2: ")" }
       ],
@@ -1669,21 +1963,21 @@
         { code: "KeyV", key: "V", l1: "ꦊ", l2: "ꦋ", label1: "lĕ", label2: "lȫ" },
         { code: "KeyB", key: "B", l1: "ꦧ", l2: "ꦨ", label1: "ba", label2: "bha" },
         { code: "KeyN", key: "N", l1: "ꦤ", l2: "ꦟ", label1: "na", label2: "ṇa" },
-        { code: "KeyM", key: "M", l1: "ꦩ", l2: "ꦻ", label1: "ma", label2: "ai" },
+        { code: "KeyM", key: "M", l1: "ꦩ", l2: "ꦍ", label1: "ma", label2: "ai" },
         { code: "Comma", key: ",", l1: "꧈", l2: "ꦹ", label1: ",", label2: "+ū" },
-        { code: "Period", key: ".", l1: "꧉", l2: "ꦷ", label1: ".", label2: "ī" },
-        { code: "Slash", key: "/", l1: "꧋", l2: "ꦷ", label1: "adeg-adeg", label2: "ī" },
+        { code: "Period", key: ".", l1: "꧉", l2: "ꦅ", label1: ".", label2: "i kawi" },
+        { code: "Slash", key: "/", l1: "꧋", l2: "ꦇ", label1: "adeg-adeg", label2: "ī" },
         { action: "backspace", wide: true }
       ],
       // Baris A (A01 - A11)
       [
         { action: "shift" },
         { action: "level_globe" },
-        { code: "BracketLeft", key: "[", l1: "꦳", l2: "ꦷ", label1: "cecak telu", label2: "+ī" },
-        { code: "BracketRight", key: "]", l1: "ꦁ", l2: "ꦙ", label1: "+ng", label2: "jha" },
+        { code: "BracketLeft", key: "[", l1: "ꦁ", l2: "꧁", label1: "+ng", label2: "rerenggan kiwa" },
+        { code: "BracketRight", key: "]", l1: "ꦂ", l2: "꧂", label1: "+r", label2: "rerenggan tengen" },
         { action: "space", space: true },
-        { code: "Minus", key: "-", l1: "ꦂ", l2: "꧊", label1: "+r", label2: "pada" },
-        { code: "Equal", key: "=", l1: "ꦃ", l2: "꧋", label1: "+h", label2: "adeg" },
+        { code: "Minus", key: "-", l1: "꦳", l2: "ꦷ", label1: "cecak telu", label2: "+ī" },
+        { code: "Equal", key: "=", l1: "ꦀ", l2: "ꦙ", label1: "panyangga", label2: "jha" },
         { action: "enter", enter: true }
       ]
     ];
@@ -1700,423 +1994,423 @@
       answers: { SD: {}, SMP: {}, SMA: {} },
       studentName: "",
       studentClass: "",
+      registeredUsers: [],
+      currentUserRole: null, // "student" | "admin" | null
       viewMode: "desktop", // Default elegan versi Desktop ("desktop" | "auto" | "mobile")
       shiftState: "off", // "off" | "once" | "lock"
-      physicalKeyboardSni: false,
+      physicalSniMode: false,
       teacherAuthenticated: false,
       teacherFilterGrade: "SD",
-      teacherSearchQuery: "",
-      teacherMiniShift: false,
       editingQuestionId: null,
-      editingOriginalGrade: null,
-      timerSeconds: 0,
-      timerRunning: false
+      secondsElapsed: 0
     };
 
     const el = {
+      studentName: document.getElementById("studentName"),
+      studentClass: document.getElementById("studentClass"),
+      topbarSessionLabel: document.getElementById("topbarSessionLabel"),
+      kkmStripLabel: document.getElementById("kkmStripLabel"),
+      kkmLabel: document.getElementById("kkmLabel"),
+      badgeQuestionNumber: document.getElementById("badgeQuestionNumber"),
+      badgeGradeTopic: document.getElementById("badgeGradeTopic"),
+      questionCircleNum: document.getElementById("questionCircleNum"),
+      questionLatinText: document.getElementById("questionLatinText"),
       jawaInput: document.getElementById("jawaInput"),
+      charCounter: document.getElementById("charCounter"),
       vkRows: document.getElementById("vkRows"),
       shiftStateText: document.getElementById("shiftStateText"),
       physicalStateText: document.getElementById("physicalStateText"),
-      questionNumberGrid: document.getElementById("questionNumberGrid"),
-      questionLatinText: document.getElementById("questionLatinText"),
-      questionCircleNum: document.getElementById("questionCircleNum"),
-      badgeQuestionNumber: document.getElementById("badgeQuestionNumber"),
-      badgeGradeTopic: document.getElementById("badgeGradeTopic"),
-      topbarSessionLabel: document.getElementById("topbarSessionLabel"),
-      charCounter: document.getElementById("charCounter"),
-      statPassed: document.getElementById("statPassed"),
-      statAvg: document.getElementById("statAvg"),
-      timerDisplay: document.getElementById("timerDisplay"),
-      kkmLabel: document.getElementById("kkmLabel"),
-      kkmStripLabel: document.getElementById("kkmStripLabel"),
-      legendPassedCount: document.getElementById("legendPassedCount"),
-      legendFailedCount: document.getElementById("legendFailedCount"),
-      legendUnansweredCount: document.getElementById("legendUnansweredCount"),
       evaluationPanel: document.getElementById("evaluationPanel"),
       evalStatusTitle: document.getElementById("evalStatusTitle"),
       evalStatusDesc: document.getElementById("evalStatusDesc"),
       evalScoreBadge: document.getElementById("evalScoreBadge"),
       clusterComparison: document.getElementById("clusterComparison"),
       referenceKeyText: document.getElementById("referenceKeyText"),
-      studentName: document.getElementById("studentName"),
-      studentClass: document.getElementById("studentClass")
+      questionNumberGrid: document.getElementById("questionNumberGrid"),
+      statPassed: document.getElementById("statPassed"),
+      statAvg: document.getElementById("statAvg"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      legendPassedCount: document.getElementById("legendPassedCount"),
+      legendFailedCount: document.getElementById("legendFailedCount"),
+      legendUnansweredCount: document.getElementById("legendUnansweredCount"),
+      toastBanner: document.getElementById("toastBanner")
     };
 
     let toastTimer = null;
     function showToast(msg) {
-      const banner = document.getElementById("toastBanner");
-      if (!banner) return;
-      banner.textContent = msg;
-      banner.classList.remove("hidden");
+      if (!el.toastBanner) return;
+      el.toastBanner.textContent = msg;
+      el.toastBanner.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => banner.classList.add("hidden"), 3000);
+      toastTimer = setTimeout(() => {
+        el.toastBanner.classList.add("hidden");
+      }, 2800);
     }
 
     function saveState() {
       try {
         const payload = {
           version: LOCKED_BASELINE_VERSION,
-          kkm: appState.kkm,
           questions: appState.questions,
+          kkm: appState.kkm,
           scores: appState.scores,
           answers: appState.answers,
           studentName: appState.studentName,
           studentClass: appState.studentClass,
+          registeredUsers: appState.registeredUsers,
           grade: appState.grade,
           questionIndex: appState.questionIndex,
           viewMode: appState.viewMode
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (err) {
-        console.warn("Gagal menyimpan state ke localStorage:", err);
+        console.warn("Gagal menyimpan state lokal:", err);
       }
     }
 
     function loadState() {
       try {
-        let raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          for (const legacyKey of LEGACY_STORAGE_KEYS) {
-            const legacyRaw = localStorage.getItem(legacyKey);
-            if (legacyRaw) {
-              raw = legacyRaw;
-              break;
-            }
-          }
-        }
+        LEGACY_STORAGE_KEYS.forEach((oldKey) => localStorage.removeItem(oldKey));
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
-          if (typeof parsed.kkm === "number" && parsed.kkm >= 1 && parsed.kkm <= 100) {
-            appState.kkm = parsed.kkm;
-          }
           if (parsed.questions && parsed.questions.SD && parsed.questions.SMP && parsed.questions.SMA) {
             appState.questions = parsed.questions;
           }
-          if (parsed.scores) appState.scores = { SD: {}, SMP: {}, SMA: {}, ...parsed.scores };
-          if (parsed.answers) appState.answers = { SD: {}, SMP: {}, SMA: {}, ...parsed.answers };
+          if (typeof parsed.kkm === "number") appState.kkm = parsed.kkm;
+          if (parsed.scores) appState.scores = parsed.scores;
+          if (parsed.answers) appState.answers = parsed.answers;
           if (typeof parsed.studentName === "string") appState.studentName = parsed.studentName;
           if (typeof parsed.studentClass === "string") appState.studentClass = parsed.studentClass;
+          if (Array.isArray(parsed.registeredUsers)) appState.registeredUsers = parsed.registeredUsers;
           if (["SD", "SMP", "SMA"].includes(parsed.grade)) appState.grade = parsed.grade;
-          if (typeof parsed.questionIndex === "number" && parsed.questionIndex >= 0) {
-            appState.questionIndex = parsed.questionIndex;
-          }
-          if (["desktop", "auto", "mobile"].includes(parsed.viewMode)) {
-            appState.viewMode = parsed.viewMode;
-          }
+          if (typeof parsed.questionIndex === "number") appState.questionIndex = parsed.questionIndex;
+          if (["auto", "mobile", "desktop"].includes(parsed.viewMode)) appState.viewMode = parsed.viewMode;
         }
       } catch (err) {
-        console.warn("Gagal memuat state dari localStorage:", err);
+        console.warn("Gagal memuat state lokal:", err);
       }
     }
 
     // =========================================================================
-    // 4. LOGIKA PAUGERAN SRIWEDARI & EVALUASI KLASTER AKSARA JAWA
+    // 4. PAUGERAN SRIWEDARI (LARANGAN TUMPUK TIGA) & PENILAIAN KLASTER
     // =========================================================================
-    const JAVANESE_CONSONANTS = new Set([
-      "ꦲ","ꦤ","ꦕ","ꦫ","ꦏ","ꦢ","ꦠ","ꦱ","ꦮ","ꦭ",
-      "ꦥ","ꦣ","ꦗ","ꦪ","ꦚ","ꦩ","ꦒ","ꦧ","ꦛ","ꦔ",
-      "ꦉ","ꦊ","ꦑ","ꦓ","ꦖ","ꦘ","ꦟ","ꦡ","ꦦ","ꦨ","ꦯ","ꦰ","ꦬ","ꦐ","ꦙ"
-    ]);
-    const PANGKON = "\uA9C0"; // ꧀
+    const JAVANESE_CONSONANTS = /[\uA984-\uA9B2]/;
+    const PANGKON = "\uA9C0";
     const ZWNJ = "\u200C";
 
-    function enforcePaugeranSriwedari(text) {
-      if (!text) return "";
-      let normalized = text.replace(/\u200D/g, ZWNJ);
-      // Cegah pasangan tumpuk tiga (Konsonan + Pangkon + Konsonan + Pangkon + Konsonan)
-      const chars = Array.from(normalized);
-      const out = [];
-      for (let i = 0; i < chars.length; i++) {
-        out.push(chars[i]);
-        if (
-          chars[i] === PANGKON &&
-          i >= 3 &&
-          chars[i - 2] === PANGKON &&
-          JAVANESE_CONSONANTS.has(chars[i - 3]) &&
-          JAVANESE_CONSONANTS.has(chars[i - 1]) &&
-          i + 1 < chars.length &&
-          JAVANESE_CONSONANTS.has(chars[i + 1])
-        ) {
-          out.push(ZWNJ);
-        }
+    function enforceSriwedariRules(text) {
+      // Mencegah pasangan tumpuk tiga: [Konsonan][Pangkon][Konsonan][Pangkon][Konsonan]
+      const tripleRegex = new RegExp(
+        `([\\uA984-\\uA9B2]\\uA9C0[\\uA984-\\uA9B2]\\uA9C0)(?=[\\uA984-\\uA9B2])`,
+        "g"
+      );
+      return text.replace(tripleRegex, `$1${ZWNJ}`);
+    }
+
+    function insertTextAtCursor(str) {
+      const input = el.jawaInput;
+      if (!input) return;
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      const before = input.value.slice(0, start);
+      const after = input.value.slice(end);
+      const rawNext = before + str + after;
+      const cleaned = enforceSriwedariRules(rawNext);
+      const delta = cleaned.length - rawNext.length;
+      input.value = cleaned;
+      const nextPos = Math.max(0, start + str.length + delta);
+      input.setSelectionRange(nextPos, nextPos);
+      input.focus();
+
+      appState.answers[appState.grade][appState.questionIndex] = cleaned;
+      updateCharCounter();
+      saveState();
+
+      if (appState.shiftState === "once") {
+        appState.shiftState = "off";
+        renderVirtualKeyboard();
       }
-      return out.join("");
     }
 
-    function normalizeForScoring(text) {
-      return (text || "")
-        .replace(/[\u200B\u200C\u200D\s]/g, "")
-        .trim();
+    function backspaceAtCursor() {
+      const input = el.jawaInput;
+      if (!input) return;
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      let nextVal = input.value;
+      let nextPos = start;
+
+      if (start !== end) {
+        nextVal = input.value.slice(0, start) + input.value.slice(end);
+      } else if (start > 0) {
+        const chars = Array.from(input.value.slice(0, start));
+        const removed = chars.pop() || "";
+        nextVal = chars.join("") + input.value.slice(start);
+        nextPos = start - removed.length;
+      }
+
+      input.value = nextVal;
+      input.setSelectionRange(nextPos, nextPos);
+      input.focus();
+      appState.answers[appState.grade][appState.questionIndex] = nextVal;
+      updateCharCounter();
+      saveState();
     }
 
-    function segmentAksharaClusters(str) {
-      const clean = (str || "").replace(/\s+/g, "");
-      if (!clean) return [];
+    function segmentJavaneseClusters(str) {
+      const normalized = (str || "").replace(/\s+/g, "").trim();
+      if (!normalized) return [];
       const clusters = [];
       let current = "";
-      const codePoints = Array.from(clean);
+      const codePoints = Array.from(normalized);
 
       for (let i = 0; i < codePoints.length; i++) {
         const ch = codePoints[i];
-        const cp = ch.codePointAt(0);
-        const isBase =
-          (cp >= 0xA984 && cp <= 0xA9B2) ||
-          (cp >= 0xA9D0 && cp <= 0xA9D9) ||
-          (cp >= 0xA9C1 && cp <= 0xA9CF);
-        const isMark =
-          (cp >= 0xA980 && cp <= 0xA983) ||
-          (cp >= 0xA9B3 && cp <= 0xA9C0) ||
-          ch === ZWNJ;
+        const code = ch.codePointAt(0);
+        const isBase = (code >= 0xA984 && code <= 0xA9B2) || (code >= 0xA9D0 && code <= 0xA9D9) || (code >= 0xA9C1 && code <= 0xA9CD);
+        const prevEndsWithPangkon = current.endsWith(PANGKON);
 
-        if (!current) {
+        if (i === 0) {
           current = ch;
-        } else if (isMark) {
-          current += ch;
-        } else if (isBase && current.endsWith(PANGKON)) {
-          current += ch;
-        } else {
+        } else if (isBase && !prevEndsWithPangkon) {
           clusters.push(current);
           current = ch;
+        } else {
+          current += ch;
         }
       }
       if (current) clusters.push(current);
       return clusters;
     }
 
-    function evaluateJavaneseAnswer(userRaw, keyRaw) {
-      const userNorm = normalizeForScoring(userRaw);
-      const keyNorm = normalizeForScoring(keyRaw);
-      const keyClusters = segmentAksharaClusters(keyRaw.replace(/\u200C/g, ""));
-      const userClusters = segmentAksharaClusters(userRaw.replace(/\u200C/g, ""));
+    function evaluateCurrentAnswer() {
+      const list = appState.questions[appState.grade] || [];
+      const q = list[appState.questionIndex];
+      if (!q) return;
 
-      if (!userNorm) {
-        return {
-          score: 0,
-          passed: false,
-          details: keyClusters.map((k) => ({ expected: k, actual: "—", match: false }))
-        };
+      const userRaw = el.jawaInput.value.trim();
+      if (!userRaw) {
+        showToast("Ketik jawaban aksara Jawa terlebih dahulu.");
+        return;
       }
 
-      if (userNorm === keyNorm) {
-        return {
-          score: 100,
-          passed: true,
-          details: keyClusters.map((k) => ({ expected: k, actual: k, match: true }))
-        };
-      }
-
-      const maxLen = Math.max(keyClusters.length, userClusters.length, 1);
+      const targetClusters = segmentJavaneseClusters(q.jawa);
+      const userClusters = segmentJavaneseClusters(userRaw);
+      const maxLen = Math.max(targetClusters.length, userClusters.length, 1);
       let matched = 0;
-      const details = [];
 
+      el.clusterComparison.innerHTML = "";
       for (let i = 0; i < maxLen; i++) {
-        const exp = keyClusters[i] || "";
-        const act = userClusters[i] || "";
-        const isMatch = exp !== "" && exp === act;
+        const expected = targetClusters[i] || "";
+        const actual = userClusters[i] || "";
+        const isMatch = expected !== "" && expected === actual;
         if (isMatch) matched++;
-        if (exp || act) {
-          details.push({
-            expected: exp || "(lebih)",
-            actual: act || "(kosong)",
-            match: isMatch
-          });
-        }
+
+        const chip = document.createElement("div");
+        chip.className = isMatch
+          ? "px-2.5 py-1 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-950 font-jawa text-lg"
+          : "px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-rose-950 font-jawa text-lg";
+        chip.title = isMatch ? `Klaster ${i + 1} sesuai` : `Seharusnya: ${expected || "(kosong)"}`;
+        chip.textContent = actual || "∅";
+        el.clusterComparison.appendChild(chip);
       }
 
       const score = Math.round((matched / maxLen) * 100);
-      return {
-        score,
-        passed: score >= appState.kkm,
-        details
-      };
+      const passed = score >= appState.kkm;
+
+      appState.scores[appState.grade][appState.questionIndex] = score;
+      appState.answers[appState.grade][appState.questionIndex] = userRaw;
+      saveState();
+
+      el.evaluationPanel.classList.remove("hidden");
+      el.evalScoreBadge.textContent = `${score}%`;
+      el.referenceKeyText.textContent = q.jawa;
+
+      if (passed) {
+        el.evaluationPanel.style.background = "#ecfdf5";
+        el.evaluationPanel.style.borderColor = "#6ee7b7";
+        el.evalScoreBadge.style.background = "#10b981";
+        el.evalScoreBadge.style.color = "#ffffff";
+        el.evalStatusTitle.textContent = "Lulus KKM! Penulisan Aksara Jawa Tepat";
+        el.evalStatusDesc.textContent = q.hint || "Kaidah Paugeran Sriwedari terpenuhi.";
+      } else {
+        el.evaluationPanel.style.background = "#fffbeb";
+        el.evaluationPanel.style.borderColor = "#fcd34d";
+        el.evalScoreBadge.style.background = "#f59e0b";
+        el.evalScoreBadge.style.color = "#ffffff";
+        el.evalStatusTitle.textContent = "Perlu Perbaikan (Belum Mencapai KKM)";
+        el.evalStatusDesc.textContent = q.hint || "Periksa kembali sandhangan, pasangan, atau sigeg aksara.";
+      }
+
+      renderStatsAndGrid();
     }
 
     // =========================================================================
-    // 5. RENDER TAMPILAN, PAPAN KETIK SNI 9048:2021, & STATISTIK
+    // 5. RENDER PAPAN KETIK VIRTUAL SNI 9048:2021
     // =========================================================================
-    function applyResponsiveViewMode() {
-      const mode = appState.viewMode;
-      const isNarrow = window.innerWidth <= 640;
-      const useMobile = mode === "mobile" || (mode === "auto" && isNarrow);
-      document.body.classList.toggle("mobile-mode", useMobile);
-
-      if (el.jawaInput) {
-        el.jawaInput.setAttribute("inputmode", useMobile ? "none" : "text");
+    function renderVirtualKeyboard() {
+      if (!el.vkRows) return;
+      const isShift = appState.shiftState !== "off";
+      if (el.shiftStateText) {
+        el.shiftStateText.textContent =
+          appState.shiftState === "lock"
+            ? "CAPS LOCK (LEVEL 2)"
+            : appState.shiftState === "once"
+              ? "AKTIF 1X (LEVEL 2)"
+              : "OFF (LEVEL 1)";
       }
 
+      el.vkRows.innerHTML = "";
+      SNI_9048_ROWS.forEach((row) => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "vk-row";
+
+        row.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vk-key";
+
+          if (item.action === "zwnj_zwj") {
+            btn.classList.add("key-wide", "key-special-text");
+            btn.innerHTML = `<span class="vk-action-label">${isShift ? "ZWJ" : "ZWNJ"}</span>`;
+            btn.title = isShift ? "Zero Width Joiner (U+200D)" : "Pemutus Pasangan / Zero Width Non-Joiner (U+200C)";
+            btn.addEventListener("click", () => insertTextAtCursor(isShift ? "\u200D" : "\u200C"));
+          } else if (item.action === "backspace") {
+            btn.classList.add("key-wide", "key-special-text");
+            btn.innerHTML = `<span class="vk-action-label">⌫</span>`;
+            btn.title = "Hapus karakter";
+            btn.addEventListener("click", backspaceAtCursor);
+          } else if (item.action === "shift") {
+            if (isShift) btn.classList.add("key-shift-lock");
+            btn.innerHTML = `<span class="vk-action-label">⇧</span>`;
+            btn.title = "Shift Level 1 / Level 2";
+            btn.addEventListener("click", () => {
+              appState.shiftState = appState.shiftState === "off" ? "once" : appState.shiftState === "once" ? "lock" : "off";
+              renderVirtualKeyboard();
+            });
+          } else if (item.action === "level_globe") {
+            btn.classList.add("key-special-text");
+            btn.innerHTML = `<span class="vk-action-label">🌐</span>`;
+            btn.title = "Ganti Level 1 / Level 2";
+            btn.addEventListener("click", () => {
+              appState.shiftState = isShift ? "off" : "lock";
+              renderVirtualKeyboard();
+            });
+          } else if (item.action === "space") {
+            btn.classList.add("key-space");
+            btn.innerHTML = `<span class="vk-action-label">spasi</span>`;
+            btn.addEventListener("click", () => insertTextAtCursor(" "));
+          } else if (item.action === "enter") {
+            btn.classList.add("key-enter", "key-special-text");
+            btn.innerHTML = `<span class="vk-action-label">↵ Periksa</span>`;
+            btn.addEventListener("click", evaluateCurrentAnswer);
+          } else {
+            const activeGlyph = isShift ? item.l2 : item.l1;
+            const hintGlyph = isShift ? item.l1 : item.l2;
+            if (isShift) btn.classList.add("shift-view");
+            btn.innerHTML = `
+              <span class="vk-qwerty">${item.key}</span>
+              <span class="vk-shift-hint">${hintGlyph}</span>
+              <span class="vk-main-glyph">${activeGlyph}</span>
+            `;
+            btn.title = `${item.key}: ${isShift ? item.label2 : item.label1}`;
+            btn.addEventListener("click", () => insertTextAtCursor(activeGlyph));
+          }
+
+          rowDiv.appendChild(btn);
+        });
+
+        el.vkRows.appendChild(rowDiv);
+      });
+    }
+
+    // =========================================================================
+    // 6. NAVIGASI SOAL, STATISTIK, & TAMPILAN RESPONSIF
+    // =========================================================================
+    function updateCharCounter() {
+      const len = Array.from(el.jawaInput.value || "").length;
+      if (el.charCounter) el.charCounter.textContent = `${len} karakter`;
+    }
+
+    function applyResponsiveViewMode() {
+      const isNarrow = window.innerWidth < 768;
+      const shouldMobile = appState.viewMode === "mobile" || (appState.viewMode === "auto" && isNarrow);
+      document.body.classList.toggle("mobile-mode", shouldMobile);
+
       document.querySelectorAll(".view-mode-btn").forEach((btn) => {
-        const active = btn.dataset.view === mode;
+        const active = btn.dataset.view === appState.viewMode;
         btn.style.background = active ? "#db2777" : "transparent";
         btn.style.color = active ? "#ffffff" : "#9d174d";
       });
     }
 
-    function insertTextAtCursor(textToInsert) {
-      const input = el.jawaInput;
-      if (!input) return;
-      startTimerIfNeeded();
-      const start = input.selectionStart ?? input.value.length;
-      const end = input.selectionEnd ?? input.value.length;
-      const rawNext = input.value.slice(0, start) + textToInsert + input.value.slice(end);
-      const enforced = enforcePaugeranSriwedari(rawNext);
-      const diff = enforced.length - rawNext.length;
-      input.value = enforced;
-      const newPos = Math.max(0, start + textToInsert.length + diff);
-      input.setSelectionRange(newPos, newPos);
-      input.focus();
-      onAnswerInputChanged();
-    }
+    function renderStatsAndGrid() {
+      const list = appState.questions[appState.grade] || [];
+      const gradeScores = appState.scores[appState.grade] || {};
+      let passedCount = 0;
+      let failedCount = 0;
+      let totalScore = 0;
+      let attemptedCount = 0;
 
-    function handleVirtualBackspace() {
-      const input = el.jawaInput;
-      if (!input) return;
-      const start = input.selectionStart ?? input.value.length;
-      const end = input.selectionEnd ?? input.value.length;
-      if (start !== end) {
-        input.value = input.value.slice(0, start) + input.value.slice(end);
-        input.setSelectionRange(start, start);
-      } else if (start > 0) {
-        const prefixChars = Array.from(input.value.slice(0, start));
-        const removed = prefixChars.pop() || "";
-        input.value = prefixChars.join("") + input.value.slice(start);
-        const pos = Math.max(0, start - removed.length);
-        input.setSelectionRange(pos, pos);
-      }
-      input.focus();
-      onAnswerInputChanged();
-    }
+      if (el.questionNumberGrid) el.questionNumberGrid.innerHTML = "";
 
-    function cycleShiftState() {
-      if (appState.shiftState === "off") appState.shiftState = "once";
-      else if (appState.shiftState === "once") appState.shiftState = "lock";
-      else appState.shiftState = "off";
-      renderVirtualKeyboard();
-    }
+      list.forEach((_, idx) => {
+        const sc = gradeScores[idx];
+        const hasScore = typeof sc === "number";
+        if (hasScore) {
+          attemptedCount++;
+          totalScore += sc;
+          if (sc >= appState.kkm) passedCount++;
+          else failedCount++;
+        }
 
-    function renderVirtualKeyboard() {
-      if (!el.vkRows) return;
-      const isShift = appState.shiftState !== "off";
-
-      if (el.shiftStateText) {
-        if (appState.shiftState === "lock") el.shiftStateText.textContent = "CAPS LOCK (LEVEL 2)";
-        else if (appState.shiftState === "once") el.shiftStateText.textContent = "ON (LEVEL 2)";
-        else el.shiftStateText.textContent = "OFF (LEVEL 1)";
-      }
-
-      if (el.physicalStateText) {
-        el.physicalStateText.textContent = appState.physicalKeyboardSni
-          ? "KONVERSI QWERTY → SNI"
-          : "NATIV / NATAKSARA";
-      }
-
-      el.vkRows.innerHTML = "";
-      SNI_9048_ROWS.forEach((rowDef) => {
-        const rowEl = document.createElement("div");
-        rowEl.className = "vk-row";
-
-        rowDef.forEach((item) => {
+        if (el.questionNumberGrid) {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "vk-key";
-          if (item.wide) btn.classList.add("key-wide");
-          if (item.space) btn.classList.add("key-space");
-          if (item.enter) btn.classList.add("key-enter");
-
-          if (item.action === "shift") {
-            if (appState.shiftState === "lock") btn.classList.add("key-shift-lock");
-            btn.innerHTML = `<span class="vk-action-label">${appState.shiftState === "lock" ? "⇪ Lock" : "⇧ Shift"}</span>`;
-            btn.addEventListener("click", cycleShiftState);
-          } else if (item.action === "level_globe") {
-            btn.classList.add("key-special-text");
-            btn.innerHTML = `<span class="vk-action-label">🌐 ${isShift ? "L2" : "L1"}</span>`;
-            btn.addEventListener("click", () => {
-              appState.shiftState = isShift ? "off" : "lock";
-              renderVirtualKeyboard();
-            });
-          } else if (item.action === "zwnj_zwj") {
-            btn.classList.add("key-special-text");
-            btn.title = "Sisipkan pemutus pasangan (ZWNJ) untuk mencegah pasangan tumpuk tiga";
-            btn.innerHTML = `<span class="vk-action-label">ZWNJ</span>`;
-            btn.addEventListener("click", () => {
-              insertTextAtCursor(ZWNJ);
-              showToast("Pemutus pasangan (ZWNJ) disisipkan.");
-            });
-          } else if (item.action === "backspace") {
-            btn.innerHTML = `<span class="vk-action-label">⌫ Hapus</span>`;
-            btn.addEventListener("click", handleVirtualBackspace);
-          } else if (item.action === "space") {
-            btn.innerHTML = `<span class="vk-action-label">spasi</span>`;
-            btn.addEventListener("click", () => insertTextAtCursor(" "));
-          } else if (item.action === "enter") {
-            btn.innerHTML = `<span class="vk-action-label">↵ Periksa</span>`;
-            btn.addEventListener("click", checkCurrentAnswer);
-          } else {
-            const activeGlyph = isShift ? item.l2 : item.l1;
-            const altGlyph = isShift ? item.l1 : item.l2;
-            if (isShift) btn.classList.add("shift-view");
-            btn.title = `${item.key || ""} • ${isShift ? item.label2 : item.label1}`;
-            btn.innerHTML = `
-              <span class="vk-qwerty">${item.key || ""}</span>
-              <span class="vk-shift-hint">${altGlyph}</span>
-              <span class="vk-main-glyph">${activeGlyph}</span>
-            `;
-            btn.addEventListener("click", () => {
-              insertTextAtCursor(activeGlyph);
-              if (appState.shiftState === "once") {
-                appState.shiftState = "off";
-                renderVirtualKeyboard();
-              }
-            });
+          btn.textContent = String(idx + 1);
+          if (idx === appState.questionIndex) {
+            btn.style.borderColor = "#db2777";
+            btn.style.boxShadow = "0 0 0 2px rgba(219, 39, 119, 0.28)";
           }
-
-          rowEl.appendChild(btn);
-        });
-
-        el.vkRows.appendChild(rowEl);
+          if (hasScore && sc >= appState.kkm) {
+            btn.style.background = "#10b981";
+            btn.style.borderColor = "#059669";
+            btn.style.color = "#ffffff";
+          } else if (hasScore) {
+            btn.style.background = "#fef3c7";
+            btn.style.borderColor = "#f59e0b";
+            btn.style.color = "#92400e";
+          }
+          btn.addEventListener("click", () => {
+            appState.questionIndex = idx;
+            saveState();
+            renderCurrentQuestion();
+          });
+          el.questionNumberGrid.appendChild(btn);
+        }
       });
-    }
 
-    function onAnswerInputChanged() {
-      const grade = appState.grade;
-      const list = appState.questions[grade] || [];
-      const currentQ = list[appState.questionIndex];
-      if (!currentQ) return;
-      const val = el.jawaInput.value;
-      appState.answers[grade][currentQ.id] = val;
-      if (el.charCounter) {
-        el.charCounter.textContent = `${Array.from(val).length} karakter`;
-      }
-      saveState();
+      const unansweredCount = Math.max(0, list.length - passedCount - failedCount);
+      const avg = attemptedCount > 0 ? Math.round(totalScore / attemptedCount) : 0;
+
+      if (el.statPassed) el.statPassed.textContent = `${passedCount} / ${list.length}`;
+      if (el.statAvg) el.statAvg.textContent = `${avg}%`;
+      if (el.kkmLabel) el.kkmLabel.textContent = String(appState.kkm);
+      if (el.kkmStripLabel) el.kkmStripLabel.textContent = String(appState.kkm);
+      if (el.legendPassedCount) el.legendPassedCount.textContent = String(passedCount);
+      if (el.legendFailedCount) el.legendFailedCount.textContent = String(failedCount);
+      if (el.legendUnansweredCount) el.legendUnansweredCount.textContent = String(unansweredCount);
     }
 
     function renderCurrentQuestion() {
-      const grade = appState.grade;
-      const list = appState.questions[grade] || [];
-      if (list.length === 0) return;
-      if (appState.questionIndex >= list.length) appState.questionIndex = 0;
-
+      const list = appState.questions[appState.grade] || [];
+      if (appState.questionIndex >= list.length) appState.questionIndex = Math.max(0, list.length - 1);
       const q = list[appState.questionIndex];
-      const num = appState.questionIndex + 1;
 
-      if (el.questionCircleNum) el.questionCircleNum.textContent = String(num);
-      if (el.badgeQuestionNumber) el.badgeQuestionNumber.textContent = String(num);
-      if (el.badgeGradeTopic) el.badgeGradeTopic.textContent = `${grade} • ${q.topic}`;
-      if (el.topbarSessionLabel) el.topbarSessionLabel.textContent = `Sesi Nyerat Aksara Jawa (${grade})`;
-      if (el.questionLatinText) el.questionLatinText.textContent = q.latin;
-
-      const savedAnswer = appState.answers[grade]?.[q.id] || "";
-      if (el.jawaInput) {
-        el.jawaInput.value = savedAnswer;
-      }
-      if (el.charCounter) {
-        el.charCounter.textContent = `${Array.from(savedAnswer).length} karakter`;
-      }
-
-      // Highlight tab jenjang di sidebar & topbar
       document.querySelectorAll(".grade-tab").forEach((btn) => {
-        const active = btn.dataset.grade === grade;
+        const active = btn.dataset.grade === appState.grade;
         btn.classList.toggle("active", active);
         if (!btn.classList.contains("sidebar-grade-btn")) {
           btn.style.background = active ? "#db2777" : "transparent";
@@ -2124,419 +2418,115 @@
         }
       });
 
-      const existingScore = appState.scores[grade]?.[q.id];
-      if (typeof existingScore === "number") {
-        displayEvaluationResult(savedAnswer, q, false);
-      } else if (el.evaluationPanel) {
-        el.evaluationPanel.classList.add("hidden");
+      if (el.topbarSessionLabel) {
+        el.topbarSessionLabel.textContent = `Sesi Nyerat Aksara Jawa (${appState.grade})`;
       }
 
-      renderStatsAndGrid();
-    }
-
-    function renderStatsAndGrid() {
-      const grade = appState.grade;
-      const list = appState.questions[grade] || [];
-      const gradeScores = appState.scores[grade] || {};
-
-      let passedCount = 0;
-      let failedCount = 0;
-      let totalScore = 0;
-      let gradedCount = 0;
-
-      list.forEach((q) => {
-        const sc = gradeScores[q.id];
-        if (typeof sc === "number") {
-          gradedCount++;
-          totalScore += sc;
-          if (sc >= appState.kkm) passedCount++;
-          else failedCount++;
+      if (q) {
+        const num = appState.questionIndex + 1;
+        if (el.badgeQuestionNumber) el.badgeQuestionNumber.textContent = String(num);
+        if (el.questionCircleNum) el.questionCircleNum.textContent = String(num);
+        if (el.badgeGradeTopic) el.badgeGradeTopic.textContent = `${appState.grade} • ${q.topic}`;
+        if (el.questionLatinText) el.questionLatinText.textContent = q.latin;
+        if (el.jawaInput) {
+          el.jawaInput.value = appState.answers[appState.grade][appState.questionIndex] || "";
         }
-      });
-
-      const unansweredCount = Math.max(0, list.length - gradedCount);
-      const avgScore = gradedCount > 0 ? Math.round(totalScore / gradedCount) : 0;
-
-      if (el.statPassed) el.statPassed.textContent = `${passedCount} / ${list.length}`;
-      if (el.statAvg) el.statAvg.textContent = `${avgScore}%`;
-      if (el.kkmLabel) el.kkmLabel.textContent = String(appState.kkm);
-      if (el.kkmStripLabel) el.kkmStripLabel.textContent = String(appState.kkm);
-      if (el.legendPassedCount) el.legendPassedCount.textContent = String(passedCount);
-      if (el.legendFailedCount) el.legendFailedCount.textContent = String(failedCount);
-      if (el.legendUnansweredCount) el.legendUnansweredCount.textContent = String(unansweredCount);
-
-      if (!el.questionNumberGrid) return;
-      el.questionNumberGrid.innerHTML = "";
-
-      list.forEach((q, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = String(idx + 1);
-        const sc = gradeScores[q.id];
-        const isCurrent = idx === appState.questionIndex;
-
-        if (typeof sc === "number") {
-          if (sc >= appState.kkm) {
-            btn.style.background = "#10b981";
-            btn.style.borderColor = "#059669";
-            btn.style.color = "#ffffff";
-          } else {
-            btn.style.background = "#fef3c7";
-            btn.style.borderColor = "#f59e0b";
-            btn.style.color = "#92400e";
-          }
-        }
-
-        if (isCurrent) {
-          btn.style.boxShadow = "0 0 0 2.5px #db2777";
-          if (typeof sc !== "number") {
-            btn.style.background = "#fce7f3";
-            btn.style.borderColor = "#db2777";
-          }
-        }
-
-        btn.addEventListener("click", () => {
-          appState.questionIndex = idx;
-          saveState();
-          renderCurrentQuestion();
-        });
-
-        el.questionNumberGrid.appendChild(btn);
-      });
-    }
-
-    function displayEvaluationResult(userRaw, questionObj, notify) {
-      const res = evaluateJavaneseAnswer(userRaw, questionObj.jawa);
-      if (!el.evaluationPanel) return;
-
-      el.evaluationPanel.classList.remove("hidden");
-      if (res.passed) {
-        el.evaluationPanel.style.background = "#ecfdf5";
-        el.evaluationPanel.style.borderColor = "#6ee7b7";
-        el.evalStatusTitle.style.color = "#065f46";
-        el.evalStatusTitle.textContent = "Lulus KKM! Penulisan Aksara Jawa Tepat.";
-        el.evalStatusDesc.textContent = questionObj.hint || "Sesuai kaidah Paugeran Sriwedari.";
-        el.evalScoreBadge.style.background = "#10b981";
-        el.evalScoreBadge.style.color = "#ffffff";
-      } else {
-        el.evaluationPanel.style.background = "#fffbeb";
-        el.evaluationPanel.style.borderColor = "#fcd34d";
-        el.evalStatusTitle.style.color = "#92400e";
-        el.evalStatusTitle.textContent = "Perlu Perbaikan (Belum Mencapai KKM)";
-        el.evalStatusDesc.textContent = questionObj.hint || "Periksa kembali sandhangan, pasangan, atau pemutus ZWNJ.";
-        el.evalScoreBadge.style.background = "#f59e0b";
-        el.evalScoreBadge.style.color = "#ffffff";
-      }
-      el.evalScoreBadge.textContent = `${res.score}%`;
-
-      el.clusterComparison.innerHTML = "";
-      res.details.forEach((d) => {
-        const chip = document.createElement("div");
-        chip.className = "px-2.5 py-1 rounded-lg border text-xs flex items-center gap-1.5";
-        chip.style.background = d.match ? "#d1fae5" : "#fee2e2";
-        chip.style.borderColor = d.match ? "#34d399" : "#fca5a5";
-        chip.style.color = d.match ? "#065f46" : "#991b1b";
-        chip.innerHTML = `<span class="font-jawa text-lg">${d.actual}</span> <span>${d.match ? "✓" : `→ <strong class="font-jawa text-base">${d.expected}</strong>`}</span>`;
-        el.clusterComparison.appendChild(chip);
-      });
-
-      if (el.referenceKeyText) {
-        el.referenceKeyText.textContent = questionObj.jawa;
       }
 
-      if (notify) {
-        showToast(res.passed ? `Selamat! Skor ${res.score}% (Lulus KKM)` : `Skor ${res.score}% — silakan perbaiki dan coba lagi.`);
-      }
-    }
-
-    function checkCurrentAnswer() {
-      const grade = appState.grade;
-      const list = appState.questions[grade] || [];
-      const q = list[appState.questionIndex];
-      if (!q) return;
-
-      const userRaw = el.jawaInput.value;
-      const res = evaluateJavaneseAnswer(userRaw, q.jawa);
-      appState.answers[grade][q.id] = userRaw;
-      appState.scores[grade][q.id] = res.score;
-      saveState();
-      displayEvaluationResult(userRaw, q, true);
+      el.evaluationPanel.classList.add("hidden");
+      updateCharCounter();
       renderStatsAndGrid();
     }
 
     // =========================================================================
-    // 6. TIMER, REKAP SKOR, & MODAL MODE GURU
+    // 7. MODAL REKAP SKOR & MODE GURU (ADMIN)
     // =========================================================================
-    function startTimerIfNeeded() {
-      if (appState.timerRunning) return;
-      appState.timerRunning = true;
-      setInterval(() => {
-        appState.timerSeconds++;
-        const mins = String(Math.floor(appState.timerSeconds / 60)).padStart(2, "0");
-        const secs = String(appState.timerSeconds % 60).padStart(2, "0");
-        if (el.timerDisplay) el.timerDisplay.textContent = `${mins}:${secs}`;
-      }, 1000);
-    }
-
     function openRecapModal() {
+      const modal = document.getElementById("modalRecap");
       const body = document.getElementById("recapBody");
-      if (!body) return;
-      const name = appState.studentName.trim() || "Peserta Latihan";
-      const cls = appState.studentClass.trim() || "—";
+      if (!modal || !body) return;
 
+      const grades = ["SD", "SMP", "SMA"];
       let html = `
-        <div class="p-3.5 rounded-xl bg-pink-50 border border-pink-200 flex flex-wrap justify-between gap-2 text-xs sm:text-sm">
-          <div><strong>Nama Peserta:</strong> ${name}</div>
-          <div><strong>Kelas:</strong> ${cls}</div>
+        <div class="p-3 rounded-xl bg-pink-50 border border-pink-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div><strong>Peserta:</strong> ${appState.studentName || "Belum diisi"} (${appState.studentClass || "-"})</div>
           <div><strong>KKM:</strong> ${appState.kkm}%</div>
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
       `;
 
-      ["SD", "SMP", "SMA"].forEach((g) => {
+      grades.forEach((g) => {
         const list = appState.questions[g] || [];
         const scMap = appState.scores[g] || {};
-        let passed = 0;
+        let pass = 0;
         let sum = 0;
-        let count = 0;
-        list.forEach((q) => {
-          if (typeof scMap[q.id] === "number") {
-            count++;
-            sum += scMap[q.id];
-            if (scMap[q.id] >= appState.kkm) passed++;
+        let done = 0;
+        list.forEach((_, i) => {
+          if (typeof scMap[i] === "number") {
+            done++;
+            sum += scMap[i];
+            if (scMap[i] >= appState.kkm) pass++;
           }
         });
-        const avg = count > 0 ? Math.round(sum / count) : 0;
+        const avg = done > 0 ? Math.round(sum / done) : 0;
         html += `
-          <div class="p-3.5 rounded-xl border border-pink-200 bg-white flex items-center justify-between">
-            <div>
-              <div class="font-extrabold text-pink-950 text-sm">Jenjang ${g}</div>
-              <div class="text-xs text-pink-700">Dikerjakan: ${count} / ${list.length} soal &bull; Lulus KKM: ${passed} soal</div>
-            </div>
-            <div class="text-right">
-              <div class="text-lg font-black text-pink-700">${avg}%</div>
-              <div class="text-[11px] text-pink-600">Rata-rata nilai</div>
-            </div>
+          <div class="p-3.5 rounded-xl border border-pink-200 bg-white space-y-1">
+            <div class="text-xs font-extrabold text-pink-700">Jenjang ${g}</div>
+            <div class="text-lg font-black text-pink-950">${pass} / ${list.length} Lulus</div>
+            <div class="text-xs text-pink-700">Dikerjakan: ${done} soal &bull; Rata-rata: ${avg}%</div>
           </div>
         `;
       });
 
+      html += `</div>`;
       body.innerHTML = html;
-      document.getElementById("modalRecap").classList.remove("hidden");
+      modal.classList.remove("hidden");
     }
 
-    const TEACHER_MINI_KEYS_L1 = [
-      "ꦲ","ꦤ","ꦕ","ꦫ","ꦏ","ꦢ","ꦠ","ꦱ","ꦮ","ꦭ",
-      "ꦥ","ꦣ","ꦗ","ꦪ","ꦚ","ꦩ","ꦒ","ꦧ","ꦛ","ꦔ",
-      "ꦉ","ꦊ","꧀","ꦶ","ꦸ","ꦺ","ꦺꦴ","ꦼ","ꦁ","ꦂ","ꦃ","ꦿ","ꦽ","ꦾ","꦳","꧇","꧈","꧉"
-    ];
-
-    const TEACHER_MINI_KEYS_L2 = [
-      "ꦟ","ꦑ","ꦓ","ꦖ","ꦘ","ꦡ","ꦦ","ꦨ","ꦯ","ꦰ",
-      "ꦄ","ꦆ","ꦈ","ꦌ","ꦎ","ꦐ","ꦙ","ꦬ","ꦋ",
-      "꧐","꧑","꧒","꧓","꧔","꧕","꧖","꧗","꧘","꧙","꧋","꧊","꧌","꧍"
-    ];
-
-    function insertIntoTeacherJawa(ch) {
-      const input = document.getElementById("teacherJawaInput");
-      if (!input) return;
-      const start = input.selectionStart ?? input.value.length;
-      const end = input.selectionEnd ?? input.value.length;
-      const rawNext = input.value.slice(0, start) + ch + input.value.slice(end);
-      const enforced = enforcePaugeranSriwedari(rawNext);
-      const diff = enforced.length - rawNext.length;
-      input.value = enforced;
-      const pos = Math.max(0, start + ch.length + diff);
-      input.setSelectionRange(pos, pos);
-      input.focus();
-    }
+    const TEACHER_MINI_CHARS = {
+      l1: [
+        "ꦲ", "ꦤ", "ꦕ", "ꦫ", "ꦏ", "ꦢ", "ꦠ", "ꦱ", "ꦮ", "ꦭ",
+        "ꦥ", "ꦝ", "ꦗ", "ꦪ", "ꦚ", "ꦩ", "ꦒ", "ꦧ", "ꦛ", "ꦔ",
+        "ꦶ", "ꦸ", "ꦺ", "ꦺꦴ", "ꦼ", "ꦁ", "ꦂ", "ꦃ", "ꦿ", "ꦽ", "ꦾ", "꧀",
+        "ꦉ", "ꦊ", "꧇", "꧑", "꧒", "꧓", "꧔", "꧕", "꧖", "꧗", "꧘", "꧙", "꧐", "꧈", "꧉"
+      ],
+      l2: [
+        "ꦟ", "ꦖ", "ꦬ", "ꦑ", "ꦣ", "ꦡ", "ꦯ", "ꦦ", "ꦘ", "ꦓ", "ꦨ", "ꦰ",
+        "ꦄ", "ꦆ", "ꦈ", "ꦌ", "ꦎ", "꦳", "꧊", "꧋", "꧁", "꧂"
+      ]
+    };
+    let teacherMiniLevel = "l1";
 
     function renderTeacherMiniKeyboard() {
       const container = document.getElementById("teacherMiniKbKeys");
       const shiftBtn = document.getElementById("btnTeacherMiniShift");
       if (!container) return;
-
-      const isL2 = appState.teacherMiniShift;
       if (shiftBtn) {
-        shiftBtn.textContent = isL2
-          ? "Level 2 (Murda, Swara & Angka)"
-          : "Level 1 (Nglegena & Sandhangan)";
-        shiftBtn.style.background = isL2 ? "#be185d" : "#ffffff";
-        shiftBtn.style.color = isL2 ? "#ffffff" : "#831843";
+        shiftBtn.textContent =
+          teacherMiniLevel === "l1"
+            ? "Level 1 (Nglegena & Sandhangan)"
+            : "Level 2 (Murda, Swara & Rekan)";
       }
-
-      const glyphs = isL2 ? TEACHER_MINI_KEYS_L2 : TEACHER_MINI_KEYS_L1;
       container.innerHTML = "";
-      glyphs.forEach((g) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "font-jawa px-2.5 py-1.5 rounded-lg bg-white border border-pink-300 text-base text-pink-950 hover:bg-pink-100 transition";
-        btn.textContent = g;
-        btn.addEventListener("click", () => insertIntoTeacherJawa(g));
-        container.appendChild(btn);
+      TEACHER_MINI_CHARS[teacherMiniLevel].forEach((ch) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "font-jawa px-2.5 py-1.5 rounded-lg bg-white border border-pink-300 hover:bg-pink-100 text-lg text-pink-950 font-semibold";
+        b.textContent = ch;
+        b.addEventListener("click", () => {
+          const inp = document.getElementById("teacherJawaInput");
+          if (!inp) return;
+          const pos = inp.selectionStart ?? inp.value.length;
+          inp.value = inp.value.slice(0, pos) + ch + inp.value.slice(pos);
+          inp.focus();
+          inp.setSelectionRange(pos + ch.length, pos + ch.length);
+        });
+        container.appendChild(b);
       });
     }
 
-    function renderTeacherQuestionList() {
-      const listEl = document.getElementById("teacherQuestionList");
-      const countBadge = document.getElementById("teacherQuestionCountBadge");
-      if (!listEl) return;
-
-      const filterGrade = appState.teacherFilterGrade || "SD";
-      const query = (appState.teacherSearchQuery || "").trim().toLowerCase();
-
-      document.querySelectorAll(".teacher-filter-btn").forEach((btn) => {
-        const active = btn.dataset.teacherFilter === filterGrade;
-        btn.style.background = active ? "#db2777" : "transparent";
-        btn.style.color = active ? "#ffffff" : "#9d174d";
-      });
-
-      const allItems = appState.questions[filterGrade] || [];
-      if (countBadge) countBadge.textContent = `${allItems.length} soal`;
-
-      const filtered = allItems
-        .map((q, originalIndex) => ({ q, originalIndex }))
-        .filter(({ q }) => {
-          if (!query) return true;
-          return (
-            q.latin.toLowerCase().includes(query) ||
-            q.topic.toLowerCase().includes(query) ||
-            q.jawa.includes(query)
-          );
-        });
-
-      listEl.innerHTML = "";
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="p-4 text-center text-xs text-pink-700">Tidak ada soal yang cocok dengan filter pencarian.</div>`;
-        return;
-      }
-
-      filtered.forEach(({ q, originalIndex }) => {
-        const row = document.createElement("div");
-        row.className = "p-3 bg-white hover:bg-pink-50/60 flex flex-wrap items-center justify-between gap-2";
-        row.innerHTML = `
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-pink-100 text-pink-800 text-[11px] font-extrabold">#${originalIndex + 1}</span>
-              <span class="text-[11px] font-bold text-pink-600">${q.topic}</span>
-            </div>
-            <div class="text-sm font-bold text-pink-950 mt-0.5">${q.latin}</div>
-            <div class="font-jawa text-xl text-pink-900 mt-0.5">${q.jawa}</div>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-action="up" class="px-2 py-1 rounded-lg border border-pink-200 bg-pink-50 text-xs font-bold text-pink-800 hover:bg-pink-100" title="Geser naik">↑</button>
-            <button type="button" data-action="down" class="px-2 py-1 rounded-lg border border-pink-200 bg-pink-50 text-xs font-bold text-pink-800 hover:bg-pink-100" title="Geser turun">↓</button>
-            <button type="button" data-action="dup" class="px-2.5 py-1 rounded-lg border border-sky-200 bg-sky-50 text-xs font-bold text-sky-800 hover:bg-sky-100">Duplikat</button>
-            <button type="button" data-action="edit" class="px-2.5 py-1 rounded-lg border border-amber-300 bg-amber-50 text-xs font-bold text-amber-900 hover:bg-amber-100">Edit</button>
-            <button type="button" data-action="del" class="px-2.5 py-1 rounded-lg border border-rose-300 bg-rose-50 text-xs font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
-          </div>
-        `;
-
-        row.querySelector('[data-action="up"]').addEventListener("click", () => {
-          if (originalIndex > 0) {
-            const arr = appState.questions[filterGrade];
-            [arr[originalIndex - 1], arr[originalIndex]] = [arr[originalIndex], arr[originalIndex - 1]];
-            saveState();
-            renderTeacherQuestionList();
-            renderCurrentQuestion();
-          }
-        });
-
-        row.querySelector('[data-action="down"]').addEventListener("click", () => {
-          const arr = appState.questions[filterGrade];
-          if (originalIndex < arr.length - 1) {
-            [arr[originalIndex], arr[originalIndex + 1]] = [arr[originalIndex + 1], arr[originalIndex]];
-            saveState();
-            renderTeacherQuestionList();
-            renderCurrentQuestion();
-          }
-        });
-
-        row.querySelector('[data-action="dup"]').addEventListener("click", () => {
-          const clone = {
-            ...q,
-            id: `${filterGrade.toLowerCase()}-${Date.now()}`,
-            latin: `${q.latin} (salinan)`
-          };
-          appState.questions[filterGrade].splice(originalIndex + 1, 0, clone);
-          saveState();
-          renderTeacherQuestionList();
-          renderCurrentQuestion();
-          showToast("Soal berhasil diduplikasi.");
-        });
-
-        row.querySelector('[data-action="edit"]').addEventListener("click", () => {
-          appState.editingQuestionId = q.id;
-          appState.editingOriginalGrade = filterGrade;
-          document.getElementById("teacherFormTitle").textContent = `Edit Soal #${originalIndex + 1} (${filterGrade})`;
-          document.getElementById("btnCancelEditQuestion").classList.remove("hidden");
-          document.getElementById("teacherGradeSelect").value = filterGrade;
-          document.getElementById("teacherTopicInput").value = q.topic;
-          document.getElementById("teacherLatinInput").value = q.latin;
-          document.getElementById("teacherJawaInput").value = q.jawa;
-          document.getElementById("teacherHintInput").value = q.hint || "";
-          const editorCard = document.getElementById("teacherEditorCard");
-          if (editorCard) editorCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          document.getElementById("teacherLatinInput").focus();
-          showToast(`Menyunting soal #${originalIndex + 1}.`);
-        });
-
-        row.querySelector('[data-action="del"]').addEventListener("click", () => {
-          if (appState.questions[filterGrade].length <= 1) {
-            showToast("Minimal harus tersisa 1 soal pada setiap jenjang.");
-            return;
-          }
-          appState.questions[filterGrade].splice(originalIndex, 1);
-          saveState();
-          renderTeacherQuestionList();
-          renderCurrentQuestion();
-          showToast("Soal berhasil dihapus.");
-        });
-
-        listEl.appendChild(row);
-      });
-    }
-
-    function openTeacherModal() {
-      document.getElementById("teacherKkmInput").value = String(appState.kkm);
-      appState.teacherFilterGrade = appState.grade;
-      resetTeacherForm();
-      renderTeacherMiniKeyboard();
-      renderTeacherQuestionList();
-      document.getElementById("modalTeacher").classList.remove("hidden");
-    }
-
-    function exportStandaloneOnlineHtml() {
-      try {
-        let docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-        const kkmRegex = /const DEFAULT_KKM = \d+;/;
-        const qRegex = /const DEFAULT_QUESTIONS = \{[\s\S]*?\n    \};/;
-
-        docHtml = docHtml.replace(kkmRegex, `const DEFAULT_KKM = ${appState.kkm};`);
-        docHtml = docHtml.replace(
-          qRegex,
-          `const DEFAULT_QUESTIONS = ${JSON.stringify(appState.questions, null, 6)};`
-        );
-
-        const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "gladhen-aksara-jawa-online.html";
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("File HTML Siap Online berhasil diunduh.");
-      } catch (err) {
-        console.error("Gagal mengekspor HTML siap online:", err);
-        showToast("Gagal mengekspor file HTML.");
-      }
-    }
-
-    // =========================================================================
-    // 7. EVENT LISTENERS & INISIALISASI APLIKASI
-    // =========================================================================
     function resetTeacherForm() {
       appState.editingQuestionId = null;
-      appState.editingOriginalGrade = null;
       document.getElementById("teacherFormTitle").textContent = "Tambah Soal Baru";
       document.getElementById("btnCancelEditQuestion").classList.add("hidden");
       document.getElementById("teacherTopicInput").value = "";
@@ -2545,8 +2535,160 @@
       document.getElementById("teacherHintInput").value = "";
     }
 
+    function renderTeacherQuestionList() {
+      const container = document.getElementById("teacherQuestionList");
+      const badge = document.getElementById("teacherQuestionCountBadge");
+      const searchInput = document.getElementById("teacherSearchInput");
+      if (!container) return;
+
+      const grade = appState.teacherFilterGrade;
+      const keyword = (searchInput?.value || "").trim().toLowerCase();
+      const fullList = appState.questions[grade] || [];
+
+      document.querySelectorAll(".teacher-filter-btn").forEach((btn) => {
+        const active = btn.dataset.teacherFilter === grade;
+        btn.style.background = active ? "#db2777" : "transparent";
+        btn.style.color = active ? "#ffffff" : "#9d174d";
+      });
+
+      const filtered = fullList
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q }) => !keyword || q.latin.toLowerCase().includes(keyword) || q.topic.toLowerCase().includes(keyword));
+
+      if (badge) badge.textContent = `${filtered.length} dari ${fullList.length} soal`;
+      container.innerHTML = "";
+
+      filtered.forEach(({ q, idx }) => {
+        const row = document.createElement("div");
+        row.className = "p-3 bg-white hover:bg-pink-50/60 flex flex-wrap items-center justify-between gap-2";
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold text-pink-900">#${idx + 1} &bull; ${q.topic}</div>
+            <div class="text-sm font-bold text-slate-800">${q.latin} &rarr; <span class="font-jawa text-xl text-pink-950">${q.jawa}</span></div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-act="up" class="px-2 py-1 rounded-lg border border-pink-200 text-xs font-bold text-pink-800">↑</button>
+            <button type="button" data-act="down" class="px-2 py-1 rounded-lg border border-pink-200 text-xs font-bold text-pink-800">↓</button>
+            <button type="button" data-act="dup" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-xs font-bold text-amber-900">Duplikat</button>
+            <button type="button" data-act="edit" class="px-2.5 py-1 rounded-lg bg-pink-100 border border-pink-300 text-xs font-bold text-pink-900">Edit</button>
+            <button type="button" data-act="del" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-300 text-xs font-bold text-rose-700">Hapus</button>
+          </div>
+        `;
+
+        row.querySelector('[data-act="up"]').addEventListener("click", () => {
+          if (idx === 0) return;
+          [fullList[idx - 1], fullList[idx]] = [fullList[idx], fullList[idx - 1]];
+          saveState();
+          renderTeacherQuestionList();
+          renderCurrentQuestion();
+        });
+
+        row.querySelector('[data-act="down"]').addEventListener("click", () => {
+          if (idx >= fullList.length - 1) return;
+          [fullList[idx + 1], fullList[idx]] = [fullList[idx], fullList[idx + 1]];
+          saveState();
+          renderTeacherQuestionList();
+          renderCurrentQuestion();
+        });
+
+        row.querySelector('[data-act="dup"]').addEventListener("click", () => {
+          const copy = { ...q, id: `${grade.toLowerCase()}-${Date.now()}`, latin: `${q.latin} (salinan)` };
+          fullList.splice(idx + 1, 0, copy);
+          saveState();
+          renderTeacherQuestionList();
+          renderCurrentQuestion();
+          showToast("Soal berhasil diduplikat.");
+        });
+
+        row.querySelector('[data-act="edit"]').addEventListener("click", () => {
+          appState.editingQuestionId = q.id;
+          document.getElementById("teacherFormTitle").textContent = `Edit Soal #${idx + 1} (${grade})`;
+          document.getElementById("btnCancelEditQuestion").classList.remove("hidden");
+          document.getElementById("teacherGradeSelect").value = grade;
+          document.getElementById("teacherTopicInput").value = q.topic;
+          document.getElementById("teacherLatinInput").value = q.latin;
+          document.getElementById("teacherJawaInput").value = q.jawa;
+          document.getElementById("teacherHintInput").value = q.hint || "";
+          document.getElementById("teacherEditorCard").scrollIntoView({ behavior: "smooth", block: "center" });
+          document.getElementById("teacherLatinInput").focus();
+        });
+
+        row.querySelector('[data-act="del"]').addEventListener("click", () => {
+          if (fullList.length <= 1) {
+            showToast("Minimal harus tersisa 1 soal dalam jenjang.");
+            return;
+          }
+          fullList.splice(idx, 1);
+          saveState();
+          renderTeacherQuestionList();
+          renderCurrentQuestion();
+          showToast("Soal dihapus.");
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    function openTeacherModal() {
+      const modal = document.getElementById("modalTeacher");
+      if (!modal) return;
+      document.getElementById("teacherKkmInput").value = String(appState.kkm);
+      appState.teacherFilterGrade = appState.grade;
+      document.getElementById("teacherGradeSelect").value = appState.grade;
+      resetTeacherForm();
+      renderTeacherMiniKeyboard();
+      renderTeacherQuestionList();
+      modal.classList.remove("hidden");
+    }
+
+    function exportStandaloneOnlineHtml() {
+      let htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const serializedQuestions = JSON.stringify(appState.questions, null, 2);
+      htmlSource = htmlSource.replace(
+        /const DEFAULT_QUESTIONS = \{[\s\S]*?\n    \};/,
+        `const DEFAULT_QUESTIONS = ${serializedQuestions};`
+      );
+      htmlSource = htmlSource.replace(
+        /const DEFAULT_KKM = \d+;/,
+        `const DEFAULT_KKM = ${appState.kkm};`
+      );
+
+      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gladhen-aksara-jawa-online.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("File HTML siap online berhasil diunduh!");
+    }
+
+    // =========================================================================
+    // 8. PENGIKAT EVENT (EVENT LISTENERS)
+    // =========================================================================
     function bindEvents() {
-      // Pemilih Jenjang (Sidebar & Topbar HP)
+      // Timer Waktu Latihan
+      setInterval(() => {
+        if (document.getElementById("appShell").classList.contains("hidden")) return;
+        appState.secondsElapsed++;
+        const mins = String(Math.floor(appState.secondsElapsed / 60)).padStart(2, "0");
+        const secs = String(appState.secondsElapsed % 60).padStart(2, "0");
+        if (el.timerDisplay) el.timerDisplay.textContent = `${mins}:${secs}`;
+      }, 1000);
+
+      // Identitas Peserta di Topbar
+      el.studentName?.addEventListener("input", (e) => {
+        appState.studentName = e.target.value;
+        saveState();
+      });
+      el.studentClass?.addEventListener("input", (e) => {
+        appState.studentClass = e.target.value;
+        saveState();
+      });
+
+      // Tab Jenjang (Sidebar & Topbar)
       document.querySelectorAll(".grade-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           appState.grade = btn.dataset.grade;
@@ -2556,7 +2698,7 @@
         });
       });
 
-      // Pemilih Mode Tampilan (Otomatis / HP / Desktop)
+      // Switcher Mode Tampilan
       document.querySelectorAll(".view-mode-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           appState.viewMode = btn.dataset.view;
@@ -2564,138 +2706,98 @@
           applyResponsiveViewMode();
         });
       });
-
       window.addEventListener("resize", applyResponsiveViewMode);
 
       // Fullscreen Toggle
-      const btnFs = document.getElementById("btnToggleFullscreen");
-      if (btnFs) {
-        btnFs.addEventListener("click", () => {
-          if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen?.().catch(() => {});
-          } else {
-            document.exitFullscreen?.().catch(() => {});
-          }
-        });
-        document.addEventListener("fullscreenchange", () => {
-          btnFs.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
-        });
-      }
-
-      // Identitas Peserta
-      if (el.studentName) {
-        el.studentName.addEventListener("input", (e) => {
-          appState.studentName = e.target.value;
-          saveState();
-        });
-      }
-      if (el.studentClass) {
-        el.studentClass.addEventListener("input", (e) => {
-          appState.studentClass = e.target.value;
-          saveState();
-        });
-      }
-
-      // Input Aksara Jawa & Konversi Keyboard Fisik SNI
-      if (el.jawaInput) {
-        el.jawaInput.addEventListener("input", () => {
-          startTimerIfNeeded();
-          const cur = el.jawaInput.value;
-          const enforced = enforcePaugeranSriwedari(cur);
-          if (enforced !== cur) {
-            const pos = el.jawaInput.selectionStart ?? enforced.length;
-            el.jawaInput.value = enforced;
-            el.jawaInput.setSelectionRange(pos + 1, pos + 1);
-          }
-          onAnswerInputChanged();
-        });
-
-        el.jawaInput.addEventListener("keydown", (e) => {
-          if (!appState.physicalKeyboardSni) return;
-          if (e.ctrlKey || e.metaKey || e.altKey) return;
-          const pair = CODE_TO_SNI_MAP[e.code];
-          if (pair) {
-            e.preventDefault();
-            const ch = e.shiftKey ? pair[1] : pair[0];
-            insertTextAtCursor(ch);
-          }
-        });
-      }
-
-      // Tombol Bantu Input & Shift
-      document.getElementById("btnInsertZwj").addEventListener("click", () => {
-        insertTextAtCursor(ZWNJ);
-        showToast("Pemutus pasangan (ZWNJ) disisipkan.");
+      document.getElementById("btnToggleFullscreen")?.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
       });
 
-      document.getElementById("btnClearInput").addEventListener("click", () => {
+      // Input Teks Aksara Jawa & Keyboard Fisik SNI
+      el.jawaInput?.addEventListener("input", () => {
+        const cleaned = enforceSriwedariRules(el.jawaInput.value);
+        if (cleaned !== el.jawaInput.value) el.jawaInput.value = cleaned;
+        appState.answers[appState.grade][appState.questionIndex] = el.jawaInput.value;
+        updateCharCounter();
+        saveState();
+      });
+
+      el.jawaInput?.addEventListener("keydown", (e) => {
+        if (!appState.physicalSniMode || e.ctrlKey || e.metaKey || e.altKey) return;
+        const pair = CODE_TO_SNI_MAP[e.code];
+        if (pair) {
+          e.preventDefault();
+          const useL2 = e.shiftKey || appState.shiftState !== "off";
+          insertTextAtCursor(useL2 ? pair[1] : pair[0]);
+        }
+      });
+
+      document.getElementById("btnInsertZwj")?.addEventListener("click", () => insertTextAtCursor("\uA9C0\u200C"));
+      document.getElementById("btnClearInput")?.addEventListener("click", () => {
         el.jawaInput.value = "";
-        onAnswerInputChanged();
+        appState.answers[appState.grade][appState.questionIndex] = "";
         el.evaluationPanel.classList.add("hidden");
-        el.jawaInput.focus();
+        updateCharCounter();
+        saveState();
       });
 
-      document.getElementById("btnToggleShiftTop").addEventListener("click", cycleShiftState);
-
-      document.getElementById("btnTogglePhysicalSni").addEventListener("click", () => {
-        appState.physicalKeyboardSni = !appState.physicalKeyboardSni;
+      document.getElementById("btnToggleShiftTop")?.addEventListener("click", () => {
+        appState.shiftState = appState.shiftState === "off" ? "lock" : "off";
         renderVirtualKeyboard();
-        showToast(
-          appState.physicalKeyboardSni
-            ? "Mode Konversi Keyboard Fisik QWERTY → SNI aktif."
-            : "Mode Keyboard Fisik Nativ / Nataksara aktif."
-        );
       });
 
-      // Navigasi Soal & Pemeriksaan
-      document.getElementById("btnPrevQuestion").addEventListener("click", () => {
-        if (appState.questionIndex > 0) {
-          appState.questionIndex--;
-          saveState();
-          renderCurrentQuestion();
+      document.getElementById("btnTogglePhysicalSni")?.addEventListener("click", () => {
+        appState.physicalSniMode = !appState.physicalSniMode;
+        if (el.physicalStateText) {
+          el.physicalStateText.textContent = appState.physicalSniMode ? "QWERTY -> SNI AKTIF" : "NATIV / NATAKSARA";
         }
+        showToast(appState.physicalSniMode ? "Konversi keyboard fisik QWERTY ke SNI aktif." : "Mode keyboard fisik native OS aktif.");
       });
 
-      document.getElementById("btnNextQuestion").addEventListener("click", () => {
+      // Navigasi Soal
+      document.getElementById("btnPrevQuestion")?.addEventListener("click", () => {
         const list = appState.questions[appState.grade] || [];
-        if (appState.questionIndex < list.length - 1) {
-          appState.questionIndex++;
-          saveState();
-          renderCurrentQuestion();
+        appState.questionIndex = (appState.questionIndex - 1 + list.length) % list.length;
+        saveState();
+        renderCurrentQuestion();
+      });
+
+      document.getElementById("btnNextQuestion")?.addEventListener("click", () => {
+        const list = appState.questions[appState.grade] || [];
+        appState.questionIndex = (appState.questionIndex + 1) % list.length;
+        saveState();
+        renderCurrentQuestion();
+      });
+
+      document.getElementById("btnCheckAnswer")?.addEventListener("click", evaluateCurrentAnswer);
+
+      // Modal Paugeran & Rekap
+      const openGuide = () => document.getElementById("modalGuide")?.classList.remove("hidden");
+      document.getElementById("btnOpenGuide")?.addEventListener("click", openGuide);
+      document.getElementById("btnSidebarGuide")?.addEventListener("click", openGuide);
+
+      document.getElementById("btnOpenRecap")?.addEventListener("click", openRecapModal);
+      document.getElementById("btnSidebarRecap")?.addEventListener("click", openRecapModal);
+
+      // Akses Mode Guru
+      const handleOpenTeacher = () => {
+        if (appState.teacherAuthenticated) {
+          openTeacherModal();
+        } else {
+          document.getElementById("teacherPinInput").value = "";
+          document.getElementById("pinErrorMsg").classList.add("hidden");
+          document.getElementById("modalPinAuth").classList.remove("hidden");
+          document.getElementById("teacherPinInput").focus();
         }
-      });
+      };
+      document.getElementById("btnOpenTeacher")?.addEventListener("click", handleOpenTeacher);
+      document.getElementById("btnSidebarTeacher")?.addEventListener("click", handleOpenTeacher);
 
-      document.getElementById("btnCheckAnswer").addEventListener("click", checkCurrentAnswer);
-
-      // Modal Paugeran & Rekap (Sidebar + Topbar)
-      ["btnOpenGuide", "btnSidebarGuide"].forEach((id) => {
-        const node = document.getElementById(id);
-        if (node) node.addEventListener("click", () => document.getElementById("modalGuide").classList.remove("hidden"));
-      });
-
-      ["btnOpenRecap", "btnSidebarRecap"].forEach((id) => {
-        const node = document.getElementById(id);
-        if (node) node.addEventListener("click", openRecapModal);
-      });
-
-      // Modal Autentikasi & Mode Guru (Sidebar + Topbar)
-      ["btnOpenTeacher", "btnSidebarTeacher"].forEach((id) => {
-        const node = document.getElementById(id);
-        if (node) {
-          node.addEventListener("click", () => {
-            if (appState.teacherAuthenticated) {
-              openTeacherModal();
-            } else {
-              document.getElementById("teacherPinInput").value = "";
-              document.getElementById("pinErrorMsg").classList.add("hidden");
-              document.getElementById("modalPinAuth").classList.remove("hidden");
-              setTimeout(() => document.getElementById("teacherPinInput").focus(), 50);
-            }
-          });
-        }
-      });
-
-      document.getElementById("btnVerifyPin").addEventListener("click", () => {
+      const verifyTeacherPin = () => {
         const val = document.getElementById("teacherPinInput").value.trim();
         if (val === TEACHER_PASSCODE) {
           appState.teacherAuthenticated = true;
@@ -2704,16 +2806,13 @@
         } else {
           document.getElementById("pinErrorMsg").classList.remove("hidden");
         }
+      };
+      document.getElementById("btnVerifyPin")?.addEventListener("click", verifyTeacherPin);
+      document.getElementById("teacherPinInput")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") verifyTeacherPin();
       });
 
-      document.getElementById("teacherPinInput").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          document.getElementById("btnVerifyPin").click();
-        }
-      });
-
-      document.getElementById("btnLockTeacherSession").addEventListener("click", () => {
+      document.getElementById("btnLockTeacherSession")?.addEventListener("click", () => {
         appState.teacherAuthenticated = false;
         document.getElementById("modalTeacher").classList.add("hidden");
         showToast("Sesi Mode Guru dikunci.");
@@ -2722,14 +2821,13 @@
       // Tutup Semua Modal
       document.querySelectorAll("[data-close-modal]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const targetId = btn.dataset.closeModal;
-          const modal = document.getElementById(targetId);
-          if (modal) modal.classList.add("hidden");
+          const target = document.getElementById(btn.dataset.closeModal);
+          if (target) target.classList.add("hidden");
         });
       });
 
-      // Simpan KKM & Form Soal Mode Guru
-      document.getElementById("btnSaveKkm").addEventListener("click", () => {
+      // Kontrol Dalam Mode Guru
+      document.getElementById("btnSaveKkm")?.addEventListener("click", () => {
         const val = parseInt(document.getElementById("teacherKkmInput").value, 10);
         if (isNaN(val) || val < 1 || val > 100) {
           showToast("Nilai KKM harus antara 1 sampai 100.");
@@ -2737,47 +2835,59 @@
         }
         appState.kkm = val;
         saveState();
-        renderCurrentQuestion();
-        showToast(`Batas KKM diperbarui menjadi ${val}%.`);
+        renderStatsAndGrid();
+        showToast(`KKM diperbarui menjadi ${val}%.`);
       });
 
-      document.getElementById("btnCancelEditQuestion").addEventListener("click", resetTeacherForm);
+      document.getElementById("btnTeacherToggleMiniKb")?.addEventListener("click", () => {
+        document.getElementById("teacherMiniKeyboard")?.classList.toggle("hidden");
+      });
 
-      document.getElementById("btnSaveQuestionForm").addEventListener("click", () => {
+      document.getElementById("btnTeacherMiniShift")?.addEventListener("click", () => {
+        teacherMiniLevel = teacherMiniLevel === "l1" ? "l2" : "l1";
+        renderTeacherMiniKeyboard();
+      });
+
+      document.getElementById("btnTeacherMiniBackspace")?.addEventListener("click", () => {
+        const inp = document.getElementById("teacherJawaInput");
+        if (!inp) return;
+        const arr = Array.from(inp.value);
+        arr.pop();
+        inp.value = arr.join("");
+        inp.focus();
+      });
+
+      document.getElementById("btnTeacherInsertZwnj")?.addEventListener("click", () => {
+        const inp = document.getElementById("teacherJawaInput");
+        if (!inp) return;
+        inp.value += "\uA9C0\u200C";
+        inp.focus();
+      });
+
+      document.getElementById("btnSaveQuestionForm")?.addEventListener("click", () => {
         const targetGrade = document.getElementById("teacherGradeSelect").value;
-        const topic = document.getElementById("teacherTopicInput").value.trim() || "Materi Umum";
+        const topic = document.getElementById("teacherTopicInput").value.trim() || "Latihan Umum";
         const latin = document.getElementById("teacherLatinInput").value.trim();
-        const jawa = enforcePaugeranSriwedari(document.getElementById("teacherJawaInput").value.trim());
+        const jawa = document.getElementById("teacherJawaInput").value.trim();
         const hint = document.getElementById("teacherHintInput").value.trim();
 
         if (!latin || !jawa) {
-          showToast("Soal Teks Latin dan Kunci Jawaban Aksara Jawa wajib diisi.");
+          showToast("Soal teks Latin dan Kunci Jawaban Aksara Jawa wajib diisi.");
           return;
         }
 
         if (appState.editingQuestionId) {
-          const origGrade = appState.editingOriginalGrade || targetGrade;
-          if (origGrade === targetGrade) {
-            const idx = appState.questions[targetGrade].findIndex((q) => q.id === appState.editingQuestionId);
+          ["SD", "SMP", "SMA"].forEach((g) => {
+            const idx = appState.questions[g].findIndex((item) => item.id === appState.editingQuestionId);
             if (idx !== -1) {
-              appState.questions[targetGrade][idx] = {
-                ...appState.questions[targetGrade][idx],
-                topic,
-                latin,
-                jawa,
-                hint
-              };
+              if (g === targetGrade) {
+                appState.questions[g][idx] = { ...appState.questions[g][idx], topic, latin, jawa, hint };
+              } else {
+                const [moved] = appState.questions[g].splice(idx, 1);
+                appState.questions[targetGrade].push({ ...moved, topic, latin, jawa, hint });
+              }
             }
-          } else {
-            appState.questions[origGrade] = appState.questions[origGrade].filter((q) => q.id !== appState.editingQuestionId);
-            appState.questions[targetGrade].push({
-              id: `${targetGrade.toLowerCase()}-${Date.now()}`,
-              topic,
-              latin,
-              jawa,
-              hint
-            });
-          }
+          });
           showToast("Perubahan soal berhasil disimpan.");
         } else {
           appState.questions[targetGrade].push({
@@ -2797,6 +2907,8 @@
         renderCurrentQuestion();
       });
 
+      document.getElementById("btnCancelEditQuestion")?.addEventListener("click", resetTeacherForm);
+
       document.querySelectorAll(".teacher-filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           appState.teacherFilterGrade = btn.dataset.teacherFilter;
@@ -2804,97 +2916,57 @@
         });
       });
 
-      document.getElementById("teacherSearchInput").addEventListener("input", (e) => {
-        appState.teacherSearchQuery = e.target.value;
-        renderTeacherQuestionList();
-      });
+      document.getElementById("teacherSearchInput")?.addEventListener("input", renderTeacherQuestionList);
 
-      document.getElementById("btnTeacherToggleMiniKb").addEventListener("click", () => {
-        const kb = document.getElementById("teacherMiniKeyboard");
-        if (kb) kb.classList.toggle("hidden");
-      });
+      document.getElementById("btnExportDeployHtml")?.addEventListener("click", exportStandaloneOnlineHtml);
 
-      document.getElementById("btnTeacherInsertZwnj").addEventListener("click", () => {
-        insertIntoTeacherJawa(ZWNJ);
-        showToast("Pemutus pasangan (ZWNJ) disisipkan ke Kunci Jawaban.");
-      });
-
-      document.getElementById("btnTeacherMiniShift").addEventListener("click", () => {
-        appState.teacherMiniShift = !appState.teacherMiniShift;
-        renderTeacherMiniKeyboard();
-      });
-
-      document.getElementById("btnTeacherMiniBackspace").addEventListener("click", () => {
-        const input = document.getElementById("teacherJawaInput");
-        if (!input) return;
-        const start = input.selectionStart ?? input.value.length;
-        const end = input.selectionEnd ?? input.value.length;
-        if (start !== end) {
-          input.value = input.value.slice(0, start) + input.value.slice(end);
-          input.setSelectionRange(start, start);
-        } else if (start > 0) {
-          const chars = Array.from(input.value.slice(0, start));
-          const removed = chars.pop() || "";
-          input.value = chars.join("") + input.value.slice(start);
-          const pos = Math.max(0, start - removed.length);
-          input.setSelectionRange(pos, pos);
-        }
-        input.focus();
-      });
-
-      document.getElementById("btnExportDeployHtml").addEventListener("click", exportStandaloneOnlineHtml);
-
-      document.getElementById("btnCopyLockedCode").addEventListener("click", () => {
-        const text = JSON.stringify(appState.questions, null, 2);
+      document.getElementById("btnCopyLockedCode")?.addEventListener("click", () => {
+        const jsonStr = JSON.stringify(appState.questions, null, 2);
         const ta = document.createElement("textarea");
-        ta.value = text;
+        ta.value = jsonStr;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("Data JSON bank soal disalin ke papan klip.");
+        ta.remove();
+        showToast("JSON bank soal berhasil disalin ke clipboard.");
       });
 
-      document.getElementById("btnExportBankJson").addEventListener("click", () => {
-        const payload = {
-          version: LOCKED_BASELINE_VERSION,
-          kkm: appState.kkm,
-          questions: appState.questions
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      document.getElementById("btnExportBankJson")?.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ kkm: appState.kkm, questions: appState.questions }, null, 2)], {
+          type: "application/json"
+        });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "backup-bank-soal-aksara-jawa.json";
+        a.download = "backup-soal-gladhen-jawa.json";
+        document.body.appendChild(a);
         a.click();
+        a.remove();
         URL.revokeObjectURL(url);
-        showToast("Backup JSON bank soal berhasil diunduh.");
       });
 
-      document.getElementById("inputImportBankJson").addEventListener("change", (e) => {
+      document.getElementById("inputImportBankJson")?.addEventListener("change", (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result));
-            const importedQ = parsed.questions || parsed;
-            if (importedQ && importedQ.SD && importedQ.SMP && importedQ.SMA) {
-              appState.questions = importedQ;
-              if (typeof parsed.kkm === "number") appState.kkm = parsed.kkm;
+            const data = JSON.parse(String(reader.result || "{}"));
+            if (data.questions && data.questions.SD && data.questions.SMP && data.questions.SMA) {
+              appState.questions = data.questions;
+              if (typeof data.kkm === "number") appState.kkm = data.kkm;
               saveState();
               renderTeacherQuestionList();
               renderCurrentQuestion();
-              showToast("Bank soal dari file backup berhasil dimuat.");
+              showToast("Backup bank soal berhasil dimuat.");
             } else {
               showToast("Format file JSON tidak valid.");
             }
-          } catch (err) {
-            showToast("Gagal membaca file backup JSON.");
+          } catch {
+            showToast("Gagal membaca file JSON.");
           }
         };
         reader.readAsText(file);
-        e.target.value = "";
       });
 
       document.getElementById("btnResetDefaultQuestions").addEventListener("click", () => {
@@ -2905,6 +2977,126 @@
         renderCurrentQuestion();
         showToast("Bank soal bawaan berhasil dipulihkan.");
       });
+
+      // Portal Landing Page (Daftar Peserta, Masuk Peserta, Masuk Admin)
+      function openAuthPortal(tab) {
+        const modal = document.getElementById("modalAuthPortal");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        switchAuthTab(tab || "register");
+      }
+
+      function switchAuthTab(tab) {
+        document.querySelectorAll(".auth-tab-btn").forEach((btn) => {
+          const active = btn.dataset.authTab === tab;
+          btn.style.background = active ? "#db2777" : "transparent";
+          btn.style.color = active ? "#ffffff" : "#9d174d";
+        });
+        document.getElementById("authPaneRegister").classList.toggle("hidden", tab !== "register");
+        document.getElementById("authPaneLogin").classList.toggle("hidden", tab !== "login");
+        document.getElementById("authPaneAdmin").classList.toggle("hidden", tab !== "admin");
+      }
+
+      function enterWorkspace(role) {
+        appState.currentUserRole = role;
+        document.getElementById("modalAuthPortal").classList.add("hidden");
+        document.getElementById("landingScreen").classList.add("hidden");
+        document.getElementById("appShell").classList.remove("hidden");
+        if (el.studentName) el.studentName.value = appState.studentName;
+        if (el.studentClass) el.studentClass.value = appState.studentClass;
+        applyResponsiveViewMode();
+        renderVirtualKeyboard();
+        renderCurrentQuestion();
+      }
+
+      document.querySelectorAll(".auth-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchAuthTab(btn.dataset.authTab));
+      });
+
+      document.getElementById("btnLandingLogin")?.addEventListener("click", () => {
+        openAuthPortal(appState.registeredUsers.length > 0 ? "login" : "register");
+      });
+      document.getElementById("btnLandingRegister")?.addEventListener("click", () => openAuthPortal("register"));
+      document.getElementById("btnHeroStart")?.addEventListener("click", () => {
+        openAuthPortal(appState.registeredUsers.length > 0 ? "login" : "register");
+      });
+      document.getElementById("btnHeroAdmin")?.addEventListener("click", () => openAuthPortal("admin"));
+      document.getElementById("btnHeroRecap")?.addEventListener("click", openRecapModal);
+
+      document.getElementById("btnSubmitRegister")?.addEventListener("click", () => {
+        const name = document.getElementById("regStudentName").value.trim();
+        const cls = document.getElementById("regStudentClass").value.trim();
+        const grade = document.getElementById("regStudentGrade").value;
+        const pin = document.getElementById("regStudentPin").value.trim();
+        const errEl = document.getElementById("regErrorMsg");
+
+        if (!name || !cls || pin.length < 4) {
+          errEl.textContent = "Lengkapi Nama Lengkap, Kelas, dan PIN minimal 4 karakter.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        errEl.classList.add("hidden");
+
+        const existingIdx = appState.registeredUsers.findIndex(
+          (u) => u.name.toLowerCase() === name.toLowerCase()
+        );
+        const userRecord = { name, cls, grade, pin };
+        if (existingIdx !== -1) appState.registeredUsers[existingIdx] = userRecord;
+        else appState.registeredUsers.push(userRecord);
+
+        appState.studentName = name;
+        appState.studentClass = cls;
+        appState.grade = grade;
+        appState.questionIndex = 0;
+        saveState();
+        enterWorkspace("student");
+        showToast(`Sugeng rawuh, ${name}!`);
+      });
+
+      document.getElementById("btnSubmitLogin")?.addEventListener("click", () => {
+        const name = document.getElementById("loginStudentName").value.trim();
+        const pin = document.getElementById("loginStudentPin").value.trim();
+        const errEl = document.getElementById("loginErrorMsg");
+
+        const found = appState.registeredUsers.find(
+          (u) => u.name.toLowerCase() === name.toLowerCase() && u.pin === pin
+        );
+        if (!found) {
+          errEl.textContent = "Nama atau PIN tidak cocok. Silakan daftar terlebih dahulu jika belum punya akun.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        errEl.classList.add("hidden");
+        appState.studentName = found.name;
+        appState.studentClass = found.cls;
+        appState.grade = found.grade || "SD";
+        saveState();
+        enterWorkspace("student");
+        showToast(`Sugeng rawuh malih, ${found.name}!`);
+      });
+
+      document.getElementById("btnSubmitPortalAdmin")?.addEventListener("click", () => {
+        const pass = document.getElementById("portalAdminPin").value.trim();
+        const errEl = document.getElementById("portalAdminError");
+        if (pass !== TEACHER_PASSCODE) {
+          errEl.classList.remove("hidden");
+          return;
+        }
+        errEl.classList.add("hidden");
+        appState.teacherAuthenticated = true;
+        appState.studentName = appState.studentName || "Admin / Guru";
+        appState.studentClass = appState.studentClass || "GURU";
+        saveState();
+        enterWorkspace("admin");
+        openTeacherModal();
+      });
+
+      const backToLanding = () => {
+        document.getElementById("appShell").classList.add("hidden");
+        document.getElementById("landingScreen").classList.remove("hidden");
+      };
+      document.getElementById("btnSidebarBackLanding")?.addEventListener("click", backToLanding);
+      document.getElementById("btnBackToLanding")?.addEventListener("click", backToLanding);
     }
 
     // Inisialisasi saat halaman siap
