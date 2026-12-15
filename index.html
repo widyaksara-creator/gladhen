@@ -2227,6 +2227,7 @@
         `;
         row.querySelector(".btn-edit-q").addEventListener("click", () => {
           appState.editingQuestionId = q.id;
+          appState.editingOriginalGrade = grade;
           document.getElementById("teacherFormTitle").textContent = `Edit Soal #${idx + 1} (${grade})`;
           document.getElementById("btnCancelEditQuestion").classList.remove("hidden");
           document.getElementById("teacherGradeSelect").value = grade;
@@ -2234,6 +2235,10 @@
           document.getElementById("teacherLatinInput").value = q.latin;
           document.getElementById("teacherJawaInput").value = q.jawa;
           document.getElementById("teacherHintInput").value = q.hint || "";
+          const formEl = document.getElementById("teacherFormTitle");
+          if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          document.getElementById("teacherLatinInput").focus();
+          showToast(`Mengedit Soal #${idx + 1} (${grade}) — silakan ubah di form atas lalu klik Simpan Soal.`);
         });
         row.querySelector(".btn-del-q").addEventListener("click", () => {
           appState.questions[grade] = appState.questions[grade].filter((item) => item.id !== q.id);
@@ -2434,6 +2439,7 @@
 
       document.getElementById("btnCancelEditQuestion").addEventListener("click", () => {
         appState.editingQuestionId = null;
+        appState.editingOriginalGrade = null;
         document.getElementById("teacherFormTitle").textContent = "Tambah Soal Baru";
         document.getElementById("btnCancelEditQuestion").classList.add("hidden");
         document.getElementById("teacherTopicInput").value = "";
@@ -2455,11 +2461,20 @@
         }
 
         if (appState.editingQuestionId) {
-          const idx = appState.questions[grade].findIndex((q) => q.id === appState.editingQuestionId);
+          const origGrade = appState.editingOriginalGrade || grade;
+          const origList = appState.questions[origGrade] || [];
+          const idx = origList.findIndex((q) => q.id === appState.editingQuestionId);
           if (idx !== -1) {
-            appState.questions[grade][idx] = { ...appState.questions[grade][idx], topic, latin, jawa, hint };
+            const updatedItem = { ...origList[idx], topic, latin, jawa, hint };
+            if (origGrade === grade) {
+              appState.questions[grade][idx] = updatedItem;
+            } else {
+              appState.questions[origGrade].splice(idx, 1);
+              appState.questions[grade].push(updatedItem);
+            }
           }
           appState.editingQuestionId = null;
+          appState.editingOriginalGrade = null;
           document.getElementById("teacherFormTitle").textContent = "Tambah Soal Baru";
           document.getElementById("btnCancelEditQuestion").classList.add("hidden");
         } else {
