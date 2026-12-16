@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gladhèn Nyerat Aksara Jawa — Paugeran Sriwedari</title>
+  <title>Gladhen Nyerat Aksara Jawa — Paugeran Sriwedari</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @font-face {
@@ -1713,6 +1713,9 @@
             <button type="button" id="btnExportDeployHtml" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-700 text-xs font-extrabold shadow-xs transition" title="Unduh file HTML lengkap dengan soal & KKM terbaru untuk langsung diunggah ke hosting online">
               🚀 Unduh HTML Siap Online
             </button>
+            <button type="button" id="btnCopyFullDeployHtml" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white border border-violet-700 text-xs font-extrabold shadow-xs transition" title="Salin seluruh kode HTML lengkap beserta soal terbaru untuk langsung ditempel ke GitHub">
+              📋 Salin HTML Siap GitHub
+            </button>
             <button type="button" id="btnCopyLockedCode" class="px-3.5 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 border border-pink-300 text-xs font-bold transition" title="Salin susunan soal saat ini untuk dikunci di kode sumber">
               Salin JSON Soal
             </button>
@@ -1920,9 +1923,7 @@
     // =========================================================================
     // 1. KONSTANTA PENYIMPANAN & BANK SOAL TERKUNCI (BASELINE RESMI v1.0)
     // =========================================================================
-    // Seluruh pembaruan soal SD/SMP/SMA, tata letak SNI 9048:2021 (Gambar 13 & 14),
-    // aturan Paugeran Sriwedari, dan tampilan HP/Desktop dikunci pada baseline ini.
-    const LOCKED_BASELINE_VERSION = "2026.12.14-locked-v1";
+    const LOCKED_BASELINE_VERSION = "2026.12.16-locked-v2";
     const STORAGE_KEY = "gladhen_aksara_jawa_bank_v1";
     const USERS_STORAGE_KEY = "gladhen_aksara_jawa_users_v1";
     const DEFAULT_KKM = 75;
@@ -1939,13 +1940,14 @@
     ];
     const TEACHER_PASSCODE = "wongsayuk";
 
+    /* === BEGIN_DEFAULT_QUESTIONS === */
     const DEFAULT_QUESTIONS = {
       SD: [
         { id: "sd-1", topic: "Nglegena & Suku", latin: "maca buku", jawa: "ꦩꦕꦧꦸꦏꦸ", hint: "Aksara nglegena lan sandhangan swara suku (ꦸ)." },
-        { id: "sd-2", topic: "Wulu & Taling", latin: "tuku saté", jawa: "ꦠꦸꦏꦸꦱꦠꦺ", hint: "Sandhangan suku (ꦸ) lan taling (ꦺ)." },
+        { id: "sd-2", topic: "Wulu & Taling", latin: "tuku sété", jawa: "ꦠꦸꦏꦸꦱꦺꦠꦺ", hint: "Sandhangan suku (ꦸ) lan taling (ꦺ)." },
         { id: "sd-3", topic: "Taling Tarung", latin: "soto babat", jawa: "ꦱꦺꦴꦠꦺꦴꦧꦧꦠ꧀", hint: "Sandhangan taling tarung (ꦺꦴ) lan pangkon (꧀)." },
-        { id: "sd-4", topic: "Pepet & Layar", latin: "seger bener", jawa: "ꦱꦼꦒꦼꦂꦧꦼꦤꦼꦂ", hint: "Sandhangan pepet (ꦼ) lan layar (ꦂ)." },
-        { id: "sd-5", topic: "Cecak & Wignyan", latin: "sawah padhang", jawa: "ꦱꦮꦃꦥꦣꦁ", hint: "Wignyan (ꦃ) kanggo sigeg h lan cecak (ꦁ) kanggo sigeg ng." },
+        { id: "sd-4", topic: "Pepet & Layar", latin: "segar bener", jawa: "ꦱꦼꦒꦂꦧꦼꦤꦼꦂ", hint: "Sandhangan pepet (ꦼ) lan layar (ꦂ)." },
+        { id: "sd-5", topic: "Cecak & Wignyan", latin: "sawah padhang", jawa: "ꦱꦮꦃꦥꦝꦁ", hint: "Wignyan (ꦃ) kanggo sigeg h lan cecak (ꦁ) kanggo sigeg ng." },
         { id: "sd-6", topic: "Pa Cerek", latin: "kucing ireng", jawa: "ꦏꦸꦕꦶꦁꦲꦶꦉꦁ", hint: "Swara re ditulis nganggo pa cerek (ꦉ)." },
         { id: "sd-7", topic: "Nga Lelet", latin: "lemah teles", jawa: "ꦊꦩꦃꦠꦼꦊꦱ꧀", hint: "Swara le ditulis nganggo nga lelet (ꦊ)." },
         { id: "sd-8", topic: "Pasangan Ga", latin: "anak gajah", jawa: "ꦲꦤꦏ꧀ꦒꦗꦃ", hint: "Sigeg k ketemu g nganggo pasangan ga (꧀ꦒ)." },
@@ -1954,7 +1956,7 @@
         { id: "sd-11", topic: "Cakra", latin: "krama inggil", jawa: "ꦏꦿꦩꦲꦶꦁꦒꦶꦭ꧀", hint: "Sandhangan wyanjana cakra (ꦿ)." },
         { id: "sd-12", topic: "Keret", latin: "sregep sinau", jawa: "ꦱꦽꦒꦼꦥ꧀ꦱꦶꦤꦲꦸ", hint: "Swara re ing klaster nganggo keret (ꦽ)." },
         { id: "sd-13", topic: "Pengkal", latin: "kyaiku", jawa: "ꦏꦾꦲꦶꦏꦸ", hint: "Sandhangan wyanjana pengkal (ꦾ)." },
-        { id: "sd-14", topic: "Pasangan Ca", latin: "pancasila", jawa: "ꦥꦺꦴꦚ꧀ꦕꦱꦶꦭ", hint: "Sigeg n ketemu c dadi ny + pasangan ca (ꦚ꧀ꦕ)." },
+        { id: "sd-14", topic: "Pasangan Ca", latin: "panca sila", jawa: "ꦥꦚ꧀ꦕꦱꦶꦭ", hint: "Sigeg n ketemu c dadi ny + pasangan ca (ꦚ꧀ꦕ)." },
         { id: "sd-15", topic: "Pasangan Ja", latin: "kanca jawa", jawa: "ꦏꦺꦴꦚ꧀ꦕꦗꦮ", hint: "Sigeg n ketemu j dadi ny + pasangan ja (ꦚ꧀ꦗ)." },
         { id: "sd-16", topic: "Pasangan Ta", latin: "bapak tindak", jawa: "ꦧꦥꦏ꧀ꦠꦶꦤ꧀ꦢꦏ꧀", hint: "Pasangan ta (꧀ꦠ) lan pasangan da (꧀ꦢ)." },
         { id: "sd-17", topic: "Pasangan Pa", latin: "mangan pelem", jawa: "ꦩꦔꦤ꧀ꦥꦼꦊꦩ꧀", hint: "Pasangan pa (꧀ꦥ) lan nga lelet (ꦊ)." },
@@ -1967,7 +1969,7 @@
         { id: "smp-2", topic: "Dwita Panambang -aké", latin: "nyepakaké", jawa: "ꦚꦼꦥꦏ꧀ꦏꦏꦺ", hint: "Dwita: cepak + aké -> ꦚꦼꦥꦏ꧀ꦏꦏꦺ." },
         { id: "smp-3", topic: "Dwita Panambang -i", latin: "ngresiki", jawa: "ꦔꦽꦱꦶꦏ꧀ꦏꦶ", hint: "Dwita: resik + i -> ꦔꦽꦱꦶꦏ꧀ꦏꦶ." },
         { id: "smp-4", topic: "Pasangan Nya", latin: "tansah nyambut", jawa: "ꦠꦤ꧀ꦱꦃꦚꦩ꧀ꦧꦸꦠ꧀", hint: "Sigeg h nganggo wignyan (ꦃ) banjur nya (ꦚ)." },
-        { id: "smp-5", topic: "Pasangan Dha", latin: "klapa gadhing", jawa: "ꦏ꧀ꦭꦥꦒꦣꦶꦁ", hint: "Aksara dha kandel (ꦣ)." },
+        { id: "smp-5", topic: "Pasangan Dha", latin: "klapa dhedhek", jawa: "ꦏ꧀ꦭꦥꦣꦼꦣꦼꦏ꧀", hint: "Aksara dha kandel (ꦣ)." },
         { id: "smp-6", topic: "Pa Cerek & Nga Lelet", latin: "regané lemah", jawa: "ꦉꦒꦤꦺꦊꦩꦃ", hint: "Re nganggo pa cerek (ꦉ), le nganggo nga lelet (ꦊ)." },
         { id: "smp-7", topic: "Larangan Tumpuk Telu", latin: "sampun klèntu", jawa: "ꦱꦩ꧀ꦥꦸꦤ꧀‌ꦏ꧀ꦭꦺꦤ꧀ꦠꦸ", hint: "Paugeran Sriwedari: ora kena tumpuk telu, nganggo ZWNJ sawisé pangkon." },
         { id: "smp-8", topic: "Pasangan Tha", latin: "kethoprak", jawa: "ꦏꦼꦛꦺꦴꦥꦿꦏ꧀", hint: "Aksara tha kandel (ꦛ) lan cakra (ꦿ)." },
@@ -1980,36 +1982,37 @@
         { id: "smp-15", topic: "Cakra + Suku", latin: "guru praja", jawa: "ꦒꦸꦫꦸꦥꦿꦗ", hint: "Sandhangan suku lan cakra." },
         { id: "smp-16", topic: "Pasangan Sa + Cakra", latin: "tansah sengkut", jawa: "ꦠꦤ꧀ꦱꦃꦱꦼꦁꦏꦸꦠ꧀", hint: "Wignyan lan cecak ing sajroning ukara." },
         { id: "smp-17", topic: "Dwita -aké", latin: "nuduhaké", jawa: "ꦤꦸꦢꦸꦃꦲꦏꦺ", hint: "Wignyan ketemu ater-ater/panambang." },
-        { id: "smp-18", topic: "Pasangan Ga + Cakra", latin: "nagara agraris", jawa: "ꦤꦒꦫꦄꦒꦿꦫꦶꦱ꧀", hint: "Cakra ing aksara ga (ꦒꦿ). aksara swara" },
+        { id: "smp-18", topic: "Pasangan Ga + Cakra", latin: "nagara agraris", jawa: "ꦤꦒꦫꦲꦒꦿꦫꦶꦱ꧀", hint: "Cakra ing aksara ga (ꦒꦿ)." },
         { id: "smp-19", topic: "Keret & Layar", latin: "sregep makarya", jawa: "ꦱꦽꦒꦼꦥ꧀ꦩꦏꦂꦪ", hint: "Keret (ꦽ) lan layar (ꦂ)." },
         { id: "smp-20", topic: "Pada Lingsa & Lungsi", latin: "sinau maca.", jawa: "ꦱꦶꦤꦲꦸꦩꦕ꧉", hint: "Pada lungsi (꧉) kanggo mungkasi ukara." }
       ],
       SMA: [
-        { id: "sma-1", topic: "Aksara Murda Na", latin: "nagari Ngayogyakarta", jawa: "ꦤꦒꦫꦶꦔꦪꦺꦴꦓꦾꦏꦂꦠ", hint: "Aksara Murda Na (ꦟ) kanggo tata praja/papan." },
+        { id: "sma-1", topic: "Aksara Murda Na", latin: "Nagari Ngayogyakarta", jawa: "ꦟꦒꦫꦶꦔꦪꦺꦴꦒꦾꦏꦂꦠ", hint: "Aksara Murda Na (ꦟ) kanggo tata praja/papan." },
         { id: "sma-2", topic: "Aksara Murda Ka", latin: "Kraton Surakarta", jawa: "ꦑꦿꦠꦺꦴꦤ꧀ꦯꦸꦫꦏꦂꦠ", hint: "Murda Ka (ꦑ) lan Murda Sa (ꦯ)." },
         { id: "sma-3", topic: "Aksara Swara A", latin: "Agustus", jawa: "ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀", hint: "Aksara Swara A (ꦄ) kanggo sasi/jeneng manca." },
         { id: "sma-4", topic: "Angka Jawa", latin: "taun 1945", jawa: "ꦠꦲꦸꦤ꧀꧇꧑꧙꧔꧕꧇", hint: "Angka Jawa diapit pada pangkat (꧇...꧇)." },
         { id: "sma-5", topic: "Murda Pa & Ba", latin: "Prabu Brawijaya", jawa: "ꦦꦿꦧꦸꦨꦿꦮꦶꦗꦪ", hint: "Murda Pa (ꦦ) lan Murda Ba (ꦨ)." },
-        { id: "sma-6", topic: "Murda ora dadi pasangan", latin: "Sultan Agung", jawa: "ꦯꦸꦭ꧀ꦠꦤ꧀‌ꦄꦒꦸꦁ", hint: "Sigeg sadurungé Aksara Swara dipangku utuh." },
+        { id: "sma-6", topic: "Murda ora dadi pasangan", latin: "Sultan Agung", jawa: "ꦯꦸꦭ꧀ꦠꦤ꧀ꦄꦒꦸꦁ", hint: "Sigeg sadurungé Aksara Swara dipangku utuh." },
         { id: "sma-7", topic: "Aksara Rekan Fa", latin: "fakir miskin", jawa: "ꦥ꦳ꦏꦶꦂꦩꦶꦱ꧀ꦏꦶꦤ꧀", hint: "Pa + cecak telu (ꦥ꦳) kanggo swara fa." },
         { id: "sma-8", topic: "Aksara Rekan Za", latin: "zakat fitrah", jawa: "ꦗ꦳ꦏꦠ꧀ꦥ꦳ꦶꦠꦿꦃ", hint: "Ja + cecak telu (ꦗ꦳) lan Pa + cecak telu (ꦥ꦳)." },
         { id: "sma-9", topic: "Aksara Rekan Kha", latin: "khatib", jawa: "ꦏ꦳ꦠꦶꦧ꧀", hint: "Ka + cecak telu (ꦏ꦳) kanggo swara kha." },
         { id: "sma-10", topic: "Aksara Rekan Gha", latin: "ghaib", jawa: "ꦒ꦳ꦲꦶꦧ꧀", hint: "Ga + cecak telu (ꦒ꦳) kanggo swara gha." },
         { id: "sma-11", topic: "Aksara Swara O", latin: "Oktober", jawa: "ꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ", hint: "Aksara Swara O (ꦎ)." },
         { id: "sma-12", topic: "Aksara Swara É", latin: "benua Éropa", jawa: "ꦧꦼꦤꦸꦮꦌꦫꦺꦴꦥꦃ", hint: "Aksara Swara É (ꦌ) lan wignyan." },
-        { id: "sma-13", topic: "Aksara Swara U", latin: "Universitas", jawa: "ꦈꦤꦶꦥ꦳ꦼꦂꦱꦶꦠꦱ꧀", hint: "Aksara Swara U (ꦈ) lan Pa + cecak telu (ꦥ꦳)." },
+        { id: "sma-13", topic: "Aksara Swara U", latin: "Universitas", jawa: "ꦈꦤꦶꦮ꦳ꦼꦂꦱꦶꦠꦱ꧀", hint: "Aksara Swara U (ꦈ) lan Wa + cecak telu (ꦮ꦳)." },
         { id: "sma-14", topic: "Angka Jawa & Tanggal", latin: "tanggal 17", jawa: "ꦠꦁꦒꦭ꧀꧇꧑꧗꧇", hint: "Angka Jawa diapit pada pangkat (꧇꧑꧗꧇)." },
         { id: "sma-15", topic: "Pasangan Murda Ta", latin: "Sri Sultan", jawa: "ꦯꦿꦶꦯꦸꦭ꧀ꦡꦤ꧀", hint: "Pasangan Murda Ta (꧀ꦡ) ing tembung Sultan." },
         { id: "sma-16", topic: "Murda Ga", latin: "Gusti Allah", jawa: "ꦓꦸꦱ꧀ꦠꦶꦄꦭ꧀ꦭꦃ", hint: "Murda Ga (ꦓ) lan Swara A (ꦄ)." },
-        { id: "sma-17", topic: "Murda Ca", latin: "Candhi Borobudur", jawa: "ꦕꦤ꧀ꦝꦶꦨꦺꦴꦫꦺꦴꦧꦸꦢꦸꦂ", hint: "Murda Ba (ꦨ)." },
-        { id: "sma-18", topic: "Aksara Swara I", latin: "India", jawa: "ꦆꦤ꧀ꦝꦶꦪꦃ", hint: "Aksara Swara I (ꦆ) lan pasangan dha (꧀ꦝ)." },
-        { id: "sma-19", topic: "Murda Nya", latin: "Nyai Ageng", jawa: "ꦘꦲꦶꦲꦒꦼꦁ", hint: "Murda Nya (ꦘ)." },
-        { id: "sma-20", topic: "Adangiyah & Murda", latin: "resik-resik", jawa: "ꦉꦱꦶꦏ꧀ꦉꦱꦶꦏ꧀", hint: "Panulisan ꦉ." }
+        { id: "sma-17", topic: "Murda Ca", latin: "Candhi Borobudur", jawa: "ꦖꦤ꧀ꦝꦶꦨꦺꦴꦫꦺꦴꦧꦸꦢꦸꦂ", hint: "Murda Ca (ꦖ) lan Murda Ba (ꦨ)." },
+        { id: "sma-18", topic: "Aksara Swara I", latin: "India", jawa: "ꦆꦤ꧀ꦝꦶꦪ", hint: "Aksara Swara I (ꦆ) lan pasangan dha (꧀ꦝ)." },
+        { id: "sma-19", topic: "Murda Nya", latin: "Nyai Ageng", jawa: "ꦘꦲꦶꦄꦒꦼꦁ", hint: "Murda Nya (ꦘ) lan Swara A (ꦄ)." },
+        { id: "sma-20", topic: "Adangiyah & Murda", latin: "Dinas Kebudayaan", jawa: "ꦣꦶꦤꦱ꧀ꦏꦼꦧꦸꦢꦪꦲꦤ꧀", hint: "Panulisan lembaga resmi miturut Paugeran Sriwedari." }
       ]
     };
+    /* === END_DEFAULT_QUESTIONS === */
 
     // =========================================================================
-    // 2. PEMETAAN PAPAN KETIK SNI 9048:2021 (GAMBAR 13 LEVEL 1 & GAMBAR 14 LEVEL 2)
+    // 2. PEMETAAN PAPAN KETIK SNI 9048:2021 (LEVEL 1 & LEVEL 2)
     // =========================================================================
     const CODE_TO_SNI_MAP = {
       Backquote: ["꧇", "꧊"],
@@ -2062,7 +2065,6 @@
     };
 
     const SNI_9048_ROWS = [
-      // Baris E (E01 - E11)
       [
         { code: "Backquote", key: "`", l1: "꧇", l2: "꧊", label1: "pada pangkat", label2: "pada" },
         { code: "Digit1", key: "1", l1: "꧑", l2: "ꦴ", label1: "1", label2: "+ā" },
@@ -2076,7 +2078,6 @@
         { code: "Digit9", key: "9", l1: "꧙", l2: "꧌", label1: "9", label2: "(" },
         { code: "Digit0", key: "0", l1: "꧐", l2: "꧍", label1: "0", label2: ")" }
       ],
-      // Baris D (D01 - D11)
       [
         { code: "KeyQ", key: "Q", l1: "꧀", l2: "ꦐ", label1: "/mati", label2: "qa" },
         { code: "KeyW", key: "W", l1: "ꦮ", l2: "ꦻ", label1: "wa", label2: "+ai" },
@@ -2090,7 +2091,6 @@
         { code: "KeyP", key: "P", l1: "ꦥ", l2: "ꦦ", label1: "pa", label2: "pha" },
         { action: "zwnj_zwj", wide: true }
       ],
-      // Baris C (C01 - C11)
       [
         { code: "KeyA", key: "A", l1: "ꦔ", l2: "ꦄ", label1: "nga", label2: "a" },
         { code: "KeyS", key: "S", l1: "ꦱ", l2: "ꦯ", label1: "sa", label2: "śa" },
@@ -2104,7 +2104,6 @@
         { code: "Semicolon", key: ";", l1: "ꦝ", l2: "ꦝ", label1: "ḍa", label2: "ḍa" },
         { code: "Quote", key: "'", l1: "ꦛ", l2: "ꦛ", label1: "ṭa", label2: "ṭha" }
       ],
-      // Baris B (B01 - B11)
       [
         { code: "KeyZ", key: "Z", l1: "ꦚ", l2: "ꦰ", label1: "nya", label2: "ṣa" },
         { code: "KeyX", key: "X", l1: "ꦼ", l2: "ꦬ", label1: "+ĕ", label2: "ṛa" },
@@ -2118,7 +2117,6 @@
         { code: "Slash", key: "/", l1: "꧋", l2: "ꦇ", label1: "adeg-adeg", label2: "ī" },
         { action: "backspace", wide: true }
       ],
-      // Baris A (A01 - A11)
       [
         { action: "shift" },
         { action: "level_globe" },
@@ -2147,9 +2145,9 @@
       studentClass: "",
       studentPhone: "",
       registeredUsers: [],
-      currentUserRole: null, // "student" | "admin" | null
-      viewMode: "desktop", // Default elegan versi Desktop ("desktop" | "auto" | "mobile")
-      shiftState: "off", // "off" | "once" | "lock"
+      currentUserRole: null,
+      viewMode: "desktop",
+      shiftState: "off",
       physicalSniMode: false,
       teacherAuthenticated: false,
       teacherFilterGrade: "SD",
@@ -2254,31 +2252,37 @@
             if (typeof parsed.studentPhone === "string") appState.studentPhone = parsed.studentPhone;
             if (Array.isArray(parsed.registeredUsers)) {
               parsed.registeredUsers.forEach((u) => {
-                const exists = mergedUsers.some(
-                  (m) => (m.username || "").toLowerCase() === (u.username || "").toLowerCase()
-                );
-                if (!exists) mergedUsers.push(u);
+                if (u && u.name && !mergedUsers.some((m) => (m.username || m.name) === (u.username || u.name))) {
+                  mergedUsers.push(u);
+                }
               });
             }
-            if (["SD", "SMP", "SMA"].includes(parsed.grade)) appState.grade = parsed.grade;
+            if (parsed.grade) appState.grade = parsed.grade;
             if (typeof parsed.questionIndex === "number") appState.questionIndex = parsed.questionIndex;
-            if (["auto", "mobile", "desktop"].includes(parsed.viewMode)) appState.viewMode = parsed.viewMode;
+            if (parsed.viewMode) appState.viewMode = parsed.viewMode;
           }
         }
 
-        // Pulihkan otomatis akun aktif jika sebelumnya sempat mendaftar namun belum masuk daftar
-        if (mergedUsers.length === 0 && appState.studentName && appState.studentClass !== "GURU") {
-          mergedUsers.push({
-            username: appState.currentUsername || appState.studentName.toLowerCase().replace(/\s+/g, "_"),
-            name: appState.studentName,
-            school: appState.studentSchool || "-",
-            cls: appState.studentClass || "-",
-            grade: appState.grade || "SD",
-            pin: "1234",
-            phone: appState.studentPhone || "",
-            registeredAt: new Date().toLocaleString("id-ID"),
-            scores: JSON.parse(JSON.stringify(appState.scores))
-          });
+        if (appState.studentName && appState.studentName !== "Admin / Guru") {
+          const uname = appState.currentUsername || appState.studentName.toLowerCase().replace(/\s+/g, "_");
+          const idx = mergedUsers.findIndex(
+            (u) => ((u.username || "").toLowerCase() === uname.toLowerCase()) || ((u.name || "").toLowerCase() === appState.studentName.toLowerCase())
+          );
+          if (idx === -1) {
+            mergedUsers.push({
+              username: uname,
+              name: appState.studentName,
+              school: appState.studentSchool || "-",
+              cls: appState.studentClass || "-",
+              grade: appState.grade || "SD",
+              pin: "1234",
+              phone: appState.studentPhone || "",
+              registeredAt: new Date().toLocaleString("id-ID"),
+              scores: JSON.parse(JSON.stringify(appState.scores))
+            });
+          } else {
+            mergedUsers[idx].scores = JSON.parse(JSON.stringify(appState.scores));
+          }
         }
 
         appState.registeredUsers = mergedUsers;
@@ -2288,27 +2292,76 @@
     }
 
     function syncCurrentUserRecord() {
-      if (!appState.currentUsername && !appState.studentName) return;
+      if (!appState.studentName || appState.studentName === "Admin / Guru") return;
+      const uname = (appState.currentUsername || appState.studentName).toLowerCase();
       const idx = appState.registeredUsers.findIndex(
-        (u) =>
-          (appState.currentUsername && u.username && u.username.toLowerCase() === appState.currentUsername.toLowerCase()) ||
-          (appState.studentName && u.name && u.name.toLowerCase() === appState.studentName.toLowerCase())
+        (u) => ((u.username || "").toLowerCase() === uname) || ((u.name || "").toLowerCase() === appState.studentName.toLowerCase())
       );
       if (idx !== -1) {
         appState.registeredUsers[idx].scores = JSON.parse(JSON.stringify(appState.scores));
-        appState.registeredUsers[idx].lastActive = new Date().toLocaleString("id-ID");
+        appState.registeredUsers[idx].cls = appState.studentClass || appState.registeredUsers[idx].cls;
+        appState.registeredUsers[idx].school = appState.studentSchool || appState.registeredUsers[idx].school;
       }
+    }
+
+    function buildStandaloneOnlineHtmlSource() {
+      const clonedDoc = document.documentElement.cloneNode(true);
+      const clonedLanding = clonedDoc.querySelector("#landingScreen");
+      const clonedApp = clonedDoc.querySelector("#appShell");
+      if (clonedLanding) clonedLanding.classList.remove("hidden");
+      if (clonedApp) clonedApp.classList.add("hidden");
+      ["modalAuthPortal", "modalGuide", "modalRecap", "modalPinAuth", "modalTeacher", "modalCertificate", "toastBanner"].forEach((id) => {
+        const m = clonedDoc.querySelector(`#${id}`);
+        if (m) m.classList.add("hidden");
+      });
+
+      let htmlSource = "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+      const serializedQuestions = JSON.stringify(appState.questions, null, 2);
+      const blockPattern = /\/\* === BEGIN_DEFAULT_QUESTIONS === \*\/[\s\S]*?\/\* === END_DEFAULT_QUESTIONS === \*\//;
+      const replacementBlock = `/* === BEGIN_DEFAULT_QUESTIONS === */\n    const DEFAULT_QUESTIONS = ${serializedQuestions};\n    /* === END_DEFAULT_QUESTIONS === */`;
+
+      if (blockPattern.test(htmlSource)) {
+        htmlSource = htmlSource.replace(blockPattern, replacementBlock);
+      }
+      htmlSource = htmlSource.replace(
+        /const DEFAULT_KKM = \d+;/,
+        `const DEFAULT_KKM = ${appState.kkm};`
+      );
+      return htmlSource;
+    }
+
+    function exportStandaloneOnlineHtml() {
+      const htmlSource = buildStandaloneOnlineHtmlSource();
+      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("File index.html (dengan soal & KKM terbaru) berhasil diunduh!");
+    }
+
+    function copyStandaloneOnlineHtml() {
+      const htmlSource = buildStandaloneOnlineHtmlSource();
+      const ta = document.createElement("textarea");
+      ta.value = htmlSource;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("Seluruh kode index.html (beserta soal terbaru) berhasil disalin! Silakan paste ke GitHub.");
     }
 
     // =========================================================================
     // 4. PAUGERAN SRIWEDARI (LARANGAN TUMPUK TIGA) & PENILAIAN KLASTER
     // =========================================================================
-    const JAVANESE_CONSONANTS = /[\uA984-\uA9B2]/;
     const PANGKON = "\uA9C0";
     const ZWNJ = "\u200C";
 
     function enforceSriwedariRules(text) {
-      // Mencegah pasangan tumpuk tiga: [Konsonan][Pangkon][Konsonan][Pangkon][Konsonan]
       const tripleRegex = new RegExp(
         `([\\uA984-\\uA9B2]\\uA9C0[\\uA984-\\uA9B2]\\uA9C0)(?=[\\uA984-\\uA9B2])`,
         "g"
@@ -2454,7 +2507,6 @@
 
       renderStatsAndGrid();
 
-      // Cek apakah seluruh soal (20 soal) pada sesi jenjang aktif sudah selesai dikerjakan
       const totalInGrade = list.length;
       const doneInGrade = Object.keys(appState.scores[appState.grade] || {}).length;
       if (totalInGrade > 0 && doneInGrade >= totalInGrade) {
@@ -2723,11 +2775,9 @@
       canvas.height = 800;
       const ctx = canvas.getContext("2d");
 
-      // Latar belakang krem-pink lembut
       ctx.fillStyle = "#fff9fc";
       ctx.fillRect(0, 0, 1200, 800);
 
-      // Bingkai ganda magenta
       ctx.strokeStyle = "#be185d";
       ctx.lineWidth = 10;
       ctx.strokeRect(32, 32, 1136, 736);
@@ -2760,7 +2810,6 @@
         385
       );
 
-      // Kotak Skor
       ctx.fillStyle = "#fce7f3";
       ctx.fillRect(280, 430, 640, 115);
       ctx.strokeStyle = "#f472b6";
@@ -3042,45 +3091,10 @@
       modal.classList.remove("hidden");
     }
 
-    function exportStandaloneOnlineHtml() {
-      const clonedDoc = document.documentElement.cloneNode(true);
-      const clonedLanding = clonedDoc.querySelector("#landingScreen");
-      const clonedApp = clonedDoc.querySelector("#appShell");
-      if (clonedLanding) clonedLanding.classList.remove("hidden");
-      if (clonedApp) clonedApp.classList.add("hidden");
-      ["modalAuthPortal", "modalGuide", "modalRecap", "modalPinAuth", "modalTeacher", "modalCertificate", "toastBanner"].forEach((id) => {
-        const m = clonedDoc.querySelector(`#${id}`);
-        if (m) m.classList.add("hidden");
-      });
-
-      let htmlSource = "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
-      const serializedQuestions = JSON.stringify(appState.questions, null, 2);
-      htmlSource = htmlSource.replace(
-        /const DEFAULT_QUESTIONS = \{[\s\S]*?\n    \};/,
-        `const DEFAULT_QUESTIONS = ${serializedQuestions};`
-      );
-      htmlSource = htmlSource.replace(
-        /const DEFAULT_KKM = \d+;/,
-        `const DEFAULT_KKM = ${appState.kkm};`
-      );
-
-      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("File index.html (dengan Landing Page aktif) berhasil diunduh!");
-    }
-
     // =========================================================================
     // 8. PENGIKAT EVENT (EVENT LISTENERS)
     // =========================================================================
     function bindEvents() {
-      // Timer Waktu Latihan
       setInterval(() => {
         if (document.getElementById("appShell").classList.contains("hidden")) return;
         appState.secondsElapsed++;
@@ -3089,7 +3103,6 @@
         if (el.timerDisplay) el.timerDisplay.textContent = `${mins}:${secs}`;
       }, 1000);
 
-      // Identitas Peserta di Topbar
       el.studentName?.addEventListener("input", (e) => {
         appState.studentName = e.target.value;
         saveState();
@@ -3099,7 +3112,6 @@
         saveState();
       });
 
-      // Tab Jenjang (Sidebar & Topbar)
       document.querySelectorAll(".grade-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           appState.grade = btn.dataset.grade;
@@ -3109,7 +3121,6 @@
         });
       });
 
-      // Switcher Tampilan (Otomatis / HP / Desktop)
       document.querySelectorAll(".view-mode-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           appState.viewMode = btn.dataset.view;
@@ -3119,7 +3130,6 @@
       });
       window.addEventListener("resize", applyResponsiveViewMode);
 
-      // Fullscreen Toggle (Landing Page & Workspace)
       const toggleFullscreenMode = () => {
         if (!document.fullscreenElement) {
           document.documentElement.requestFullscreen?.().catch(() => {
@@ -3143,7 +3153,6 @@
       document.getElementById("btnLandingFullscreen")?.addEventListener("click", toggleFullscreenMode);
       document.addEventListener("fullscreenchange", syncFullscreenLabels);
 
-      // Input Teks Aksara Jawa & Keyboard Fisik SNI
       el.jawaInput?.addEventListener("input", () => {
         const cleaned = enforceSriwedariRules(el.jawaInput.value);
         if (cleaned !== el.jawaInput.value) el.jawaInput.value = cleaned;
@@ -3184,7 +3193,6 @@
         showToast(appState.physicalSniMode ? "Konversi keyboard fisik QWERTY ke SNI aktif." : "Mode keyboard fisik native OS aktif.");
       });
 
-      // Navigasi Soal
       document.getElementById("btnPrevQuestion")?.addEventListener("click", () => {
         const list = appState.questions[appState.grade] || [];
         appState.questionIndex = (appState.questionIndex - 1 + list.length) % list.length;
@@ -3201,7 +3209,6 @@
 
       document.getElementById("btnCheckAnswer")?.addEventListener("click", evaluateCurrentAnswer);
 
-      // Modal Paugeran & Rekap
       const openGuide = () => document.getElementById("modalGuide")?.classList.remove("hidden");
       document.getElementById("btnOpenGuide")?.addEventListener("click", openGuide);
       document.getElementById("btnSidebarGuide")?.addEventListener("click", openGuide);
@@ -3251,7 +3258,6 @@
         showToast("Data peserta CSV berhasil diunduh.");
       });
 
-      // Akses Mode Guru
       const handleOpenTeacher = () => {
         if (appState.teacherAuthenticated) {
           openTeacherModal();
@@ -3298,7 +3304,6 @@
         showToast("Perubahan disimpan & sesi Admin otomatis dikunci.");
       });
 
-      // Tutup Semua Modal
       document.querySelectorAll("[data-close-modal]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = document.getElementById(btn.dataset.closeModal);
@@ -3306,7 +3311,6 @@
         });
       });
 
-      // Kontrol Dalam Mode Guru
       document.getElementById("btnSaveKkm")?.addEventListener("click", () => {
         const val = parseInt(document.getElementById("teacherKkmInput").value, 10);
         if (isNaN(val) || val < 1 || val > 100) {
@@ -3399,6 +3403,7 @@
       document.getElementById("teacherSearchInput")?.addEventListener("input", renderTeacherQuestionList);
 
       document.getElementById("btnExportDeployHtml")?.addEventListener("click", exportStandaloneOnlineHtml);
+      document.getElementById("btnCopyFullDeployHtml")?.addEventListener("click", copyStandaloneOnlineHtml);
 
       document.getElementById("btnCopyLockedCode")?.addEventListener("click", () => {
         const jsonStr = JSON.stringify(appState.questions, null, 2);
@@ -3449,7 +3454,7 @@
         reader.readAsText(file);
       });
 
-      document.getElementById("btnResetDefaultQuestions").addEventListener("click", () => {
+      document.getElementById("btnResetDefaultQuestions")?.addEventListener("click", () => {
         appState.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
         appState.kkm = DEFAULT_KKM;
         saveState();
@@ -3458,7 +3463,7 @@
         showToast("Bank soal bawaan berhasil dipulihkan.");
       });
 
-      // Portal Landing Page (Daftar Peserta, Masuk Peserta, Masuk Admin)
+      // Portal Landing Page
       function openAuthPortal(tab) {
         const modal = document.getElementById("modalAuthPortal");
         if (!modal) return;
@@ -3528,7 +3533,6 @@
         }
         errEl.classList.add("hidden");
 
-        // Mulai sesi skor bersih untuk peserta yang baru mendaftar
         appState.scores = { SD: {}, SMP: {}, SMA: {} };
         appState.answers = { SD: {}, SMP: {}, SMA: {} };
 
