@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gladhèn Nyerat Aksara Jawa — Paugeran Sriwedari</title>
+  <title>Gladhen Nyerat Aksara Jawa — Paugeran Sriwedari</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @font-face {
@@ -653,7 +653,7 @@
     }
 
     /* Modal & Toast */
-    #modalGuide, #modalRecap, #modalPinAuth, #modalTeacher {
+    #modalGuide, #modalRecap, #modalPinAuth, #modalTeacher, #modalCertificate {
       position: fixed;
       inset: 0;
       z-index: 50;
@@ -664,15 +664,43 @@
       padding: 0.75rem;
     }
 
-    #modalGuide > div, #modalRecap > div, #modalPinAuth > div, #modalTeacher > div {
+    #modalGuide > div, #modalRecap > div, #modalPinAuth > div, #modalTeacher > div, #modalCertificate > div {
       background: #ffffff;
       border: 2px solid #f9a8d4;
       border-radius: 1.1rem;
       width: 100%;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       padding: 1rem;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Bingkai Sertifikat Hasil Skor */
+    .cert-paper {
+      background: linear-gradient(180deg, #fffdf9 0%, #fff5f9 100%);
+      border: 4px double #be185d;
+      border-radius: 1rem;
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      text-align: center;
+      color: #3f1d2e;
+      box-shadow: inset 0 0 0 6px #fce7f3;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #certificatePrintable, #certificatePrintable * {
+        visibility: visible !important;
+      }
+      #certificatePrintable {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        box-shadow: none !important;
+      }
     }
 
     #toastBanner {
@@ -1145,6 +1173,9 @@
           <button type="button" id="btnLandingRegister" class="px-4 py-1.5 rounded-lg bg-pink-500 hover:bg-pink-400 text-white text-xs sm:text-sm font-extrabold transition shadow-sm">
             Daftar
           </button>
+          <button type="button" id="btnLandingFullscreen" class="px-3.5 py-1.5 rounded-lg border border-pink-200/35 bg-white/10 hover:bg-pink-500/20 text-xs sm:text-sm font-semibold text-pink-50 transition" title="Mode layar penuh">
+            Fullscreen
+          </button>
         </div>
       </div>
     </nav>
@@ -1216,29 +1247,46 @@
       </div>
 
       <!-- Tab Daftar Peserta Baru -->
-      <div id="authPaneRegister" class="space-y-3">
-        <p class="text-xs text-pink-900/80">Peserta baru wajib mendaftarkan identitas sebelum memasuki ruang gladhèn.</p>
+      <div id="authPaneRegister" class="space-y-2.5">
+        <p class="text-xs text-pink-900/80">Lengkapi data pendaftaran di bawah ini. Kolom bertanda <span class="text-rose-600 font-bold">*</span> wajib diisi.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-pink-900 mb-1">Nama Pengguna (Username) <span class="text-rose-600">*</span></label>
+            <input id="regUsername" type="text" placeholder="Contoh: raka_8a" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-pink-900 mb-1">Nama Lengkap <span class="text-rose-600">*</span></label>
+            <input id="regStudentName" type="text" placeholder="Contoh: Raka Pratama" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+        </div>
         <div>
-          <label class="block text-xs font-bold text-pink-900 mb-1">Nama Lengkap Peserta</label>
-          <input id="regStudentName" type="text" placeholder="Contoh: Raka Pratama" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          <label class="block text-xs font-bold text-pink-900 mb-1">Asal Sekolah <span class="text-rose-600">*</span></label>
+          <input id="regStudentSchool" type="text" placeholder="Contoh: SMP Negeri 1 Bantul" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-pink-900 mb-1">Kelas / Sekolah</label>
+            <label class="block text-xs font-bold text-pink-900 mb-1">Kelas <span class="text-rose-600">*</span></label>
             <input id="regStudentClass" type="text" placeholder="Contoh: VIII-A" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-pink-900 mb-1">Jenjang Awal</label>
+            <label class="block text-xs font-bold text-pink-900 mb-1">Jenjang <span class="text-rose-600">*</span></label>
             <select id="regStudentGrade" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm font-semibold text-pink-950">
+              <option value="">-- Pilih Jenjang --</option>
               <option value="SD">SD</option>
               <option value="SMP">SMP</option>
               <option value="SMA">SMA</option>
             </select>
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-pink-900 mb-1">Buat PIN Peserta (4–6 digit)</label>
-          <input id="regStudentPin" type="password" placeholder="Misal: 1234" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-pink-900 mb-1">Buat PIN Peserta (min. 4 digit) <span class="text-rose-600">*</span></label>
+            <input id="regStudentPin" type="password" placeholder="Misal: 1234" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-pink-900 mb-1">Nomor HP Alternatif <span class="text-[11px] font-normal text-pink-600">(Opsional)</span></label>
+            <input id="regStudentPhone" type="tel" placeholder="Contoh: 08123456789" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
         </div>
         <div id="regErrorMsg" class="hidden text-xs font-semibold text-rose-600"></div>
         <button type="button" id="btnSubmitRegister" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white text-sm font-extrabold transition shadow-sm">
@@ -1248,10 +1296,10 @@
 
       <!-- Tab Masuk Peserta Terdaftar -->
       <div id="authPaneLogin" class="hidden space-y-3">
-        <p class="text-xs text-pink-900/80">Masuk menggunakan Nama Lengkap dan PIN yang telah Anda daftarkan.</p>
+        <p class="text-xs text-pink-900/80">Masuk menggunakan Nama Pengguna (Username) atau Nama Lengkap beserta PIN yang telah didaftarkan.</p>
         <div>
-          <label class="block text-xs font-bold text-pink-900 mb-1">Nama Lengkap Peserta</label>
-          <input id="loginStudentName" type="text" placeholder="Ketik nama terdaftar..." class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          <label class="block text-xs font-bold text-pink-900 mb-1">Nama Pengguna / Nama Lengkap</label>
+          <input id="loginStudentName" type="text" placeholder="Ketik nama pengguna atau nama lengkap..." class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
         </div>
         <div>
           <label class="block text-xs font-bold text-pink-900 mb-1">PIN Peserta</label>
@@ -1319,6 +1367,9 @@
           <button type="button" id="btnSidebarRecap" class="sidebar-menu-btn">
             <span>📊 Rekap Skor</span>
           </button>
+          <button type="button" id="btnSidebarCertificate" class="sidebar-menu-btn">
+            <span>🎓 Sertifikat Skor</span>
+          </button>
           <button type="button" id="btnSidebarTeacher" class="sidebar-menu-btn">
             <span>🔐 Mode Guru</span>
           </button>
@@ -1375,6 +1426,7 @@
             <button type="button" id="btnToggleFullscreen" class="nav-action-btn" title="Layar penuh">Fullscreen</button>
             <button type="button" id="btnOpenGuide" class="nav-action-btn">Paugeran</button>
             <button type="button" id="btnOpenRecap" class="nav-action-btn">Rekap</button>
+            <button type="button" id="btnOpenCertificate" class="nav-action-btn" style="background:#fffbeb;border-color:#f59e0b;color:#92400e;">🎓 Sertifikat</button>
             <button type="button" id="btnOpenTeacher" class="nav-action-btn" style="background:linear-gradient(90deg,#db2777,#e11d48);color:#fff;border-color:#be185d;">Mode Guru</button>
             <button type="button" id="btnBackToLanding" class="nav-action-btn" title="Kembali ke halaman depan">Beranda</button>
 
@@ -1634,6 +1686,18 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto space-y-5">
+        <!-- Navigasi Sub-Tab Dasbor Admin: Bank Soal vs Data Peserta Terdaftar -->
+        <div class="flex flex-wrap items-center gap-2 border-b border-pink-200 pb-3">
+          <button type="button" data-admin-subtab="questions" class="admin-subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+            📚 Kelola Bank Soal &amp; KKM
+          </button>
+          <button type="button" data-admin-subtab="participants" class="admin-subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+            👥 Data Peserta Terdaftar (<span id="adminParticipantsCountTab">0</span>)
+          </button>
+        </div>
+
+        <!-- PANEL ADMIN 1: KELOLA BANK SOAL & KKM -->
+        <div id="adminPaneQuestions" class="space-y-5">
         <!-- Pengaturan KKM & Reset Bank Soal -->
         <div class="flex flex-wrap items-end justify-between gap-3 bg-pink-50/70 p-3.5 rounded-2xl border border-pink-200">
           <div class="flex items-end gap-2">
@@ -1759,6 +1823,91 @@
             </div>
           </div>
           <div id="teacherQuestionList" class="border border-pink-200 rounded-2xl overflow-hidden divide-y divide-pink-100"></div>
+        </div>
+        </div>
+
+        <!-- PANEL ADMIN 2: DATA PESERTA TERDAFTAR & REKAP NILAI -->
+        <div id="adminPaneParticipants" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-pink-50/80 p-3.5 rounded-2xl border border-pink-200">
+            <div>
+              <h3 class="text-sm font-extrabold text-pink-900">Daftar Peserta Terdaftar (Fasilitas Daftar)</h3>
+              <p class="text-xs text-pink-700">Memuat identitas lengkap peserta beserta rekap penyelesaian soal SD, SMP, dan SMA.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btnExportParticipantsCsv" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                📥 Unduh Data Peserta (CSV)
+              </button>
+            </div>
+          </div>
+          <div id="adminParticipantsList" class="border border-pink-200 rounded-2xl overflow-x-auto bg-white"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Sertifikat Hasil Skor (Setelah Menyelesaikan 20 Soal per Sesi) -->
+  <div id="modalCertificate" class="fixed inset-0 z-50 hidden bg-pink-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border-2 border-pink-300 max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-5 py-3 bg-pink-50 border-b border-pink-200 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-extrabold text-pink-900">Sertifikat Hasil Gladhèn Nyerat Aksara Jawa</h2>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnDownloadCertPng" class="px-3 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold transition">
+            🖼️ Unduh Gambar (PNG)
+          </button>
+          <button type="button" id="btnPrintCert" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">
+            🖨️ Cetak / PDF
+          </button>
+          <button type="button" data-close-modal="modalCertificate" class="px-3 py-1.5 rounded-xl bg-white border border-pink-300 text-xs font-bold text-pink-800 hover:bg-pink-100">
+            Tutup
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto">
+        <div id="certificatePrintable" class="cert-paper space-y-3">
+          <div class="font-jawa text-2xl sm:text-3xl text-pink-800">꧄ꦥꦂꦠꦶꦱꦫ꧄</div>
+          <div class="text-xs font-extrabold uppercase tracking-[0.22em] text-pink-700">SERTIFIKAT CAPAIAN KEMAHIRAN</div>
+          <h3 class="text-xl sm:text-2xl font-black text-pink-950" style="font-family: Georgia, serif;">
+            GLADHÈN NYERAT AKSARA JAWA
+          </h3>
+          <p class="text-xs text-pink-800">Diberikan kepada peserta yang telah menyelesaikan seluruh 20 butir latihan sesi:</p>
+
+          <div class="py-2">
+            <div id="certStudentFullName" class="text-2xl sm:text-3xl font-extrabold text-pink-900 underline decoration-amber-400 decoration-2 underline-offset-4">
+              Nama Peserta
+            </div>
+            <div id="certStudentMeta" class="text-xs sm:text-sm font-semibold text-pink-700 mt-1.5">
+              Nama Pengguna: - &bull; Asal Sekolah: - &bull; Kelas: - &bull; Jenjang: SD
+            </div>
+          </div>
+
+          <div class="max-w-md mx-auto grid grid-cols-3 gap-2 bg-white/90 border border-pink-200 rounded-xl p-3">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-pink-600">Soal Selesai</div>
+              <div id="certCompletedCount" class="text-base font-black text-pink-950">20 / 20</div>
+            </div>
+            <div class="border-x border-pink-100">
+              <div class="text-[10px] font-bold uppercase text-pink-600">Skor Rata-Rata</div>
+              <div id="certAvgScore" class="text-base font-black text-pink-700">0%</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold uppercase text-pink-600">Predikat</div>
+              <div id="certPredicate" class="text-xs sm:text-sm font-black text-emerald-700 mt-0.5">LULUS KKM</div>
+            </div>
+          </div>
+
+          <div class="pt-3 flex flex-wrap items-center justify-between gap-4 text-xs text-pink-900 border-t border-pink-200/80">
+            <div class="text-left">
+              <div class="font-bold">Standar Kaidah:</div>
+              <div>Paugeran Sriwedari &amp; SNI 9048:2021</div>
+              <div id="certIssueDate" class="text-[11px] text-pink-600 mt-0.5">Tanggal: -</div>
+            </div>
+            <div class="text-right">
+              <div class="font-jawa text-base text-pink-900">ꦱꦼꦠꦾꦲꦩꦿꦶꦃꦥꦿꦱꦗ</div>
+              <div class="font-extrabold">Setya Amrih Prasaja, S.S., M.Pd.</div>
+              <div class="text-[11px] text-pink-700">Penyusun Gladhèn Aksara Jawa</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1992,8 +2141,11 @@
       kkm: DEFAULT_KKM,
       scores: { SD: {}, SMP: {}, SMA: {} },
       answers: { SD: {}, SMP: {}, SMA: {} },
+      currentUsername: "",
       studentName: "",
+      studentSchool: "",
       studentClass: "",
+      studentPhone: "",
       registeredUsers: [],
       currentUserRole: null, // "student" | "admin" | null
       viewMode: "desktop", // Default elegan versi Desktop ("desktop" | "auto" | "mobile")
@@ -2055,14 +2207,18 @@
           kkm: appState.kkm,
           scores: appState.scores,
           answers: appState.answers,
+          currentUsername: appState.currentUsername,
           studentName: appState.studentName,
+          studentSchool: appState.studentSchool,
           studentClass: appState.studentClass,
+          studentPhone: appState.studentPhone,
           registeredUsers: appState.registeredUsers,
           grade: appState.grade,
           questionIndex: appState.questionIndex,
           viewMode: appState.viewMode
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(appState.registeredUsers || []));
       } catch (err) {
         console.warn("Gagal menyimpan state lokal:", err);
       }
@@ -2072,24 +2228,75 @@
       try {
         LEGACY_STORAGE_KEYS.forEach((oldKey) => localStorage.removeItem(oldKey));
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") {
-          if (parsed.questions && parsed.questions.SD && parsed.questions.SMP && parsed.questions.SMA) {
-            appState.questions = parsed.questions;
-          }
-          if (typeof parsed.kkm === "number") appState.kkm = parsed.kkm;
-          if (parsed.scores) appState.scores = parsed.scores;
-          if (parsed.answers) appState.answers = parsed.answers;
-          if (typeof parsed.studentName === "string") appState.studentName = parsed.studentName;
-          if (typeof parsed.studentClass === "string") appState.studentClass = parsed.studentClass;
-          if (Array.isArray(parsed.registeredUsers)) appState.registeredUsers = parsed.registeredUsers;
-          if (["SD", "SMP", "SMA"].includes(parsed.grade)) appState.grade = parsed.grade;
-          if (typeof parsed.questionIndex === "number") appState.questionIndex = parsed.questionIndex;
-          if (["auto", "mobile", "desktop"].includes(parsed.viewMode)) appState.viewMode = parsed.viewMode;
+        const rawUsers = localStorage.getItem(USERS_STORAGE_KEY);
+        let mergedUsers = [];
+
+        if (rawUsers) {
+          try {
+            const uList = JSON.parse(rawUsers);
+            if (Array.isArray(uList)) mergedUsers = uList;
+          } catch {}
         }
+
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.questions && parsed.questions.SD && parsed.questions.SMP && parsed.questions.SMA) {
+              appState.questions = parsed.questions;
+            }
+            if (typeof parsed.kkm === "number") appState.kkm = parsed.kkm;
+            if (parsed.scores) appState.scores = parsed.scores;
+            if (parsed.answers) appState.answers = parsed.answers;
+            if (typeof parsed.currentUsername === "string") appState.currentUsername = parsed.currentUsername;
+            if (typeof parsed.studentName === "string") appState.studentName = parsed.studentName;
+            if (typeof parsed.studentSchool === "string") appState.studentSchool = parsed.studentSchool;
+            if (typeof parsed.studentClass === "string") appState.studentClass = parsed.studentClass;
+            if (typeof parsed.studentPhone === "string") appState.studentPhone = parsed.studentPhone;
+            if (Array.isArray(parsed.registeredUsers)) {
+              parsed.registeredUsers.forEach((u) => {
+                const exists = mergedUsers.some(
+                  (m) => (m.username || "").toLowerCase() === (u.username || "").toLowerCase()
+                );
+                if (!exists) mergedUsers.push(u);
+              });
+            }
+            if (["SD", "SMP", "SMA"].includes(parsed.grade)) appState.grade = parsed.grade;
+            if (typeof parsed.questionIndex === "number") appState.questionIndex = parsed.questionIndex;
+            if (["auto", "mobile", "desktop"].includes(parsed.viewMode)) appState.viewMode = parsed.viewMode;
+          }
+        }
+
+        // Pulihkan otomatis akun aktif jika sebelumnya sempat mendaftar namun belum masuk daftar
+        if (mergedUsers.length === 0 && appState.studentName && appState.studentClass !== "GURU") {
+          mergedUsers.push({
+            username: appState.currentUsername || appState.studentName.toLowerCase().replace(/\s+/g, "_"),
+            name: appState.studentName,
+            school: appState.studentSchool || "-",
+            cls: appState.studentClass || "-",
+            grade: appState.grade || "SD",
+            pin: "1234",
+            phone: appState.studentPhone || "",
+            registeredAt: new Date().toLocaleString("id-ID"),
+            scores: JSON.parse(JSON.stringify(appState.scores))
+          });
+        }
+
+        appState.registeredUsers = mergedUsers;
       } catch (err) {
         console.warn("Gagal memuat state lokal:", err);
+      }
+    }
+
+    function syncCurrentUserRecord() {
+      if (!appState.currentUsername && !appState.studentName) return;
+      const idx = appState.registeredUsers.findIndex(
+        (u) =>
+          (appState.currentUsername && u.username && u.username.toLowerCase() === appState.currentUsername.toLowerCase()) ||
+          (appState.studentName && u.name && u.name.toLowerCase() === appState.studentName.toLowerCase())
+      );
+      if (idx !== -1) {
+        appState.registeredUsers[idx].scores = JSON.parse(JSON.stringify(appState.scores));
+        appState.registeredUsers[idx].lastActive = new Date().toLocaleString("id-ID");
       }
     }
 
@@ -2222,6 +2429,7 @@
 
       appState.scores[appState.grade][appState.questionIndex] = score;
       appState.answers[appState.grade][appState.questionIndex] = userRaw;
+      syncCurrentUserRecord();
       saveState();
 
       el.evaluationPanel.classList.remove("hidden");
@@ -2245,11 +2453,38 @@
       }
 
       renderStatsAndGrid();
+
+      // Cek apakah seluruh soal (20 soal) pada sesi jenjang aktif sudah selesai dikerjakan
+      const totalInGrade = list.length;
+      const doneInGrade = Object.keys(appState.scores[appState.grade] || {}).length;
+      if (totalInGrade > 0 && doneInGrade >= totalInGrade) {
+        setTimeout(() => {
+          openCertificateModal(true);
+        }, 450);
+      }
     }
 
     // =========================================================================
-    // 5. RENDER PAPAN KETIK VIRTUAL SNI 9048:2021
+    // 5. RENDER TAMPILAN RESPONSIF & PAPAN KETIK VIRTUAL SNI 9048:2021
     // =========================================================================
+    function applyResponsiveViewMode() {
+      const mode = appState.viewMode;
+      const isMobile = mode === "mobile" || (mode === "auto" && window.innerWidth < 768);
+      document.body.classList.toggle("mobile-mode", isMobile);
+
+      document.querySelectorAll(".view-mode-btn").forEach((btn) => {
+        const active = btn.dataset.view === mode;
+        btn.style.background = active ? "#db2777" : "transparent";
+        btn.style.color = active ? "#ffffff" : "#9d174d";
+      });
+    }
+
+    function updateCharCounter() {
+      if (!el.charCounter || !el.jawaInput) return;
+      const count = Array.from(el.jawaInput.value).length;
+      el.charCounter.textContent = `${count} karakter`;
+    }
+
     function renderVirtualKeyboard() {
       if (!el.vkRows) return;
       const isShift = appState.shiftState !== "off";
@@ -2258,8 +2493,8 @@
           appState.shiftState === "lock"
             ? "CAPS LOCK (LEVEL 2)"
             : appState.shiftState === "once"
-              ? "AKTIF 1X (LEVEL 2)"
-              : "OFF (LEVEL 1)";
+            ? "ON (LEVEL 2)"
+            : "OFF (LEVEL 1)";
       }
 
       el.vkRows.innerHTML = "";
@@ -2268,58 +2503,61 @@
         rowDiv.className = "vk-row";
 
         row.forEach((item) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "vk-key";
+          const keyBtn = document.createElement("button");
+          keyBtn.type = "button";
+          keyBtn.className = "vk-key";
+          if (item.wide) keyBtn.classList.add("key-wide");
+          if (item.space) keyBtn.classList.add("key-space");
+          if (item.enter) keyBtn.classList.add("key-enter");
 
           if (item.action === "zwnj_zwj") {
-            btn.classList.add("key-wide", "key-special-text");
-            btn.innerHTML = `<span class="vk-action-label">${isShift ? "ZWJ" : "ZWNJ"}</span>`;
-            btn.title = isShift ? "Zero Width Joiner (U+200D)" : "Pemutus Pasangan / Zero Width Non-Joiner (U+200C)";
-            btn.addEventListener("click", () => insertTextAtCursor(isShift ? "\u200D" : "\u200C"));
+            keyBtn.classList.add("key-special-text");
+            keyBtn.innerHTML = `<span class="vk-action-label"><span class="font-jawa text-sm">꧀</span>+ZWNJ</span>`;
+            keyBtn.addEventListener("click", () => insertTextAtCursor("\uA9C0\u200C"));
           } else if (item.action === "backspace") {
-            btn.classList.add("key-wide", "key-special-text");
-            btn.innerHTML = `<span class="vk-action-label">⌫</span>`;
-            btn.title = "Hapus karakter";
-            btn.addEventListener("click", backspaceAtCursor);
+            keyBtn.classList.add("key-special-text");
+            keyBtn.innerHTML = `<span class="vk-action-label">⌫ Hapus</span>`;
+            keyBtn.addEventListener("click", backspaceAtCursor);
           } else if (item.action === "shift") {
-            if (isShift) btn.classList.add("key-shift-lock");
-            btn.innerHTML = `<span class="vk-action-label">⇧</span>`;
-            btn.title = "Shift Level 1 / Level 2";
-            btn.addEventListener("click", () => {
-              appState.shiftState = appState.shiftState === "off" ? "once" : appState.shiftState === "once" ? "lock" : "off";
+            if (appState.shiftState === "lock") keyBtn.classList.add("key-shift-lock");
+            keyBtn.innerHTML = `<span class="vk-action-label">⇧ Shift</span>`;
+            keyBtn.addEventListener("click", () => {
+              appState.shiftState =
+                appState.shiftState === "off"
+                  ? "once"
+                  : appState.shiftState === "once"
+                  ? "lock"
+                  : "off";
               renderVirtualKeyboard();
             });
           } else if (item.action === "level_globe") {
-            btn.classList.add("key-special-text");
-            btn.innerHTML = `<span class="vk-action-label">🌐</span>`;
-            btn.title = "Ganti Level 1 / Level 2";
-            btn.addEventListener("click", () => {
-              appState.shiftState = isShift ? "off" : "lock";
+            keyBtn.classList.add("key-special-text");
+            keyBtn.innerHTML = `<span class="vk-action-label">${isShift ? "L2" : "L1"}</span>`;
+            keyBtn.addEventListener("click", () => {
+              appState.shiftState = appState.shiftState === "off" ? "lock" : "off";
               renderVirtualKeyboard();
             });
           } else if (item.action === "space") {
-            btn.classList.add("key-space");
-            btn.innerHTML = `<span class="vk-action-label">spasi</span>`;
-            btn.addEventListener("click", () => insertTextAtCursor(" "));
+            keyBtn.innerHTML = `<span class="vk-action-label">Spasi</span>`;
+            keyBtn.addEventListener("click", () => insertTextAtCursor(" "));
           } else if (item.action === "enter") {
-            btn.classList.add("key-enter", "key-special-text");
-            btn.innerHTML = `<span class="vk-action-label">↵ Periksa</span>`;
-            btn.addEventListener("click", evaluateCurrentAnswer);
+            keyBtn.classList.add("key-special-text");
+            keyBtn.innerHTML = `<span class="vk-action-label">↵ Nilai</span>`;
+            keyBtn.addEventListener("click", evaluateCurrentAnswer);
           } else {
+            if (isShift) keyBtn.classList.add("shift-view");
             const activeGlyph = isShift ? item.l2 : item.l1;
-            const hintGlyph = isShift ? item.l1 : item.l2;
-            if (isShift) btn.classList.add("shift-view");
-            btn.innerHTML = `
+            const altGlyph = isShift ? item.l1 : item.l2;
+            keyBtn.title = `${item.key} : ${isShift ? item.label2 : item.label1}`;
+            keyBtn.innerHTML = `
               <span class="vk-qwerty">${item.key}</span>
-              <span class="vk-shift-hint">${hintGlyph}</span>
+              <span class="vk-shift-hint">${altGlyph}</span>
               <span class="vk-main-glyph">${activeGlyph}</span>
             `;
-            btn.title = `${item.key}: ${isShift ? item.label2 : item.label1}`;
-            btn.addEventListener("click", () => insertTextAtCursor(activeGlyph));
+            keyBtn.addEventListener("click", () => insertTextAtCursor(activeGlyph));
           }
 
-          rowDiv.appendChild(btn);
+          rowDiv.appendChild(keyBtn);
         });
 
         el.vkRows.appendChild(rowDiv);
@@ -2327,90 +2565,75 @@
     }
 
     // =========================================================================
-    // 6. NAVIGASI SOAL, STATISTIK, & TAMPILAN RESPONSIF
+    // 6. RENDER SOAL AKTIF, GRID NOMOR 1-20, & STATISTIK
     // =========================================================================
-    function updateCharCounter() {
-      const len = Array.from(el.jawaInput.value || "").length;
-      if (el.charCounter) el.charCounter.textContent = `${len} karakter`;
-    }
-
-    function applyResponsiveViewMode() {
-      const isNarrow = window.innerWidth < 768;
-      const shouldMobile = appState.viewMode === "mobile" || (appState.viewMode === "auto" && isNarrow);
-      document.body.classList.toggle("mobile-mode", shouldMobile);
-
-      document.querySelectorAll(".view-mode-btn").forEach((btn) => {
-        const active = btn.dataset.view === appState.viewMode;
-        btn.style.background = active ? "#db2777" : "transparent";
-        btn.style.color = active ? "#ffffff" : "#9d174d";
-      });
-    }
-
     function renderStatsAndGrid() {
-      const list = appState.questions[appState.grade] || [];
-      const gradeScores = appState.scores[appState.grade] || {};
+      const grade = appState.grade;
+      const list = appState.questions[grade] || [];
+      const scMap = appState.scores[grade] || {};
+
+      if (el.kkmStripLabel) el.kkmStripLabel.textContent = String(appState.kkm);
+      if (el.kkmLabel) el.kkmLabel.textContent = String(appState.kkm);
+
       let passedCount = 0;
       let failedCount = 0;
       let totalScore = 0;
-      let attemptedCount = 0;
 
-      if (el.questionNumberGrid) el.questionNumberGrid.innerHTML = "";
-
-      list.forEach((_, idx) => {
-        const sc = gradeScores[idx];
-        const hasScore = typeof sc === "number";
-        if (hasScore) {
-          attemptedCount++;
-          totalScore += sc;
-          if (sc >= appState.kkm) passedCount++;
-          else failedCount++;
-        }
-
-        if (el.questionNumberGrid) {
+      if (el.questionNumberGrid) {
+        el.questionNumberGrid.innerHTML = "";
+        list.forEach((_, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.textContent = String(idx + 1);
+
+          const sc = scMap[idx];
+          if (typeof sc === "number") {
+            totalScore += sc;
+            if (sc >= appState.kkm) {
+              passedCount++;
+              btn.style.background = "#10b981";
+              btn.style.borderColor = "#059669";
+              btn.style.color = "#ffffff";
+            } else {
+              failedCount++;
+              btn.style.background = "#f59e0b";
+              btn.style.borderColor = "#d97706";
+              btn.style.color = "#ffffff";
+            }
+          }
+
           if (idx === appState.questionIndex) {
-            btn.style.borderColor = "#db2777";
-            btn.style.boxShadow = "0 0 0 2px rgba(219, 39, 119, 0.28)";
+            btn.style.boxShadow = "0 0 0 2.5px #db2777";
           }
-          if (hasScore && sc >= appState.kkm) {
-            btn.style.background = "#10b981";
-            btn.style.borderColor = "#059669";
-            btn.style.color = "#ffffff";
-          } else if (hasScore) {
-            btn.style.background = "#fef3c7";
-            btn.style.borderColor = "#f59e0b";
-            btn.style.color = "#92400e";
-          }
+
           btn.addEventListener("click", () => {
             appState.questionIndex = idx;
             saveState();
             renderCurrentQuestion();
           });
+
           el.questionNumberGrid.appendChild(btn);
-        }
-      });
+        });
+      }
 
       const unansweredCount = Math.max(0, list.length - passedCount - failedCount);
-      const avg = attemptedCount > 0 ? Math.round(totalScore / attemptedCount) : 0;
+      const avg = list.length > 0 ? Math.round(totalScore / list.length) : 0;
 
       if (el.statPassed) el.statPassed.textContent = `${passedCount} / ${list.length}`;
       if (el.statAvg) el.statAvg.textContent = `${avg}%`;
-      if (el.kkmLabel) el.kkmLabel.textContent = String(appState.kkm);
-      if (el.kkmStripLabel) el.kkmStripLabel.textContent = String(appState.kkm);
       if (el.legendPassedCount) el.legendPassedCount.textContent = String(passedCount);
       if (el.legendFailedCount) el.legendFailedCount.textContent = String(failedCount);
       if (el.legendUnansweredCount) el.legendUnansweredCount.textContent = String(unansweredCount);
     }
 
     function renderCurrentQuestion() {
-      const list = appState.questions[appState.grade] || [];
-      if (appState.questionIndex >= list.length) appState.questionIndex = Math.max(0, list.length - 1);
+      const grade = appState.grade;
+      const list = appState.questions[grade] || [];
+      if (appState.questionIndex >= list.length) appState.questionIndex = 0;
       const q = list[appState.questionIndex];
 
       document.querySelectorAll(".grade-tab").forEach((btn) => {
-        const active = btn.dataset.grade === appState.grade;
+        const active = btn.dataset.grade === grade;
         btn.classList.toggle("active", active);
         if (!btn.classList.contains("sidebar-grade-btn")) {
           btn.style.background = active ? "#db2777" : "transparent";
@@ -2419,28 +2642,159 @@
       });
 
       if (el.topbarSessionLabel) {
-        el.topbarSessionLabel.textContent = `Sesi Nyerat Aksara Jawa (${appState.grade})`;
+        el.topbarSessionLabel.textContent = `Sesi Nyerat Aksara Jawa (${grade})`;
       }
 
       if (q) {
-        const num = appState.questionIndex + 1;
-        if (el.badgeQuestionNumber) el.badgeQuestionNumber.textContent = String(num);
-        if (el.questionCircleNum) el.questionCircleNum.textContent = String(num);
-        if (el.badgeGradeTopic) el.badgeGradeTopic.textContent = `${appState.grade} • ${q.topic}`;
+        if (el.badgeQuestionNumber) el.badgeQuestionNumber.textContent = String(appState.questionIndex + 1);
+        if (el.questionCircleNum) el.questionCircleNum.textContent = String(appState.questionIndex + 1);
+        if (el.badgeGradeTopic) el.badgeGradeTopic.textContent = `${grade} • ${q.topic}`;
         if (el.questionLatinText) el.questionLatinText.textContent = q.latin;
-        if (el.jawaInput) {
-          el.jawaInput.value = appState.answers[appState.grade][appState.questionIndex] || "";
-        }
       }
 
-      el.evaluationPanel.classList.add("hidden");
+      const savedAns = (appState.answers[grade] && appState.answers[grade][appState.questionIndex]) || "";
+      if (el.jawaInput) el.jawaInput.value = savedAns;
       updateCharCounter();
+
+      if (el.evaluationPanel) {
+        el.evaluationPanel.classList.add("hidden");
+      }
+
       renderStatsAndGrid();
     }
 
     // =========================================================================
-    // 7. MODAL REKAP SKOR & MODE GURU (ADMIN)
+    // 7. MODAL REKAP SKOR, SERTIFIKAT, & MODE GURU (ADMIN)
     // =========================================================================
+    function openCertificateModal(autoTriggered = false) {
+      const grade = appState.grade;
+      const list = appState.questions[grade] || [];
+      const scMap = appState.scores[grade] || {};
+      let done = 0;
+      let sum = 0;
+      let passed = 0;
+
+      list.forEach((_, idx) => {
+        if (typeof scMap[idx] === "number") {
+          done++;
+          sum += scMap[idx];
+          if (scMap[idx] >= appState.kkm) passed++;
+        }
+      });
+
+      if (done < list.length) {
+        if (!autoTriggered) {
+          showToast(`Selesaikan semua ${list.length} soal sesi ${grade} terlebih dahulu (${done}/${list.length} selesai).`);
+        }
+        return;
+      }
+
+      const avg = list.length > 0 ? Math.round(sum / list.length) : 0;
+      const isPassAll = avg >= appState.kkm;
+      const fullName = appState.studentName || "Peserta Gladhèn";
+      const uname = appState.currentUsername || "-";
+      const school = appState.studentSchool || "-";
+      const cls = appState.studentClass || "-";
+
+      document.getElementById("certStudentFullName").textContent = fullName;
+      document.getElementById("certStudentMeta").textContent =
+        `Nama Pengguna: ${uname} • Asal Sekolah: ${school} • Kelas: ${cls} • Jenjang: ${grade}`;
+      document.getElementById("certCompletedCount").textContent = `${done} / ${list.length} Soal`;
+      document.getElementById("certAvgScore").textContent = `${avg}%`;
+      const predEl = document.getElementById("certPredicate");
+      predEl.textContent = isPassAll ? `LULUS KKM (${passed}/${list.length})` : `SELESAI (${avg}%)`;
+      predEl.style.color = isPassAll ? "#047857" : "#b45309";
+      document.getElementById("certIssueDate").textContent =
+        `Tanggal Terbit: ${new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}`;
+
+      document.getElementById("modalCertificate").classList.remove("hidden");
+    }
+
+    function downloadCertificatePng() {
+      const grade = appState.grade;
+      const list = appState.questions[grade] || [];
+      const scMap = appState.scores[grade] || {};
+      let sum = 0;
+      list.forEach((_, idx) => { sum += typeof scMap[idx] === "number" ? scMap[idx] : 0; });
+      const avg = list.length > 0 ? Math.round(sum / list.length) : 0;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 800;
+      const ctx = canvas.getContext("2d");
+
+      // Latar belakang krem-pink lembut
+      ctx.fillStyle = "#fff9fc";
+      ctx.fillRect(0, 0, 1200, 800);
+
+      // Bingkai ganda magenta
+      ctx.strokeStyle = "#be185d";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(32, 32, 1136, 736);
+      ctx.strokeStyle = "#f472b6";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(50, 50, 1100, 700);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#9d174d";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("SERTIFIKAT CAPAIAN KEMAHIRAN", 600, 135);
+
+      ctx.fillStyle = "#500724";
+      ctx.font = "bold 42px Georgia, serif";
+      ctx.fillText("GLADHÈN NYERAT AKSARA JAWA", 600, 195);
+
+      ctx.fillStyle = "#831843";
+      ctx.font = "20px sans-serif";
+      ctx.fillText("Diberikan kepada peserta yang telah menyelesaikan seluruh 20 butir soal:", 600, 255);
+
+      ctx.fillStyle = "#be185d";
+      ctx.font = "bold 46px Georgia, serif";
+      ctx.fillText(appState.studentName || "Peserta Gladhèn", 600, 335);
+
+      ctx.fillStyle = "#701a45";
+      ctx.font = "600 20px sans-serif";
+      ctx.fillText(
+        `Nama Pengguna: ${appState.currentUsername || "-"}  •  Asal Sekolah: ${appState.studentSchool || "-"}  •  Kelas: ${appState.studentClass || "-"}  •  Jenjang: ${grade}`,
+        600,
+        385
+      );
+
+      // Kotak Skor
+      ctx.fillStyle = "#fce7f3";
+      ctx.fillRect(280, 430, 640, 115);
+      ctx.strokeStyle = "#f472b6";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(280, 430, 640, 115);
+
+      ctx.fillStyle = "#500724";
+      ctx.font = "bold 30px sans-serif";
+      ctx.fillText(`Skor Rata-Rata: ${avg}%  (${avg >= appState.kkm ? "LULUS KKM" : "SELESAI 20 SOAL"})`, 600, 498);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#831843";
+      ctx.font = "18px sans-serif";
+      ctx.fillText("Standar: Paugeran Sriwedari & SNI 9048:2021", 95, 655);
+      ctx.fillText(`Tanggal: ${new Date().toLocaleDateString("id-ID")}`, 95, 685);
+
+      ctx.textAlign = "right";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillStyle = "#500724";
+      ctx.fillText("Setya Amrih Prasaja, S.S., M.Pd.", 1105, 660);
+      ctx.font = "17px sans-serif";
+      ctx.fillStyle = "#831843";
+      ctx.fillText("Penyusun Gladhèn Aksara Jawa", 1105, 688);
+
+      const url = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Sertifikat-${(appState.studentName || "Peserta").replace(/\s+/g, "_")}-${grade}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Sertifikat PNG berhasil diunduh.");
+    }
+
     function openRecapModal() {
       const modal = document.getElementById("modalRecap");
       const body = document.getElementById("recapBody");
@@ -2560,47 +2914,20 @@
 
       filtered.forEach(({ q, idx }) => {
         const row = document.createElement("div");
-        row.className = "p-3 bg-white hover:bg-pink-50/60 flex flex-wrap items-center justify-between gap-2";
+        row.className = "p-3 flex flex-wrap items-center justify-between gap-2 hover:bg-pink-50/60";
         row.innerHTML = `
           <div class="min-w-0 flex-1">
             <div class="text-xs font-extrabold text-pink-900">#${idx + 1} &bull; ${q.topic}</div>
-            <div class="text-sm font-bold text-slate-800">${q.latin} &rarr; <span class="font-jawa text-xl text-pink-950">${q.jawa}</span></div>
+            <div class="text-sm font-bold text-slate-800">${q.latin}</div>
+            <div class="font-jawa text-xl text-pink-950">${q.jawa}</div>
           </div>
           <div class="flex items-center gap-1.5">
-            <button type="button" data-act="up" class="px-2 py-1 rounded-lg border border-pink-200 text-xs font-bold text-pink-800">↑</button>
-            <button type="button" data-act="down" class="px-2 py-1 rounded-lg border border-pink-200 text-xs font-bold text-pink-800">↓</button>
-            <button type="button" data-act="dup" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-xs font-bold text-amber-900">Duplikat</button>
-            <button type="button" data-act="edit" class="px-2.5 py-1 rounded-lg bg-pink-100 border border-pink-300 text-xs font-bold text-pink-900">Edit</button>
-            <button type="button" data-act="del" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-300 text-xs font-bold text-rose-700">Hapus</button>
+            <button type="button" data-action="edit" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900">Edit</button>
+            <button type="button" data-action="delete" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 text-xs font-bold text-rose-700">Hapus</button>
           </div>
         `;
 
-        row.querySelector('[data-act="up"]').addEventListener("click", () => {
-          if (idx === 0) return;
-          [fullList[idx - 1], fullList[idx]] = [fullList[idx], fullList[idx - 1]];
-          saveState();
-          renderTeacherQuestionList();
-          renderCurrentQuestion();
-        });
-
-        row.querySelector('[data-act="down"]').addEventListener("click", () => {
-          if (idx >= fullList.length - 1) return;
-          [fullList[idx + 1], fullList[idx]] = [fullList[idx], fullList[idx + 1]];
-          saveState();
-          renderTeacherQuestionList();
-          renderCurrentQuestion();
-        });
-
-        row.querySelector('[data-act="dup"]').addEventListener("click", () => {
-          const copy = { ...q, id: `${grade.toLowerCase()}-${Date.now()}`, latin: `${q.latin} (salinan)` };
-          fullList.splice(idx + 1, 0, copy);
-          saveState();
-          renderTeacherQuestionList();
-          renderCurrentQuestion();
-          showToast("Soal berhasil diduplikat.");
-        });
-
-        row.querySelector('[data-act="edit"]').addEventListener("click", () => {
+        row.querySelector('[data-action="edit"]').addEventListener("click", () => {
           appState.editingQuestionId = q.id;
           document.getElementById("teacherFormTitle").textContent = `Edit Soal #${idx + 1} (${grade})`;
           document.getElementById("btnCancelEditQuestion").classList.remove("hidden");
@@ -2609,24 +2936,96 @@
           document.getElementById("teacherLatinInput").value = q.latin;
           document.getElementById("teacherJawaInput").value = q.jawa;
           document.getElementById("teacherHintInput").value = q.hint || "";
-          document.getElementById("teacherEditorCard").scrollIntoView({ behavior: "smooth", block: "center" });
-          document.getElementById("teacherLatinInput").focus();
+          document.getElementById("teacherEditorCard")?.scrollIntoView({ behavior: "smooth", block: "center" });
+          document.getElementById("teacherLatinInput")?.focus();
+          showToast(`Menyunting soal #${idx + 1} (${grade})`);
         });
 
-        row.querySelector('[data-act="del"]').addEventListener("click", () => {
-          if (fullList.length <= 1) {
-            showToast("Minimal harus tersisa 1 soal dalam jenjang.");
+        row.querySelector('[data-action="delete"]').addEventListener("click", () => {
+          if (appState.questions[grade].length <= 1) {
+            showToast("Minimal harus tersisa 1 soal dalam jenjang ini.");
             return;
           }
-          fullList.splice(idx, 1);
+          appState.questions[grade].splice(idx, 1);
           saveState();
           renderTeacherQuestionList();
           renderCurrentQuestion();
-          showToast("Soal dihapus.");
+          showToast("Soal berhasil dihapus.");
         });
 
         container.appendChild(row);
       });
+    }
+
+    function renderAdminParticipantsList() {
+      loadState();
+      const container = document.getElementById("adminParticipantsList");
+      const countBadge = document.getElementById("adminParticipantsCountTab");
+      const users = appState.registeredUsers || [];
+      if (countBadge) countBadge.textContent = String(users.length);
+      if (!container) return;
+
+      if (users.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs sm:text-sm text-pink-700">Belum ada peserta yang mendaftar melalui fasilitas Daftar di peramban ini.</div>`;
+        return;
+      }
+
+      const calcGradeSummary = (u, g) => {
+        const totalQ = (appState.questions[g] || []).length || 20;
+        const scObj = (u.scores && u.scores[g]) || {};
+        const vals = Object.values(scObj).filter((v) => typeof v === "number");
+        if (vals.length === 0) return "-";
+        const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+        return `${vals.length}/${totalQ} (${avg}%)`;
+      };
+
+      let rowsHtml = users
+        .map(
+          (u, idx) => `
+          <tr class="border-b border-pink-100 hover:bg-pink-50/50 text-xs">
+            <td class="px-3 py-2.5 font-bold text-pink-900">${idx + 1}</td>
+            <td class="px-3 py-2.5 font-bold text-pink-950">${u.username || "-"}</td>
+            <td class="px-3 py-2.5 font-semibold text-slate-800">${u.name || "-"}</td>
+            <td class="px-3 py-2.5 text-slate-700">${u.school || "-"}</td>
+            <td class="px-3 py-2.5">${u.cls || "-"}</td>
+            <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-900 font-bold">${u.grade || "-"}</span></td>
+            <td class="px-3 py-2.5 text-slate-700">${u.phone || "-"}</td>
+            <td class="px-3 py-2.5 font-semibold text-emerald-800">SD: ${calcGradeSummary(u, "SD")} | SMP: ${calcGradeSummary(u, "SMP")} | SMA: ${calcGradeSummary(u, "SMA")}</td>
+            <td class="px-3 py-2.5 text-[11px] text-slate-500">${u.registeredAt || "-"}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-pink-100/80 text-pink-950 text-[11px] uppercase font-extrabold border-b border-pink-200">
+              <th class="px-3 py-2">No</th>
+              <th class="px-3 py-2">Nama Pengguna</th>
+              <th class="px-3 py-2">Nama Lengkap</th>
+              <th class="px-3 py-2">Asal Sekolah</th>
+              <th class="px-3 py-2">Kelas</th>
+              <th class="px-3 py-2">Jenjang</th>
+              <th class="px-3 py-2">No. HP Alt.</th>
+              <th class="px-3 py-2">Progres &amp; Skor</th>
+              <th class="px-3 py-2">Waktu Daftar</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function switchAdminSubtab(tab) {
+      document.querySelectorAll(".admin-subtab-btn").forEach((btn) => {
+        const active = btn.dataset.adminSubtab === tab;
+        btn.style.background = active ? "#db2777" : "#fce7f3";
+        btn.style.color = active ? "#ffffff" : "#831843";
+      });
+      document.getElementById("adminPaneQuestions")?.classList.toggle("hidden", tab !== "questions");
+      document.getElementById("adminPaneParticipants")?.classList.toggle("hidden", tab !== "participants");
+      if (tab === "participants") renderAdminParticipantsList();
     }
 
     function openTeacherModal() {
@@ -2638,6 +3037,8 @@
       resetTeacherForm();
       renderTeacherMiniKeyboard();
       renderTeacherQuestionList();
+      renderAdminParticipantsList();
+      switchAdminSubtab("questions");
       modal.classList.remove("hidden");
     }
 
@@ -2647,7 +3048,7 @@
       const clonedApp = clonedDoc.querySelector("#appShell");
       if (clonedLanding) clonedLanding.classList.remove("hidden");
       if (clonedApp) clonedApp.classList.add("hidden");
-      ["modalAuthPortal", "modalGuide", "modalRecap", "modalPinAuth", "modalTeacher", "toastBanner"].forEach((id) => {
+      ["modalAuthPortal", "modalGuide", "modalRecap", "modalPinAuth", "modalTeacher", "modalCertificate", "toastBanner"].forEach((id) => {
         const m = clonedDoc.querySelector(`#${id}`);
         if (m) m.classList.add("hidden");
       });
@@ -2708,7 +3109,7 @@
         });
       });
 
-      // Switcher Mode Tampilan
+      // Switcher Tampilan (Otomatis / HP / Desktop)
       document.querySelectorAll(".view-mode-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           appState.viewMode = btn.dataset.view;
@@ -2718,14 +3119,29 @@
       });
       window.addEventListener("resize", applyResponsiveViewMode);
 
-      // Fullscreen Toggle
-      document.getElementById("btnToggleFullscreen")?.addEventListener("click", () => {
+      // Fullscreen Toggle (Landing Page & Workspace)
+      const toggleFullscreenMode = () => {
         if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.().catch(() => {});
+          document.documentElement.requestFullscreen?.().catch(() => {
+            showToast("Mode layar penuh dibatasi oleh peramban.");
+          });
         } else {
           document.exitFullscreen?.().catch(() => {});
         }
-      });
+      };
+
+      const syncFullscreenLabels = () => {
+        const isFs = Boolean(document.fullscreenElement);
+        const label = isFs ? "Exit Fullscreen" : "Fullscreen";
+        const btnWorkspaceFs = document.getElementById("btnToggleFullscreen");
+        const btnLandingFs = document.getElementById("btnLandingFullscreen");
+        if (btnWorkspaceFs) btnWorkspaceFs.textContent = label;
+        if (btnLandingFs) btnLandingFs.textContent = label;
+      };
+
+      document.getElementById("btnToggleFullscreen")?.addEventListener("click", toggleFullscreenMode);
+      document.getElementById("btnLandingFullscreen")?.addEventListener("click", toggleFullscreenMode);
+      document.addEventListener("fullscreenchange", syncFullscreenLabels);
 
       // Input Teks Aksara Jawa & Keyboard Fisik SNI
       el.jawaInput?.addEventListener("input", () => {
@@ -2792,6 +3208,48 @@
 
       document.getElementById("btnOpenRecap")?.addEventListener("click", openRecapModal);
       document.getElementById("btnSidebarRecap")?.addEventListener("click", openRecapModal);
+
+      document.getElementById("btnOpenCertificate")?.addEventListener("click", () => openCertificateModal(false));
+      document.getElementById("btnSidebarCertificate")?.addEventListener("click", () => openCertificateModal(false));
+      document.getElementById("btnDownloadCertPng")?.addEventListener("click", downloadCertificatePng);
+      document.getElementById("btnPrintCert")?.addEventListener("click", () => window.print());
+
+      document.querySelectorAll(".admin-subtab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchAdminSubtab(btn.dataset.adminSubtab));
+      });
+
+      document.getElementById("btnExportParticipantsCsv")?.addEventListener("click", () => {
+        const users = appState.registeredUsers || [];
+        if (users.length === 0) {
+          showToast("Belum ada data peserta untuk diunduh.");
+          return;
+        }
+        const header = ["No", "Nama Pengguna", "Nama Lengkap", "Asal Sekolah", "Kelas", "Jenjang", "No HP Alternatif", "Waktu Daftar"];
+        const lines = [header.join(",")];
+        users.forEach((u, i) => {
+          const row = [
+            i + 1,
+            `"${(u.username || "").replace(/"/g, '""')}"`,
+            `"${(u.name || "").replace(/"/g, '""')}"`,
+            `"${(u.school || "-").replace(/"/g, '""')}"`,
+            `"${(u.cls || "").replace(/"/g, '""')}"`,
+            `"${(u.grade || "").replace(/"/g, '""')}"`,
+            `"${(u.phone || "-").replace(/"/g, '""')}"`,
+            `"${(u.registeredAt || "-").replace(/"/g, '""')}"`
+          ];
+          lines.push(row.join(","));
+        });
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "data-peserta-gladhen-jawa.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Data peserta CSV berhasil diunduh.");
+      });
 
       // Akses Mode Guru
       const handleOpenTeacher = () => {
@@ -3012,22 +3470,20 @@
         document.querySelectorAll(".auth-tab-btn").forEach((btn) => {
           const active = btn.dataset.authTab === tab;
           btn.style.background = active ? "#db2777" : "transparent";
-          btn.style.color = active ? "#ffffff" : "#9d174d";
+          btn.style.color = active ? "#ffffff" : "#831843";
         });
-        document.getElementById("authPaneRegister").classList.toggle("hidden", tab !== "register");
-        document.getElementById("authPaneLogin").classList.toggle("hidden", tab !== "login");
-        document.getElementById("authPaneAdmin").classList.toggle("hidden", tab !== "admin");
+        document.getElementById("authPaneRegister")?.classList.toggle("hidden", tab !== "register");
+        document.getElementById("authPaneLogin")?.classList.toggle("hidden", tab !== "login");
+        document.getElementById("authPaneAdmin")?.classList.toggle("hidden", tab !== "admin");
       }
 
       function enterWorkspace(role) {
         appState.currentUserRole = role;
-        document.getElementById("modalAuthPortal").classList.add("hidden");
-        document.getElementById("landingScreen").classList.add("hidden");
-        document.getElementById("appShell").classList.remove("hidden");
         if (el.studentName) el.studentName.value = appState.studentName;
         if (el.studentClass) el.studentClass.value = appState.studentClass;
-        applyResponsiveViewMode();
-        renderVirtualKeyboard();
+        document.getElementById("modalAuthPortal")?.classList.add("hidden");
+        document.getElementById("landingScreen")?.classList.add("hidden");
+        document.getElementById("appShell")?.classList.remove("hidden");
         renderCurrentQuestion();
       }
 
@@ -3035,62 +3491,98 @@
         btn.addEventListener("click", () => switchAuthTab(btn.dataset.authTab));
       });
 
-      document.getElementById("btnLandingLogin")?.addEventListener("click", () => {
-        openAuthPortal(appState.registeredUsers.length > 0 ? "login" : "register");
-      });
+      document.getElementById("btnLandingLogin")?.addEventListener("click", () => openAuthPortal("login"));
       document.getElementById("btnLandingRegister")?.addEventListener("click", () => openAuthPortal("register"));
       document.getElementById("btnHeroStart")?.addEventListener("click", () => {
-        openAuthPortal(appState.registeredUsers.length > 0 ? "login" : "register");
+        if (appState.studentName) {
+          enterWorkspace("student");
+        } else {
+          openAuthPortal("register");
+        }
       });
-      document.getElementById("btnHeroAdmin")?.addEventListener("click", () => openAuthPortal("admin"));
       document.getElementById("btnHeroRecap")?.addEventListener("click", openRecapModal);
+      document.getElementById("btnHeroAdmin")?.addEventListener("click", () => openAuthPortal("admin"));
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === USERS_STORAGE_KEY || e.key === STORAGE_KEY) {
+          loadState();
+          renderAdminParticipantsList();
+        }
+      });
 
       document.getElementById("btnSubmitRegister")?.addEventListener("click", () => {
+        loadState();
+        const username = document.getElementById("regUsername").value.trim();
         const name = document.getElementById("regStudentName").value.trim();
+        const school = document.getElementById("regStudentSchool").value.trim();
         const cls = document.getElementById("regStudentClass").value.trim();
         const grade = document.getElementById("regStudentGrade").value;
         const pin = document.getElementById("regStudentPin").value.trim();
+        const phone = document.getElementById("regStudentPhone").value.trim();
         const errEl = document.getElementById("regErrorMsg");
 
-        if (!name || !cls || pin.length < 4) {
-          errEl.textContent = "Lengkapi Nama Lengkap, Kelas, dan PIN minimal 4 karakter.";
+        if (!username || !name || !school || !cls || !grade || pin.length < 4) {
+          errEl.textContent = "Nama Pengguna, Nama Lengkap, Asal Sekolah, Kelas, Jenjang, dan PIN (min. 4 digit) wajib diisi.";
           errEl.classList.remove("hidden");
           return;
         }
         errEl.classList.add("hidden");
 
+        // Mulai sesi skor bersih untuk peserta yang baru mendaftar
+        appState.scores = { SD: {}, SMP: {}, SMA: {} };
+        appState.answers = { SD: {}, SMP: {}, SMA: {} };
+
         const existingIdx = appState.registeredUsers.findIndex(
-          (u) => u.name.toLowerCase() === name.toLowerCase()
+          (u) => (u.username || "").toLowerCase() === username.toLowerCase()
         );
-        const userRecord = { name, cls, grade, pin };
+        const userRecord = {
+          username,
+          name,
+          school,
+          cls,
+          grade,
+          pin,
+          phone,
+          registeredAt: new Date().toLocaleString("id-ID"),
+          scores: JSON.parse(JSON.stringify(appState.scores))
+        };
         if (existingIdx !== -1) appState.registeredUsers[existingIdx] = userRecord;
         else appState.registeredUsers.push(userRecord);
 
+        appState.currentUsername = username;
         appState.studentName = name;
+        appState.studentSchool = school;
         appState.studentClass = cls;
+        appState.studentPhone = phone;
         appState.grade = grade;
         appState.questionIndex = 0;
         saveState();
+        renderAdminParticipantsList();
         enterWorkspace("student");
-        showToast(`Sugeng rawuh, ${name}!`);
+        showToast(`Sugeng rawuh, ${name} (@${username})!`);
       });
 
       document.getElementById("btnSubmitLogin")?.addEventListener("click", () => {
-        const name = document.getElementById("loginStudentName").value.trim();
+        const identifier = document.getElementById("loginStudentName").value.trim().toLowerCase();
         const pin = document.getElementById("loginStudentPin").value.trim();
         const errEl = document.getElementById("loginErrorMsg");
 
         const found = appState.registeredUsers.find(
-          (u) => u.name.toLowerCase() === name.toLowerCase() && u.pin === pin
+          (u) =>
+            (((u.username || "").toLowerCase() === identifier) || ((u.name || "").toLowerCase() === identifier)) &&
+            u.pin === pin
         );
         if (!found) {
-          errEl.textContent = "Nama atau PIN tidak cocok. Silakan daftar terlebih dahulu jika belum punya akun.";
+          errEl.textContent = "Nama pengguna/nama lengkap atau PIN tidak cocok. Silakan daftar terlebih dahulu jika belum punya akun.";
           errEl.classList.remove("hidden");
           return;
         }
         errEl.classList.add("hidden");
+        appState.currentUsername = found.username || found.name;
         appState.studentName = found.name;
+        appState.studentSchool = found.school || "";
         appState.studentClass = found.cls;
+        appState.studentPhone = found.phone || "";
         appState.grade = found.grade || "SD";
         saveState();
         enterWorkspace("student");
