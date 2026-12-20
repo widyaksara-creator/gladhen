@@ -1365,7 +1365,7 @@
             <span>✍️ Nyerat Aksara Jawa</span>
           </button>
           <button type="button" id="btnModePG" data-mode="pg" class="mode-tab-btn sidebar-grade-btn">
-            <span>📝 Pilihan Ganda (A–E)</span>
+            <span>🎧 Nyemak</span>
           </button>
         </div>
 
@@ -1429,7 +1429,7 @@
             <!-- Pemilih Mode Cepat saat Sidebar Tersembunyi (HP/Tablet) -->
             <div class="lg:hidden inline-flex bg-pink-100 p-1 rounded-xl border border-pink-300">
               <button type="button" data-mode="nyerat" class="mode-tab-btn px-2 py-1 rounded-lg text-xs font-extrabold">Nyerat</button>
-              <button type="button" data-mode="pg" class="mode-tab-btn px-2 py-1 rounded-lg text-xs font-extrabold">PG A–E</button>
+              <button type="button" data-mode="pg" class="mode-tab-btn px-2 py-1 rounded-lg text-xs font-extrabold">Nyemak</button>
             </div>
 
             <!-- Switcher Tampilan Otomatis / HP / Desktop -->
@@ -1866,7 +1866,7 @@
         <div id="adminPanePg" class="hidden space-y-4">
           <div id="teacherPgEditorCard" class="bg-white rounded-2xl border-2 border-pink-200 p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 id="teacherPgFormTitle" class="text-sm font-extrabold text-pink-900">Tambah Soal Nyemak Baru (A–E)</h3>
+              <h3 id="teacherPgFormTitle" class="text-sm font-extrabold text-pink-900">Tambah Soal Nyemak Baru</h3>
               <button type="button" id="btnCancelEditPg" class="hidden text-xs font-bold text-rose-600 hover:underline">Batal Edit</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1889,7 +1889,7 @@
                   <option value="1">Opsi B</option>
                   <option value="2">Opsi C</option>
                   <option value="3">Opsi D</option>
-                  <option value="4">Opsi E</option>
+                  <option value="4" id="pgCorrectOptE">Opsi E</option>
                 </select>
               </div>
             </div>
@@ -1914,7 +1914,7 @@
               <div><label class="block text-[11px] font-bold text-pink-800 mb-0.5">Opsi B (Aksara Jawa)</label><input id="pgOptB" type="text" class="font-jawa w-full px-3 py-1.5 rounded-xl border border-pink-300 text-lg" /></div>
               <div><label class="block text-[11px] font-bold text-pink-800 mb-0.5">Opsi C (Aksara Jawa)</label><input id="pgOptC" type="text" class="font-jawa w-full px-3 py-1.5 rounded-xl border border-pink-300 text-lg" /></div>
               <div><label class="block text-[11px] font-bold text-pink-800 mb-0.5">Opsi D (Aksara Jawa)</label><input id="pgOptD" type="text" class="font-jawa w-full px-3 py-1.5 rounded-xl border border-pink-300 text-lg" /></div>
-              <div class="sm:col-span-2"><label class="block text-[11px] font-bold text-pink-800 mb-0.5">Opsi E (Aksara Jawa)</label><input id="pgOptE" type="text" class="font-jawa w-full px-3 py-1.5 rounded-xl border border-pink-300 text-lg" /></div>
+              <div id="pgOptEWrapper" class="sm:col-span-2 hidden"><label class="block text-[11px] font-bold text-pink-800 mb-0.5">Opsi E (Aksara Jawa)</label><input id="pgOptE" type="text" class="font-jawa w-full px-3 py-1.5 rounded-xl border border-pink-300 text-lg" /></div>
             </div>
             <div>
               <label class="block text-xs font-bold text-pink-800 mb-1">Pembahasan / Kaidah Paugeran</label>
@@ -2801,6 +2801,25 @@
     // =========================================================================
     // 6. RENDER SOAL AKTIF, GRID NOMOR 1-20, & STATISTIK
     // =========================================================================
+    function updateExitButtonVisibility() {
+      const btnSidebarExit = document.getElementById("btnSidebarBackLanding");
+      const btnTopExit = document.getElementById("btnBackToLanding");
+      const isAdmin =
+        appState.currentUserRole === "admin" ||
+        appState.teacherAuthenticated ||
+        appState.studentName === "Admin / Guru" ||
+        (appState.studentClass || "").toUpperCase() === "GURU";
+
+      const list = appState.questions[appState.grade] || [];
+      const scMap = appState.scores[appState.grade] || {};
+      const answeredCount = list.filter((_, idx) => typeof scMap[idx] === "number").length;
+      const allDone = list.length > 0 && answeredCount >= list.length;
+
+      const shouldShow = isAdmin || allDone;
+      if (btnSidebarExit) btnSidebarExit.classList.toggle("hidden", !shouldShow);
+      if (btnTopExit) btnTopExit.classList.toggle("hidden", !shouldShow);
+    }
+
     function renderStatsAndGrid() {
       const grade = appState.grade;
       const list = appState.questions[grade] || [];
@@ -2858,6 +2877,7 @@
       if (el.legendPassedCount) el.legendPassedCount.textContent = String(passedCount);
       if (el.legendFailedCount) el.legendFailedCount.textContent = String(failedCount);
       if (el.legendUnansweredCount) el.legendUnansweredCount.textContent = String(unansweredCount);
+      updateExitButtonVisibility();
     }
 
     function renderCurrentQuestion() {
@@ -3257,7 +3277,206 @@
       document.getElementById("adminPaneQuestions")?.classList.toggle("hidden", tab !== "questions");
       document.getElementById("adminPanePg")?.classList.toggle("hidden", tab !== "pg");
       document.getElementById("adminPaneParticipants")?.classList.toggle("hidden", tab !== "participants");
+      if (tab === "pg") {
+        syncPgOptionEVisibility();
+        renderTeacherPgQuestionList();
+      }
       if (tab === "participants") renderAdminParticipantsList();
+    }
+
+    function syncPgOptionEVisibility() {
+      const grade = document.getElementById("pgGradeSelect")?.value || "SD";
+      const isFiveOptions = grade === "SMA";
+      document.getElementById("pgOptEWrapper")?.classList.toggle("hidden", !isFiveOptions);
+      const optE = document.getElementById("pgCorrectOptE");
+      if (optE) optE.classList.toggle("hidden", !isFiveOptions);
+      const sel = document.getElementById("pgCorrectSelect");
+      if (sel && !isFiveOptions && sel.value === "4") sel.value = "0";
+    }
+
+    function renderPgQuestion() {
+      const isPg = appState.mode === "pg";
+      document.querySelectorAll(".mode-tab-btn").forEach((btn) => {
+        const active = btn.dataset.mode === appState.mode;
+        btn.classList.toggle("active", active);
+        if (!btn.classList.contains("sidebar-grade-btn")) {
+          btn.style.background = active ? "#db2777" : "transparent";
+          btn.style.color = active ? "#ffffff" : "#9d174d";
+        }
+      });
+
+      document.getElementById("nyeratPromptContainer")?.classList.toggle("hidden", isPg);
+      document.getElementById("pgWorkspaceContainer")?.classList.toggle("hidden", !isPg);
+      const checkBtn = document.getElementById("btnCheckAnswer");
+      if (checkBtn) checkBtn.classList.toggle("hidden", isPg);
+
+      if (!isPg) {
+        renderCurrentQuestion();
+        return;
+      }
+
+      const grade = appState.grade;
+      const list = (appState.pgQuestions && appState.pgQuestions[grade]) || [];
+      if (el.topbarSessionLabel) {
+        el.topbarSessionLabel.textContent = `Sesi Nyemak Aksara Jawa (${grade})`;
+      }
+
+      if (list.length === 0) {
+        const qText = document.getElementById("pgQuestionJawaText");
+        if (qText) qText.textContent = "꧋ꦢꦺꦫꦺꦁꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦱꦺꦴꦲꦭ꧀ꦤꦾꦼꦩꦏ꧀꧉";
+        const noteText = document.getElementById("pgQuestionNoteText");
+        if (noteText) noteText.textContent = "Belum ada soal Nyemak untuk jenjang ini. Silakan tambah melalui Mode Guru.";
+        const optsEl = document.getElementById("pgOptionsList");
+        if (optsEl) optsEl.innerHTML = "";
+        return;
+      }
+
+      if (appState.pgQuestionIndex >= list.length) appState.pgQuestionIndex = 0;
+      const q = list[appState.pgQuestionIndex];
+      const maxOpts = grade === "SMA" ? 5 : 4;
+      const letters = ["A", "B", "C", "D", "E"];
+
+      if (el.badgeQuestionNumber) el.badgeQuestionNumber.textContent = String(appState.pgQuestionIndex + 1);
+      if (el.badgeGradeTopic) el.badgeGradeTopic.textContent = `${grade} • ${q.topic || "Nyemak"}`;
+      const circle = document.getElementById("pgCircleNum");
+      if (circle) circle.textContent = String(appState.pgQuestionIndex + 1);
+
+      const qText = document.getElementById("pgQuestionJawaText");
+      if (qText) qText.textContent = q.promptJawa || "";
+      const noteText = document.getElementById("pgQuestionNoteText");
+      if (noteText) noteText.textContent = q.note || "";
+
+      const imgWrap = document.getElementById("pgMediaImageWrap");
+      const imgEl = document.getElementById("pgMediaImage");
+      if (imgWrap && imgEl) {
+        if (q.imageData) {
+          imgEl.src = q.imageData;
+          imgWrap.classList.remove("hidden");
+        } else {
+          imgWrap.classList.add("hidden");
+        }
+      }
+
+      const audioWrap = document.getElementById("pgMediaAudioWrap");
+      const audioEl = document.getElementById("pgMediaAudio");
+      if (audioWrap && audioEl) {
+        if (q.audioData) {
+          audioEl.src = q.audioData;
+          audioWrap.classList.remove("hidden");
+        } else {
+          audioWrap.classList.add("hidden");
+        }
+      }
+
+      const optsList = document.getElementById("pgOptionsList");
+      const feedback = document.getElementById("pgFeedbackPanel");
+      const fbTitle = document.getElementById("pgFeedbackTitle");
+      const fbDesc = document.getElementById("pgFeedbackDesc");
+      const savedChoice = appState.pgAnswers[grade]?.[appState.pgQuestionIndex];
+
+      if (optsList) {
+        optsList.innerHTML = "";
+        (q.options || []).slice(0, maxOpts).forEach((optText, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "w-full text-left px-4 py-3 rounded-xl border-2 border-pink-200 bg-white hover:bg-pink-50 flex items-center gap-3 transition";
+          if (savedChoice === i) {
+            const isCorrect = i === q.correctIndex;
+            btn.style.borderColor = isCorrect ? "#10b981" : "#f43f5e";
+            btn.style.background = isCorrect ? "#ecfdf5" : "#fff1f2";
+          }
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-full bg-pink-100 text-pink-900 font-extrabold text-xs flex items-center justify-center flex-shrink-0">${letters[i]}</span>
+            <span class="font-jawa text-xl text-pink-950">${optText}</span>
+          `;
+          btn.addEventListener("click", () => {
+            if (!appState.pgAnswers[grade]) appState.pgAnswers[grade] = {};
+            if (!appState.pgScores[grade]) appState.pgScores[grade] = {};
+            appState.pgAnswers[grade][appState.pgQuestionIndex] = i;
+            appState.pgScores[grade][appState.pgQuestionIndex] = i === q.correctIndex ? 100 : 0;
+            saveState();
+            renderPgQuestion();
+          });
+          optsList.appendChild(btn);
+        });
+      }
+
+      if (feedback && fbTitle && fbDesc) {
+        if (typeof savedChoice === "number") {
+          const isCorrect = savedChoice === q.correctIndex;
+          feedback.classList.remove("hidden");
+          feedback.style.background = isCorrect ? "#ecfdf5" : "#fff1f2";
+          feedback.style.borderColor = isCorrect ? "#6ee7b7" : "#fda4af";
+          fbTitle.textContent = isCorrect ? "Wangsulan Leres! (100%)" : `Dereng Trep (Kunci: ${letters[q.correctIndex] || "A"})`;
+          fbDesc.textContent = q.hint || "";
+        } else {
+          feedback.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderTeacherPgQuestionList() {
+      const container = document.getElementById("teacherPgQuestionList");
+      if (!container) return;
+      const grade = appState.teacherPgFilterGrade || "SD";
+      const list = (appState.pgQuestions && appState.pgQuestions[grade]) || [];
+      const letters = ["A", "B", "C", "D", "E"];
+      const maxOpts = grade === "SMA" ? 5 : 4;
+
+      document.querySelectorAll(".pg-filter-btn").forEach((btn) => {
+        const active = btn.dataset.pgFilter === grade;
+        btn.style.background = active ? "#db2777" : "transparent";
+        btn.style.color = active ? "#ffffff" : "#9d174d";
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-4 text-center text-xs text-pink-700">Belum ada soal Nyemak pada jenjang ${grade}.</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      list.forEach((q, idx) => {
+        const row = document.createElement("div");
+        row.className = "p-3 flex flex-wrap items-center justify-between gap-2 hover:bg-pink-50/60";
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold text-pink-900">#${idx + 1} &bull; ${q.topic || "Nyemak"} (Kunci: ${letters[q.correctIndex] || "A"} &bull; ${maxOpts} opsi)</div>
+            <div class="font-jawa text-xl text-pink-950">${q.promptJawa}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-pg-action="edit" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900">Edit</button>
+            <button type="button" data-pg-action="delete" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 text-xs font-bold text-rose-700">Hapus</button>
+          </div>
+        `;
+        row.querySelector('[data-pg-action="edit"]')?.addEventListener("click", () => {
+          appState.editingPgId = q.id;
+          document.getElementById("teacherPgFormTitle").textContent = `Edit Soal Nyemak #${idx + 1} (${grade})`;
+          document.getElementById("btnCancelEditPg").classList.remove("hidden");
+          document.getElementById("pgGradeSelect").value = grade;
+          syncPgOptionEVisibility();
+          document.getElementById("pgTopicInput").value = q.topic || "";
+          document.getElementById("pgPromptInput").value = q.promptJawa || "";
+          document.getElementById("pgOptA").value = q.options?.[0] || "";
+          document.getElementById("pgOptB").value = q.options?.[1] || "";
+          document.getElementById("pgOptC").value = q.options?.[2] || "";
+          document.getElementById("pgOptD").value = q.options?.[3] || "";
+          document.getElementById("pgOptE").value = q.options?.[4] || "";
+          document.getElementById("pgCorrectSelect").value = String(q.correctIndex || 0);
+          document.getElementById("pgHintInput").value = q.hint || "";
+          appState.pgDraftImageData = q.imageData || "";
+          appState.pgDraftAudioData = q.audioData || "";
+          document.getElementById("teacherPgEditorCard")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        row.querySelector('[data-pg-action="delete"]')?.addEventListener("click", () => {
+          appState.pgQuestions[grade].splice(idx, 1);
+          saveState();
+          renderTeacherPgQuestionList();
+          renderPgQuestion();
+          if (window.__gladhenPushBank) window.__gladhenPushBank();
+          showToast("Soal Nyemak berhasil dihapus.");
+        });
+        container.appendChild(row);
+      });
     }
 
     function openTeacherModal() {
@@ -3304,22 +3523,25 @@
         document.getElementById("pgAudioPreviewName").textContent = "";
       });
 
+      document.getElementById("pgGradeSelect")?.addEventListener("change", syncPgOptionEVisibility);
+
       document.getElementById("btnSavePgQuestion")?.addEventListener("click", () => {
         const grade = document.getElementById("pgGradeSelect").value;
+        const isFive = grade === "SMA";
         const topic = document.getElementById("pgTopicInput").value.trim() || "Nyemak";
         const promptJawa = document.getElementById("pgPromptInput").value.trim();
         const opts = [
           document.getElementById("pgOptA").value.trim(),
           document.getElementById("pgOptB").value.trim(),
           document.getElementById("pgOptC").value.trim(),
-          document.getElementById("pgOptD").value.trim(),
-          document.getElementById("pgOptE").value.trim()
+          document.getElementById("pgOptD").value.trim()
         ];
+        if (isFive) opts.push(document.getElementById("pgOptE").value.trim());
         const correctIndex = parseInt(document.getElementById("pgCorrectSelect").value, 10) || 0;
         const hint = document.getElementById("pgHintInput").value.trim();
 
         if (!promptJawa || opts.some((o) => !o)) {
-          showToast("Teks soal dan seluruh 5 opsi jawaban (A–E) wajib diisi.");
+          showToast(`Teks soal dan seluruh ${isFive ? "5 opsi (A–E)" : "4 opsi (A–D)"} wajib diisi.`);
           return;
         }
         if (!appState.pgQuestions[grade]) appState.pgQuestions[grade] = [];
@@ -3660,19 +3882,25 @@
 
       document.getElementById("btnLockTeacherSession")?.addEventListener("click", () => {
         appState.teacherAuthenticated = false;
-        appState.currentUserRole = "student";
+        if (appState.studentName !== "Admin / Guru") {
+          appState.currentUserRole = "student";
+        }
         document.getElementById("teacherPinInput").value = "";
         document.getElementById("portalAdminPin").value = "";
         document.getElementById("modalTeacher").classList.add("hidden");
+        updateExitButtonVisibility();
         showToast("Sesi Admin dikunci. Wajib sandi untuk masuk kembali.");
       });
 
       document.getElementById("btnCloseTeacherAndLock")?.addEventListener("click", () => {
         appState.teacherAuthenticated = false;
-        appState.currentUserRole = "student";
+        if (appState.studentName !== "Admin / Guru") {
+          appState.currentUserRole = "student";
+        }
         document.getElementById("teacherPinInput").value = "";
         document.getElementById("portalAdminPin").value = "";
         document.getElementById("modalTeacher").classList.add("hidden");
+        updateExitButtonVisibility();
         showToast("Perubahan disimpan & sesi Admin otomatis dikunci.");
       });
 
@@ -3982,6 +4210,20 @@
       });
 
       const backToLanding = () => {
+        const isAdmin =
+          appState.currentUserRole === "admin" ||
+          appState.teacherAuthenticated ||
+          appState.studentName === "Admin / Guru" ||
+          (appState.studentClass || "").toUpperCase() === "GURU";
+        if (!isAdmin) {
+          const list = appState.questions[appState.grade] || [];
+          const scMap = appState.scores[appState.grade] || {};
+          const answeredCount = list.filter((_, idx) => typeof scMap[idx] === "number").length;
+          if (list.length > 0 && answeredCount < list.length) {
+            showToast(`Selesaikan semua soal terlebih dahulu (${answeredCount}/${list.length} soal selesai) sebelum keluar.`);
+            return;
+          }
+        }
         appState.teacherAuthenticated = false;
         appState.currentUserRole = null;
         document.getElementById("teacherPinInput").value = "";
@@ -4004,6 +4246,7 @@
     renderVirtualKeyboard();
     bindEvents();
     renderCurrentQuestion();
+    renderPgQuestion();
   </script>
 
   <!-- INTEGRASI FIREBASE FIRESTORE (REAL-TIME ONLINE & OFFLINE SYNC) -->
