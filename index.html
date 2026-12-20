@@ -1741,17 +1741,17 @@
         <!-- Navigasi Sub-Tab Dasbor Admin: Bank Soal vs Data Peserta Terdaftar -->
         <div class="flex flex-wrap items-center gap-2 border-b border-pink-200 pb-3">
           <button type="button" data-admin-subtab="questions" class="admin-subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
-            📚 Bank Soal Nyerat
+            ✍️ Sunting Soal Nyerat
           </button>
           <button type="button" data-admin-subtab="pg" class="admin-subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
-            📝 Bank Soal Pilihan Ganda (5 Opsi)
+            🎧 Sunting Soal Nyemak (Pilihan Ganda)
           </button>
           <button type="button" data-admin-subtab="participants" class="admin-subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
             👥 Data Peserta Terdaftar (<span id="adminParticipantsCountTab">0</span>)
           </button>
         </div>
 
-        <!-- PANEL ADMIN 1: KELOLA BANK SOAL & KKM -->
+        <!-- PANEL ADMIN 1: KELOLA BANK SOAL NYERAT & KKM -->
         <div id="adminPaneQuestions" class="space-y-5">
         <!-- Pengaturan KKM & Reset Bank Soal -->
         <div class="flex flex-wrap items-end justify-between gap-3 bg-pink-50/70 p-3.5 rounded-2xl border border-pink-200">
@@ -1787,11 +1787,86 @@
           </div>
         </div>
 
-        <!-- PANEL ADMIN 3: KELOLA BANK SOAL PILIHAN GANDA (5 OPSI + GAMBAR & SUARA) -->
+        <!-- Form Tambah / Edit Soal Nyerat -->
+        <div id="teacherEditorCard" class="bg-white rounded-2xl border-2 border-pink-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="teacherFormTitle" class="text-sm font-extrabold text-pink-900">Tambah Soal Nyerat Baru</h3>
+            <button type="button" id="btnCancelEditQuestion" class="hidden text-xs font-bold text-rose-600 hover:underline">Batal Edit</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-pink-800 mb-1">Jenjang</label>
+              <select id="teacherGradeSelect" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm font-semibold">
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA">SMA/SMK</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pink-800 mb-1">Kategori Materi</label>
+              <input id="teacherTopicInput" type="text" placeholder="Misal: Sandhangan Swara" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pink-800 mb-1">Soal Teks Latin</label>
+              <input id="teacherLatinInput" type="text" placeholder="Contoh: mangan sega" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-pink-800">Kunci Jawaban Aksara Jawa (Unicode)</label>
+                <div class="flex items-center gap-1">
+                  <button type="button" id="btnTeacherToggleMiniKb" class="px-2 py-0.5 rounded-md bg-pink-100 text-pink-800 text-[11px] font-bold hover:bg-pink-200">⌨️ Papan Ketik Jawa</button>
+                  <button type="button" id="btnTeacherInsertZwnj" class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold hover:bg-amber-200"><span class="font-jawa">꧀</span>+ZWNJ</button>
+                </div>
+              </div>
+              <input id="teacherJawaInput" type="text" placeholder="Contoh: ꦩꦔꦤ꧀ꦱꦼꦒ" class="font-jawa w-full px-3 py-2 rounded-xl border border-pink-300 text-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pink-800 mb-1">Catatan Kaidah Paugeran</label>
+              <input id="teacherHintInput" type="text" placeholder="Penjelasan singkat aturan..." class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm" />
+            </div>
+          </div>
+          <div id="teacherMiniKeyboard" class="bg-pink-50/90 border border-pink-200 rounded-xl p-2.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-pink-800">
+              <span>Klik karakter untuk menyisipkan ke Kunci Jawaban Aksara Jawa:</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="btnTeacherMiniShift" class="px-2.5 py-1 rounded-lg bg-white border border-pink-300 text-pink-900 font-bold">Level 1 (Nglegena &amp; Sandhangan)</button>
+                <button type="button" id="btnTeacherMiniBackspace" class="px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-rose-800 font-bold">⌫ Hapus</button>
+              </div>
+            </div>
+            <div id="teacherMiniKbKeys" class="flex flex-wrap gap-1"></div>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" id="btnSaveQuestionForm" class="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold transition">Simpan Soal Nyerat</button>
+          </div>
+        </div>
+
+        <!-- Daftar Soal Nyerat Per Jenjang -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-extrabold text-pink-900">Daftar Bank Soal Nyerat</h3>
+              <span id="teacherQuestionCountBadge" class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-800 text-[11px] font-bold">20 soal</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="teacherSearchInput" type="text" placeholder="Cari soal / topik..." class="px-3 py-1.5 rounded-xl border border-pink-300 text-xs w-44 sm:w-56" />
+              <div class="inline-flex bg-pink-100 p-1 rounded-xl border border-pink-300">
+                <button type="button" data-teacher-filter="SD" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SD</button>
+                <button type="button" data-teacher-filter="SMP" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMP</button>
+                <button type="button" data-teacher-filter="SMA" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMA/SMK</button>
+              </div>
+            </div>
+          </div>
+          <div id="teacherQuestionList" class="border border-pink-200 rounded-2xl overflow-hidden divide-y divide-pink-100 bg-white"></div>
+        </div>
+        </div>
+
+        <!-- PANEL ADMIN 2: KELOLA BANK SOAL NYEMAK (PILIHAN GANDA + GAMBAR & SUARA) -->
         <div id="adminPanePg" class="hidden space-y-4">
-          <div class="bg-white rounded-2xl border-2 border-pink-200 p-4 space-y-3">
+          <div id="teacherPgEditorCard" class="bg-white rounded-2xl border-2 border-pink-200 p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 id="teacherPgFormTitle" class="text-sm font-extrabold text-pink-900">Tambah Soal Pilihan Ganda (5 Opsi A–E)</h3>
+              <h3 id="teacherPgFormTitle" class="text-sm font-extrabold text-pink-900">Tambah Soal Nyemak Baru (A–E)</h3>
               <button type="button" id="btnCancelEditPg" class="hidden text-xs font-bold text-rose-600 hover:underline">Batal Edit</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1847,13 +1922,13 @@
             </div>
             <div class="flex justify-end">
               <button type="button" id="btnSavePgQuestion" class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold transition">
-                Simpan Soal Pilihan Ganda
+                Simpan Soal Nyemak
               </button>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-extrabold text-pink-900">Daftar Soal Pilihan Ganda</h3>
+            <h3 class="text-sm font-extrabold text-pink-900">Daftar Soal Nyemak</h3>
             <div class="inline-flex bg-pink-100 p-1 rounded-xl border border-pink-300">
               <button type="button" data-pg-filter="SD" class="pg-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SD</button>
               <button type="button" data-pg-filter="SMP" class="pg-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMP</button>
@@ -1863,7 +1938,7 @@
           <div id="teacherPgQuestionList" class="border border-pink-200 rounded-2xl overflow-hidden divide-y divide-pink-100 bg-white"></div>
         </div>
 
-        <!-- PANEL ADMIN 2: DATA PESERTA TERDAFTAR & REKAP NILAI -->
+        <!-- PANEL ADMIN 3: DATA PESERTA TERDAFTAR & REKAP NILAI -->
         <div id="adminPaneParticipants" class="hidden space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 bg-pink-50/80 p-3.5 rounded-2xl border border-pink-200">
             <div>
@@ -2250,6 +2325,9 @@
       editingQuestionId: null,
       secondsElapsed: 0
     };
+    window.appState = appState;
+    window.STORAGE_KEY = STORAGE_KEY;
+    window.USERS_STORAGE_KEY = USERS_STORAGE_KEY;
 
     const el = {
       studentName: document.getElementById("studentName"),
@@ -3132,7 +3210,7 @@
         return `${vals.length}/${totalQ} (${avg}%)`;
       };
 
-      let rowsHtml = users
+      const rowsHtml = users
         .map(
           (u, idx) => `
           <tr class="border-b border-pink-100 hover:bg-pink-50/50 text-xs">
@@ -3179,148 +3257,7 @@
       document.getElementById("adminPaneQuestions")?.classList.toggle("hidden", tab !== "questions");
       document.getElementById("adminPanePg")?.classList.toggle("hidden", tab !== "pg");
       document.getElementById("adminPaneParticipants")?.classList.toggle("hidden", tab !== "participants");
-      if (tab === "pg") renderTeacherPgQuestionList();
       if (tab === "participants") renderAdminParticipantsList();
-    }
-
-    function renderPgQuestion() {
-      const grade = appState.grade;
-      const list = appState.pgQuestions[grade] || [];
-      const wrap = document.getElementById("pgWorkspaceContainer");
-      const nyeratWrap = document.getElementById("nyeratPromptContainer");
-      const btnCheck = document.getElementById("btnCheckAnswer");
-
-      document.querySelectorAll(".mode-tab-btn").forEach((b) => {
-        const active = b.dataset.mode === appState.mode;
-        b.classList.toggle("active", active);
-        if (!b.classList.contains("sidebar-grade-btn")) {
-          b.style.background = active ? "#db2777" : "transparent";
-          b.style.color = active ? "#ffffff" : "#9d174d";
-        }
-      });
-
-      if (appState.mode !== "pg") {
-        wrap?.classList.add("hidden");
-        nyeratWrap?.classList.remove("hidden");
-        btnCheck?.classList.remove("hidden");
-        return;
-      }
-
-      nyeratWrap?.classList.add("hidden");
-      btnCheck?.classList.add("hidden");
-      wrap?.classList.remove("hidden");
-
-      if (el.topbarSessionLabel) {
-        const gLabel = grade === "SMA" ? "SMA/SMK" : grade;
-        el.topbarSessionLabel.textContent = `Sesi Pilihan Ganda (${gLabel})`;
-      }
-
-      if (list.length === 0) {
-        document.getElementById("pgQuestionJawaText").textContent = "Durung ana soal pilihan ganda ing jenjang iki.";
-        document.getElementById("pgOptionsList").innerHTML = "";
-        return;
-      }
-
-      if (appState.pgQuestionIndex >= list.length) appState.pgQuestionIndex = 0;
-      const q = list[appState.pgQuestionIndex];
-      document.getElementById("pgCircleNum").textContent = String(appState.pgQuestionIndex + 1);
-      if (el.badgeQuestionNumber) el.badgeQuestionNumber.textContent = String(appState.pgQuestionIndex + 1);
-      if (el.badgeGradeTopic) el.badgeGradeTopic.textContent = `${grade === "SMA" ? "SMA/SMK" : grade} • ${q.topic}`;
-      document.getElementById("pgQuestionJawaText").textContent = q.promptJawa;
-      document.getElementById("pgQuestionNoteText").textContent = q.note || "";
-
-      const imgWrap = document.getElementById("pgMediaImageWrap");
-      const imgEl = document.getElementById("pgMediaImage");
-      if (q.imageData) {
-        imgEl.src = q.imageData;
-        imgWrap.classList.remove("hidden");
-      } else {
-        imgWrap.classList.add("hidden");
-      }
-
-      const audWrap = document.getElementById("pgMediaAudioWrap");
-      const audEl = document.getElementById("pgMediaAudio");
-      if (q.audioData) {
-        audEl.src = q.audioData;
-        audWrap.classList.remove("hidden");
-      } else {
-        audWrap.classList.add("hidden");
-      }
-
-      const optList = document.getElementById("pgOptionsList");
-      const fbPanel = document.getElementById("pgFeedbackPanel");
-      const chosen = appState.pgAnswers[grade]?.[appState.pgQuestionIndex];
-      const letters = ["A", "B", "C", "D", "E"];
-      optList.innerHTML = "";
-
-      (q.options || []).forEach((optText, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        let cls = "w-full text-left px-4 py-3 rounded-xl border-2 flex items-center gap-3 transition bg-white border-pink-200 hover:border-pink-500";
-        if (typeof chosen === "number") {
-          if (i === q.correctIndex) cls = "w-full text-left px-4 py-3 rounded-xl border-2 flex items-center gap-3 bg-emerald-50 border-emerald-500 text-emerald-950";
-          else if (i === chosen) cls = "w-full text-left px-4 py-3 rounded-xl border-2 flex items-center gap-3 bg-rose-50 border-rose-500 text-rose-950";
-        }
-        btn.className = cls;
-        btn.innerHTML = `<span class="w-8 h-8 rounded-full bg-pink-100 text-pink-900 font-extrabold text-sm flex items-center justify-center flex-shrink-0">${letters[i]}</span><span class="font-jawa text-2xl leading-relaxed">${optText}</span>`;
-        btn.addEventListener("click", () => {
-          if (!appState.pgAnswers[grade]) appState.pgAnswers[grade] = {};
-          if (!appState.pgScores[grade]) appState.pgScores[grade] = {};
-          appState.pgAnswers[grade][appState.pgQuestionIndex] = i;
-          appState.pgScores[grade][appState.pgQuestionIndex] = i === q.correctIndex ? 100 : 0;
-          saveState();
-          renderPgQuestion();
-        });
-        optList.appendChild(btn);
-      });
-
-      if (typeof chosen === "number") {
-        const isCorrect = chosen === q.correctIndex;
-        fbPanel.classList.remove("hidden");
-        fbPanel.style.background = isCorrect ? "#ecfdf5" : "#fffbeb";
-        fbPanel.style.borderColor = isCorrect ? "#6ee7b7" : "#fcd34d";
-        document.getElementById("pgFeedbackTitle").textContent = isCorrect
-          ? "✅ Wangsulan Bener! (Skor 100)"
-          : `❌ Kurang Tepat. Kunci Jawaban: Opsi ${letters[q.correctIndex]}`;
-        document.getElementById("pgFeedbackDesc").textContent = q.hint || "";
-      } else {
-        fbPanel.classList.add("hidden");
-      }
-    }
-
-    function renderTeacherPgQuestionList() {
-      const container = document.getElementById("teacherPgQuestionList");
-      if (!container) return;
-      const grade = appState.teacherPgFilterGrade;
-      const list = appState.pgQuestions[grade] || [];
-      document.querySelectorAll(".pg-filter-btn").forEach((b) => {
-        const active = b.dataset.pgFilter === grade;
-        b.style.background = active ? "#db2777" : "transparent";
-        b.style.color = active ? "#ffffff" : "#9d174d";
-      });
-      container.innerHTML = list.length === 0
-        ? `<div class="p-4 text-xs text-center text-pink-700">Belum ada soal Pilihan Ganda di jenjang ini.</div>`
-        : "";
-      const letters = ["A", "B", "C", "D", "E"];
-      list.forEach((q, idx) => {
-        const row = document.createElement("div");
-        row.className = "p-3 flex flex-wrap items-center justify-between gap-2 hover:bg-pink-50/50";
-        row.innerHTML = `
-          <div class="min-w-0 flex-1">
-            <div class="text-xs font-extrabold text-pink-900">#${idx + 1} • ${q.topic} (Kunci: ${letters[q.correctIndex]}) ${q.imageData ? "🖼️" : ""} ${q.audioData ? "🔊" : ""}</div>
-            <div class="font-jawa text-xl text-pink-950">${q.promptJawa}</div>
-          </div>
-          <button type="button" class="btn-del-pg px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-300 text-xs font-bold text-rose-700">Hapus</button>
-        `;
-        row.querySelector(".btn-del-pg").addEventListener("click", () => {
-          appState.pgQuestions[grade].splice(idx, 1);
-          saveState();
-          renderTeacherPgQuestionList();
-          renderPgQuestion();
-          showToast("Soal Pilihan Ganda dihapus.");
-        });
-        container.appendChild(row);
-      });
     }
 
     function openTeacherModal() {
@@ -3352,6 +3289,94 @@
       el.studentName?.addEventListener("input", (e) => {
         appState.studentName = e.target.value;
         saveState();
+      });
+
+      document.getElementById("btnCancelEditPg")?.addEventListener("click", () => {
+        appState.editingPgId = null;
+        appState.pgDraftImageData = "";
+        appState.pgDraftAudioData = "";
+        document.getElementById("teacherPgFormTitle").textContent = "Tambah Soal Nyemak Baru (A–E)";
+        document.getElementById("btnCancelEditPg").classList.add("hidden");
+        ["pgPromptInput", "pgOptA", "pgOptB", "pgOptC", "pgOptD", "pgOptE", "pgHintInput", "pgTopicInput"].forEach((id) => {
+          document.getElementById(id).value = "";
+        });
+        document.getElementById("pgImagePreviewName").textContent = "";
+        document.getElementById("pgAudioPreviewName").textContent = "";
+      });
+
+      document.getElementById("btnSavePgQuestion")?.addEventListener("click", () => {
+        const grade = document.getElementById("pgGradeSelect").value;
+        const topic = document.getElementById("pgTopicInput").value.trim() || "Nyemak";
+        const promptJawa = document.getElementById("pgPromptInput").value.trim();
+        const opts = [
+          document.getElementById("pgOptA").value.trim(),
+          document.getElementById("pgOptB").value.trim(),
+          document.getElementById("pgOptC").value.trim(),
+          document.getElementById("pgOptD").value.trim(),
+          document.getElementById("pgOptE").value.trim()
+        ];
+        const correctIndex = parseInt(document.getElementById("pgCorrectSelect").value, 10) || 0;
+        const hint = document.getElementById("pgHintInput").value.trim();
+
+        if (!promptJawa || opts.some((o) => !o)) {
+          showToast("Teks soal dan seluruh 5 opsi jawaban (A–E) wajib diisi.");
+          return;
+        }
+        if (!appState.pgQuestions[grade]) appState.pgQuestions[grade] = [];
+
+        if (appState.editingPgId) {
+          ["SD", "SMP", "SMA"].forEach((g) => {
+            const idx = (appState.pgQuestions[g] || []).findIndex((item) => item.id === appState.editingPgId);
+            if (idx !== -1) {
+              const updated = {
+                ...appState.pgQuestions[g][idx],
+                topic,
+                promptJawa,
+                imageData: appState.pgDraftImageData,
+                audioData: appState.pgDraftAudioData,
+                options: opts,
+                correctIndex,
+                hint
+              };
+              if (g === grade) {
+                appState.pgQuestions[g][idx] = updated;
+              } else {
+                appState.pgQuestions[g].splice(idx, 1);
+                appState.pgQuestions[grade].push(updated);
+              }
+            }
+          });
+          showToast("Perubahan soal Nyemak berhasil disimpan!");
+        } else {
+          appState.pgQuestions[grade].push({
+            id: `pg-${grade.toLowerCase()}-${Date.now()}`,
+            topic,
+            promptJawa,
+            note: "",
+            imageData: appState.pgDraftImageData,
+            audioData: appState.pgDraftAudioData,
+            options: opts,
+            correctIndex,
+            hint
+          });
+          showToast("Soal Nyemak baru berhasil ditambahkan!");
+        }
+
+        appState.editingPgId = null;
+        document.getElementById("teacherPgFormTitle").textContent = "Tambah Soal Nyemak Baru (A–E)";
+        document.getElementById("btnCancelEditPg").classList.add("hidden");
+        appState.pgDraftImageData = "";
+        appState.pgDraftAudioData = "";
+        ["pgPromptInput", "pgOptA", "pgOptB", "pgOptC", "pgOptD", "pgOptE", "pgHintInput", "pgTopicInput"].forEach((id) => {
+          document.getElementById(id).value = "";
+        });
+        document.getElementById("pgImagePreviewName").textContent = "";
+        document.getElementById("pgAudioPreviewName").textContent = "";
+        appState.teacherPgFilterGrade = grade;
+        saveState();
+        renderTeacherPgQuestionList();
+        renderPgQuestion();
+        if (window.__gladhenPushBank) window.__gladhenPushBank();
       });
       el.studentClass?.addEventListener("input", (e) => {
         appState.studentClass = e.target.value;
@@ -4016,19 +4041,22 @@
         (snap) => {
           if (!snap.exists()) return;
           const data = snap.data();
+          const st = window.appState;
+          if (!st) return;
           if (data && data.questions && data.questions.SD && data.questions.SMP && data.questions.SMA) {
             isApplyingRemoteBank = true;
-            appState.questions = data.questions;
-            if (typeof data.kkm === "number") appState.kkm = data.kkm;
+            st.questions = data.questions;
+            if (typeof data.kkm === "number") st.kkm = data.kkm;
             if (typeof renderCurrentQuestion === "function") renderCurrentQuestion();
             if (typeof renderTeacherQuestionList === "function") renderTeacherQuestionList();
             if (typeof renderStatsAndGrid === "function") renderStatsAndGrid();
             try {
-              const raw = localStorage.getItem(STORAGE_KEY);
+              const sKey = window.STORAGE_KEY || "gladhen_aksara_jawa_bank_v1";
+              const raw = localStorage.getItem(sKey);
               const parsed = raw ? JSON.parse(raw) : {};
-              parsed.questions = appState.questions;
-              parsed.kkm = appState.kkm;
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+              parsed.questions = st.questions;
+              parsed.kkm = st.kkm;
+              localStorage.setItem(sKey, JSON.stringify(parsed));
             } catch {}
             isApplyingRemoteBank = false;
           }
@@ -4039,6 +4067,8 @@
       onSnapshot(
         participantsColRef,
         (querySnap) => {
+          const st = window.appState;
+          if (!st) return;
           const cloudUsers = [];
           querySnap.forEach((docSnap) => {
             const d = docSnap.data();
@@ -4047,9 +4077,10 @@
             }
           });
           if (cloudUsers.length > 0) {
-            appState.registeredUsers = cloudUsers;
+            st.registeredUsers = cloudUsers;
             try {
-              localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(cloudUsers));
+              const uKey = window.USERS_STORAGE_KEY || "gladhen_aksara_jawa_users_v1";
+              localStorage.setItem(uKey, JSON.stringify(cloudUsers));
             } catch {}
             if (typeof renderAdminParticipantsList === "function") {
               renderAdminParticipantsList();
