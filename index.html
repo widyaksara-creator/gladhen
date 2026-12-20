@@ -1936,6 +1936,7 @@
             </div>
           </div>
           <div id="teacherPgQuestionList" class="border border-pink-200 rounded-2xl overflow-hidden divide-y divide-pink-100 bg-white"></div>
+          <div id="teacherPgPagination" class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-bold text-pink-900"></div>
         </div>
 
         <!-- PANEL ADMIN 3: DATA PESERTA TERDAFTAR & REKAP NILAI -->
@@ -2304,6 +2305,7 @@
       pgAnswers: { SD: {}, SMP: {}, SMA: {} },
       pgScores: { SD: {}, SMP: {}, SMA: {} },
       teacherPgFilterGrade: "SD",
+      teacherPgPage: 0,
       editingPgId: null,
       pgDraftImageData: "",
       pgDraftAudioData: "",
@@ -3417,11 +3419,13 @@
 
     function renderTeacherPgQuestionList() {
       const container = document.getElementById("teacherPgQuestionList");
+      const paginationEl = document.getElementById("teacherPgPagination");
       if (!container) return;
       const grade = appState.teacherPgFilterGrade || "SD";
       const list = (appState.pgQuestions && appState.pgQuestions[grade]) || [];
       const letters = ["A", "B", "C", "D", "E"];
       const maxOpts = grade === "SMA" ? 5 : 4;
+      const PAGE_SIZE = 5;
 
       document.querySelectorAll(".pg-filter-btn").forEach((btn) => {
         const active = btn.dataset.pgFilter === grade;
@@ -3431,11 +3435,24 @@
 
       if (list.length === 0) {
         container.innerHTML = `<div class="p-4 text-center text-xs text-pink-700">Belum ada soal Nyemak pada jenjang ${grade}.</div>`;
+        if (paginationEl) paginationEl.innerHTML = "";
         return;
       }
 
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (typeof appState.teacherPgPage !== "number" || appState.teacherPgPage < 0) {
+        appState.teacherPgPage = 0;
+      }
+      if (appState.teacherPgPage >= totalPages) {
+        appState.teacherPgPage = totalPages - 1;
+      }
+      const startIdx = appState.teacherPgPage * PAGE_SIZE;
+      const endIdx = Math.min(startIdx + PAGE_SIZE, list.length);
+      const pageItems = list.slice(startIdx, endIdx);
+
       container.innerHTML = "";
-      list.forEach((q, idx) => {
+      pageItems.forEach((q, offset) => {
+        const idx = startIdx + offset;
         const row = document.createElement("div");
         row.className = "p-3 flex flex-wrap items-center justify-between gap-2 hover:bg-pink-50/60";
         row.innerHTML = `
@@ -3477,6 +3494,31 @@
         });
         container.appendChild(row);
       });
+
+      if (paginationEl) {
+        const isFirst = appState.teacherPgPage === 0;
+        const isLast = appState.teacherPgPage >= totalPages - 1;
+        paginationEl.innerHTML = `
+          <span>Menampilkan soal <strong>${startIdx + 1}&ndash;${endIdx}</strong> dari <strong>${list.length}</strong> soal (${grade})</span>
+          <div class="inline-flex items-center gap-1.5">
+            <button type="button" id="btnPgPagePrev" ${isFirst ? "disabled" : ""} class="px-3 py-1 rounded-lg border border-pink-300 bg-white text-pink-900 hover:bg-pink-50 disabled:opacity-40 disabled:cursor-not-allowed">&larr; 5 Sebelumnya</button>
+            <span class="px-2 py-1 rounded-lg bg-pink-100 text-pink-900">${appState.teacherPgPage + 1} / ${totalPages}</span>
+            <button type="button" id="btnPgPageNext" ${isLast ? "disabled" : ""} class="px-3 py-1 rounded-lg border border-pink-300 bg-white text-pink-900 hover:bg-pink-50 disabled:opacity-40 disabled:cursor-not-allowed">5 Berikutnya &rarr;</button>
+          </div>
+        `;
+        document.getElementById("btnPgPagePrev")?.addEventListener("click", () => {
+          if (appState.teacherPgPage > 0) {
+            appState.teacherPgPage--;
+            renderTeacherPgQuestionList();
+          }
+        });
+        document.getElementById("btnPgPageNext")?.addEventListener("click", () => {
+          if (appState.teacherPgPage < totalPages - 1) {
+            appState.teacherPgPage++;
+            renderTeacherPgQuestionList();
+          }
+        });
+      }
     }
 
     function openTeacherModal() {
@@ -3627,6 +3669,7 @@
       document.querySelectorAll(".pg-filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           appState.teacherPgFilterGrade = btn.dataset.pgFilter;
+          appState.teacherPgPage = 0;
           renderTeacherPgQuestionList();
         });
       });
