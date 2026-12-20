@@ -1260,31 +1260,61 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-pink-900 mb-1">Asal Sekolah <span class="text-rose-600">*</span></label>
-          <input id="regStudentSchool" type="text" placeholder="Contoh: SMP Negeri 1 Bantul" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          <label class="block text-xs font-bold text-pink-900 mb-1">Jenjang <span class="text-rose-600">*</span></label>
+          <select id="regStudentGrade" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm font-semibold text-pink-950">
+            <option value="">-- Pilih Jenjang --</option>
+            <option value="SD">SD</option>
+            <option value="SMP">SMP</option>
+            <option value="SMA">SMA/SMK</option>
+            <option value="UMUM">UMUM</option>
+          </select>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
+
+        <!-- Isian Khusus Pelajar (SD / SMP / SMA/SMK) -->
+        <div id="regStudentFields" class="space-y-2.5">
+          <div>
+            <label class="block text-xs font-bold text-pink-900 mb-1">Asal Sekolah <span class="text-rose-600">*</span></label>
+            <input id="regStudentSchool" type="text" placeholder="Contoh: SMP Negeri 1 Bantul" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
           <div>
             <label class="block text-xs font-bold text-pink-900 mb-1">Kelas <span class="text-rose-600">*</span></label>
             <input id="regStudentClass" type="text" placeholder="Contoh: VIII-A" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
           </div>
+        </div>
+
+        <!-- Isian Khusus Jenjang UMUM -->
+        <div id="regUmumFields" class="hidden space-y-2.5">
           <div>
-            <label class="block text-xs font-bold text-pink-900 mb-1">Jenjang <span class="text-rose-600">*</span></label>
-            <select id="regStudentGrade" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm font-semibold text-pink-950">
-              <option value="">-- Pilih Jenjang --</option>
-              <option value="SD">SD</option>
-              <option value="SMP">SMP</option>
-              <option value="SMA">SMA</option>
-            </select>
+            <label class="block text-xs font-bold text-pink-900 mb-1">Alamat Lengkap <span class="text-rose-600">*</span></label>
+            <input id="regUmumAddress" type="text" placeholder="Contoh: Jl. Bantul No. 12, Trirenggo, Bantul" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-pink-900 mb-1">Jenis Kelamin <span class="text-rose-600">*</span></label>
+              <select id="regUmumGender" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm font-semibold text-pink-950">
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pink-900 mb-1">Unggah Foto <span class="text-[11px] font-normal text-pink-600">(Opsional)</span></label>
+              <input id="regUmumPhotoInput" type="file" accept="image/*" class="w-full text-xs border border-pink-300 rounded-xl px-2 py-1.5 bg-pink-50/40" />
+              <div id="regUmumPhotoPreviewWrap" class="hidden mt-1.5 flex items-center gap-2">
+                <img id="regUmumPhotoPreview" src="" alt="Pratinjau foto" class="w-10 h-10 rounded-full object-cover border border-pink-300" />
+                <span id="regUmumPhotoName" class="text-[11px] text-pink-700 truncate"></span>
+              </div>
+            </div>
           </div>
         </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-pink-900 mb-1">Buat PIN Peserta (min. 4 digit) <span class="text-rose-600">*</span></label>
             <input id="regStudentPin" type="password" placeholder="Misal: 1234" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-pink-900 mb-1">Nomor HP Alternatif <span class="text-[11px] font-normal text-pink-600">(Opsional)</span></label>
+            <label id="regPhoneLabel" class="block text-xs font-bold text-pink-900 mb-1">Nomor HP Alternatif <span class="text-[11px] font-normal text-pink-600">(Opsional)</span></label>
             <input id="regStudentPhone" type="tel" placeholder="Contoh: 08123456789" class="w-full px-3 py-2 rounded-xl border border-pink-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
           </div>
         </div>
@@ -1356,6 +1386,10 @@
             <span>🏛️ Jenjang SMA/SMK</span>
             <span class="sidebar-grade-pill">Murda</span>
           </button>
+          <button type="button" data-grade="UMUM" class="grade-tab sidebar-grade-btn">
+            <span>🌐 Jenjang UMUM</span>
+            <span class="sidebar-grade-pill">Lanjut</span>
+          </button>
         </div>
 
         <!-- Mode Gladhèn -->
@@ -1425,6 +1459,7 @@
               <button type="button" data-grade="SD" class="grade-tab px-2.5 py-1 rounded-lg text-xs font-extrabold">SD</button>
               <button type="button" data-grade="SMP" class="grade-tab px-2.5 py-1 rounded-lg text-xs font-extrabold">SMP</button>
               <button type="button" data-grade="SMA" class="grade-tab px-2.5 py-1 rounded-lg text-xs font-extrabold">SMA/SMK</button>
+              <button type="button" data-grade="UMUM" class="grade-tab px-2.5 py-1 rounded-lg text-xs font-extrabold">UMUM</button>
             </div>
             <!-- Pemilih Mode Cepat saat Sidebar Tersembunyi (HP/Tablet) -->
             <div class="lg:hidden inline-flex bg-pink-100 p-1 rounded-xl border border-pink-300">
@@ -1800,6 +1835,7 @@
                 <option value="SD">SD</option>
                 <option value="SMP">SMP</option>
                 <option value="SMA">SMA/SMK</option>
+                <option value="UMUM">UMUM</option>
               </select>
             </div>
             <div>
@@ -1855,6 +1891,7 @@
                 <button type="button" data-teacher-filter="SD" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SD</button>
                 <button type="button" data-teacher-filter="SMP" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMP</button>
                 <button type="button" data-teacher-filter="SMA" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMA/SMK</button>
+                <button type="button" data-teacher-filter="UMUM" class="teacher-filter-btn px-3 py-1 rounded-lg text-xs font-bold">UMUM</button>
               </div>
             </div>
           </div>
@@ -1876,6 +1913,7 @@
                   <option value="SD">SD</option>
                   <option value="SMP">SMP</option>
                   <option value="SMA">SMA/SMK</option>
+                  <option value="UMUM">UMUM</option>
                 </select>
               </div>
               <div>
@@ -1933,6 +1971,7 @@
               <button type="button" data-pg-filter="SD" class="pg-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SD</button>
               <button type="button" data-pg-filter="SMP" class="pg-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMP</button>
               <button type="button" data-pg-filter="SMA" class="pg-filter-btn px-3 py-1 rounded-lg text-xs font-bold">SMA/SMK</button>
+              <button type="button" data-pg-filter="UMUM" class="pg-filter-btn px-3 py-1 rounded-lg text-xs font-bold">UMUM</button>
             </div>
           </div>
           <div id="teacherPgQuestionList" class="border border-pink-200 rounded-2xl overflow-hidden divide-y divide-pink-100 bg-white"></div>
@@ -2117,6 +2156,13 @@
         { id: "sma-18", topic: "Aksara Swara I", latin: "India", jawa: "ꦆꦤ꧀ꦝꦶꦪ", hint: "Aksara Swara I (ꦆ) lan pasangan dha (꧀ꦝ)." },
         { id: "sma-19", topic: "Murda Nya", latin: "Nyai Ageng", jawa: "ꦘꦲꦶꦄꦒꦼꦁ", hint: "Murda Nya (ꦘ) lan Swara A (ꦄ)." },
         { id: "sma-20", topic: "Adangiyah & Murda", latin: "Dinas Kebudayaan", jawa: "ꦣꦶꦤꦱ꧀ꦏꦼꦧꦸꦢꦪꦲꦤ꧀", hint: "Panulisan lembaga resmi miturut Paugeran Sriwedari." }
+      ],
+      UMUM: [
+        { id: "umum-1", topic: "Murda & Tata Praja", latin: "Dinas Kebudayaan DIY", jawa: "ꦣꦶꦤꦱ꧀ꦏꦼꦧꦸꦢꦪꦲꦤ꧀꧈ꦣꦺ꧈ꦆ꧈ꦪꦺ꧉", hint: "Panulisan jeneng instansi lan cekakan aksara Jawa." },
+        { id: "umum-2", topic: "Paugeran Sriwedari", latin: "memayu hayuning bawana", jawa: "ꦩꦼꦩꦪꦸꦲꦪꦸꦤꦶꦁꦧꦮꦤ", hint: "Aksara nglegena, pepet, suku, wulu, lan cecak." },
+        { id: "umum-3", topic: "Aksara Swara", latin: "Indonésia", jawa: "ꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ", hint: "Aksara Swara I (ꦆ) kanggo jeneng nagara." },
+        { id: "umum-4", topic: "Angka Jawa", latin: "wulan Sura 1959", jawa: "ꦮꦸꦭꦤ꧀ꦯꦸꦫ꧇꧑꧙꧕꧙꧇", hint: "Angka Jawa diapit pada pangkat (꧇...꧇)." },
+        { id: "umum-5", topic: "Pa Cerek & Nga Lelet", latin: "reksa budaya lemah Jawa", jawa: "ꦉꦏ꧀ꦱꦧꦸꦢꦪꦊꦩꦃꦗꦮ", hint: "Swara re (ꦉ) lan le (ꦊ)." }
       ]
     };
     /* === END_DEFAULT_QUESTIONS === */
@@ -2170,6 +2216,19 @@
           options: ["ꦲꦒꦸꦱ꧀ꦠꦸꦱ꧀", "ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀", "ꦄꦒꦸꦱ꧀ꦠꦸꦯ꧀", "ꦌꦒꦸꦱ꧀ꦠꦸꦱ꧀", "ꦈꦒꦸꦱ꧀ꦠꦸꦱ꧀"],
           correctIndex: 1,
           hint: "Sasi Agustus ditulis nganggo Aksara Swara A (ꦄ)."
+        }
+      ],
+      UMUM: [
+        {
+          id: "pg-umum-1",
+          topic: "Paugeran Sriwedari",
+          promptJawa: "꧋ꦠꦼꦩ꧀ꦧꦸꦁ 'paugeran' ꦪꦺꦤ꧀ꦢꦶꦠꦸꦭꦶꦱ꧀ꦲꦏ꧀ꦱꦫꦗꦮ...",
+          note: "Pilih wangsulan kang paling trep.",
+          imageData: "",
+          audioData: "",
+          options: ["ꦥꦲꦸꦒꦼꦫꦤ꧀", "ꦥꦈꦒꦼꦫꦤ꧀", "ꦥꦲꦸꦒꦺꦫꦤ꧀", "ꦥꦈꦒꦺꦫꦤ꧀", "ꦥꦲꦸꦒꦉꦤ꧀"],
+          correctIndex: 0,
+          hint: "Pa (ꦥ) + ha suku (ꦲꦸ) + ga pepet (ꦒꦼ) + ra (ꦫ) + na pangku (ꦤ꧀)."
         }
       ]
     };
@@ -2309,6 +2368,7 @@
       editingPgId: null,
       pgDraftImageData: "",
       pgDraftAudioData: "",
+      regDraftPhotoData: "",
       kkm: DEFAULT_KKM,
       scores: { SD: {}, SMP: {}, SMA: {} },
       answers: { SD: {}, SMP: {}, SMA: {} },
@@ -2317,6 +2377,9 @@
       studentSchool: "",
       studentClass: "",
       studentPhone: "",
+      studentAddress: "",
+      studentGender: "",
+      studentPhoto: "",
       registeredUsers: [],
       currentUserRole: null,
       viewMode: "desktop",
@@ -2420,15 +2483,25 @@
           if (parsed && typeof parsed === "object") {
             if (parsed.questions && parsed.questions.SD && parsed.questions.SMP && parsed.questions.SMA) {
               appState.questions = parsed.questions;
+              if (!appState.questions.UMUM) {
+                appState.questions.UMUM = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS.UMUM));
+              }
             }
             if (parsed.pgQuestions && parsed.pgQuestions.SD && parsed.pgQuestions.SMP && parsed.pgQuestions.SMA) {
               appState.pgQuestions = parsed.pgQuestions;
+              if (!appState.pgQuestions.UMUM) {
+                appState.pgQuestions.UMUM = JSON.parse(JSON.stringify(DEFAULT_PG_QUESTIONS.UMUM));
+              }
             }
-            if (parsed.pgAnswers) appState.pgAnswers = parsed.pgAnswers;
-            if (parsed.pgScores) appState.pgScores = parsed.pgScores;
+            if (parsed.pgAnswers) {
+              appState.pgAnswers = { SD: {}, SMP: {}, SMA: {}, UMUM: {}, ...parsed.pgAnswers };
+            }
+            if (parsed.pgScores) {
+              appState.pgScores = { SD: {}, SMP: {}, SMA: {}, UMUM: {}, ...parsed.pgScores };
+            }
             if (typeof parsed.kkm === "number") appState.kkm = parsed.kkm;
-            if (parsed.scores) appState.scores = parsed.scores;
-            if (parsed.answers) appState.answers = parsed.answers;
+            if (parsed.scores) appState.scores = { SD: {}, SMP: {}, SMA: {}, UMUM: {}, ...parsed.scores };
+            if (parsed.answers) appState.answers = { SD: {}, SMP: {}, SMA: {}, UMUM: {}, ...parsed.answers };
             if (typeof parsed.currentUsername === "string") appState.currentUsername = parsed.currentUsername;
             if (typeof parsed.studentName === "string") appState.studentName = parsed.studentName;
             if (typeof parsed.studentSchool === "string") appState.studentSchool = parsed.studentSchool;
@@ -3053,13 +3126,13 @@
       const body = document.getElementById("recapBody");
       if (!modal || !body) return;
 
-      const grades = ["SD", "SMP", "SMA"];
+      const grades = ["SD", "SMP", "SMA", "UMUM"];
       let html = `
         <div class="p-3 rounded-xl bg-pink-50 border border-pink-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
           <div><strong>Peserta:</strong> ${appState.studentName || "Belum diisi"} (${appState.studentClass || "-"})</div>
           <div><strong>KKM:</strong> ${appState.kkm}%</div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
       `;
 
       grades.forEach((g) => {
@@ -3234,19 +3307,28 @@
 
       const rowsHtml = users
         .map(
-          (u, idx) => `
+          (u, idx) => {
+            const isUmum = (u.grade || "").toUpperCase() === "UMUM";
+            const infoSekolah = isUmum ? (u.address || "-") : (u.school || "-");
+            const infoKelas = isUmum ? (u.gender || "-") : (u.cls || "-");
+            const photoHtml = u.photoData
+              ? `<img src="${u.photoData}" alt="Foto" class="w-8 h-8 rounded-full object-cover border border-pink-300" />`
+              : `<span class="text-slate-400">-</span>`;
+            return `
           <tr class="border-b border-pink-100 hover:bg-pink-50/50 text-xs">
             <td class="px-3 py-2.5 font-bold text-pink-900">${idx + 1}</td>
+            <td class="px-3 py-2.5">${photoHtml}</td>
             <td class="px-3 py-2.5 font-bold text-pink-950">${u.username || "-"}</td>
             <td class="px-3 py-2.5 font-semibold text-slate-800">${u.name || "-"}</td>
-            <td class="px-3 py-2.5 text-slate-700">${u.school || "-"}</td>
-            <td class="px-3 py-2.5">${u.cls || "-"}</td>
+            <td class="px-3 py-2.5 text-slate-700">${infoSekolah}</td>
+            <td class="px-3 py-2.5">${infoKelas}</td>
             <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-900 font-bold">${u.grade || "-"}</span></td>
             <td class="px-3 py-2.5 text-slate-700">${u.phone || "-"}</td>
             <td class="px-3 py-2.5 font-semibold text-emerald-800">SD: ${calcGradeSummary(u, "SD")} | SMP: ${calcGradeSummary(u, "SMP")} | SMA: ${calcGradeSummary(u, "SMA")}</td>
             <td class="px-3 py-2.5 text-[11px] text-slate-500">${u.registeredAt || "-"}</td>
           </tr>
-        `
+        `;
+          }
         )
         .join("");
 
@@ -3255,12 +3337,13 @@
           <thead>
             <tr class="bg-pink-100/80 text-pink-950 text-[11px] uppercase font-extrabold border-b border-pink-200">
               <th class="px-3 py-2">No</th>
+              <th class="px-3 py-2">Foto</th>
               <th class="px-3 py-2">Nama Pengguna</th>
               <th class="px-3 py-2">Nama Lengkap</th>
-              <th class="px-3 py-2">Asal Sekolah</th>
-              <th class="px-3 py-2">Kelas</th>
+              <th class="px-3 py-2">Sekolah / Alamat</th>
+              <th class="px-3 py-2">Kelas / L/P</th>
               <th class="px-3 py-2">Jenjang</th>
-              <th class="px-3 py-2">No. HP Alt.</th>
+              <th class="px-3 py-2">No. HP</th>
               <th class="px-3 py-2">Progres &amp; Skor</th>
               <th class="px-3 py-2">Waktu Daftar</th>
             </tr>
@@ -3288,7 +3371,7 @@
 
     function syncPgOptionEVisibility() {
       const grade = document.getElementById("pgGradeSelect")?.value || "SD";
-      const isFiveOptions = grade === "SMA";
+      const isFiveOptions = grade === "SMA" || grade === "UMUM";
       document.getElementById("pgOptEWrapper")?.classList.toggle("hidden", !isFiveOptions);
       const optE = document.getElementById("pgCorrectOptE");
       if (optE) optE.classList.toggle("hidden", !isFiveOptions);
@@ -3335,7 +3418,7 @@
 
       if (appState.pgQuestionIndex >= list.length) appState.pgQuestionIndex = 0;
       const q = list[appState.pgQuestionIndex];
-      const maxOpts = grade === "SMA" ? 5 : 4;
+      const maxOpts = grade === "SMA" || grade === "UMUM" ? 5 : 4;
       const letters = ["A", "B", "C", "D", "E"];
 
       if (el.badgeQuestionNumber) el.badgeQuestionNumber.textContent = String(appState.pgQuestionIndex + 1);
@@ -3424,7 +3507,7 @@
       const grade = appState.teacherPgFilterGrade || "SD";
       const list = (appState.pgQuestions && appState.pgQuestions[grade]) || [];
       const letters = ["A", "B", "C", "D", "E"];
-      const maxOpts = grade === "SMA" ? 5 : 4;
+      const maxOpts = grade === "SMA" || grade === "UMUM" ? 5 : 4;
       const PAGE_SIZE = 5;
 
       document.querySelectorAll(".pg-filter-btn").forEach((btn) => {
@@ -3569,7 +3652,7 @@
 
       document.getElementById("btnSavePgQuestion")?.addEventListener("click", () => {
         const grade = document.getElementById("pgGradeSelect").value;
-        const isFive = grade === "SMA";
+        const isFive = grade === "SMA" || grade === "UMUM";
         const topic = document.getElementById("pgTopicInput").value.trim() || "Nyemak";
         const promptJawa = document.getElementById("pgPromptInput").value.trim();
         const opts = [
@@ -3589,7 +3672,7 @@
         if (!appState.pgQuestions[grade]) appState.pgQuestions[grade] = [];
 
         if (appState.editingPgId) {
-          ["SD", "SMP", "SMA"].forEach((g) => {
+          ["SD", "SMP", "SMA", "UMUM"].forEach((g) => {
             const idx = (appState.pgQuestions[g] || []).findIndex((item) => item.id === appState.editingPgId);
             if (idx !== -1) {
               const updated = {
@@ -4004,7 +4087,7 @@
         }
 
         if (appState.editingQuestionId) {
-          ["SD", "SMP", "SMA"].forEach((g) => {
+          ["SD", "SMP", "SMA", "UMUM"].forEach((g) => {
             const idx = appState.questions[g].findIndex((item) => item.id === appState.editingQuestionId);
             if (idx !== -1) {
               if (g === targetGrade) {
@@ -4158,19 +4241,66 @@
         }
       });
 
+      const syncRegisterFieldsByGrade = () => {
+        const g = document.getElementById("regStudentGrade")?.value || "";
+        const isUmum = g === "UMUM";
+        document.getElementById("regStudentFields")?.classList.toggle("hidden", isUmum);
+        document.getElementById("regUmumFields")?.classList.toggle("hidden", !isUmum);
+        const phoneLabel = document.getElementById("regPhoneLabel");
+        if (phoneLabel) {
+          phoneLabel.innerHTML = isUmum
+            ? 'No. HP <span class="text-rose-600">*</span>'
+            : 'Nomor HP Alternatif <span class="text-[11px] font-normal text-pink-600">(Opsional)</span>';
+        }
+      };
+      document.getElementById("regStudentGrade")?.addEventListener("change", syncRegisterFieldsByGrade);
+
+      document.getElementById("regUmumPhotoInput")?.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) {
+          appState.regDraftPhotoData = "";
+          document.getElementById("regUmumPhotoPreviewWrap")?.classList.add("hidden");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          appState.regDraftPhotoData = String(reader.result || "");
+          const preview = document.getElementById("regUmumPhotoPreview");
+          const nameEl = document.getElementById("regUmumPhotoName");
+          if (preview) preview.src = appState.regDraftPhotoData;
+          if (nameEl) nameEl.textContent = file.name;
+          document.getElementById("regUmumPhotoPreviewWrap")?.classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
+      });
+
       document.getElementById("btnSubmitRegister")?.addEventListener("click", () => {
         loadState();
         const username = document.getElementById("regUsername").value.trim();
         const name = document.getElementById("regStudentName").value.trim();
+        const grade = document.getElementById("regStudentGrade").value;
+        const isUmum = grade === "UMUM";
         const school = document.getElementById("regStudentSchool").value.trim();
         const cls = document.getElementById("regStudentClass").value.trim();
-        const grade = document.getElementById("regStudentGrade").value;
+        const address = document.getElementById("regUmumAddress").value.trim();
+        const gender = document.getElementById("regUmumGender").value;
+        const photoData = isUmum ? (appState.regDraftPhotoData || "") : "";
         const pin = document.getElementById("regStudentPin").value.trim();
         const phone = document.getElementById("regStudentPhone").value.trim();
         const errEl = document.getElementById("regErrorMsg");
 
-        if (!username || !name || !school || !cls || !grade || pin.length < 4) {
-          errEl.textContent = "Nama Pengguna, Nama Lengkap, Asal Sekolah, Kelas, Jenjang, dan PIN (min. 4 digit) wajib diisi.";
+        if (!username || !name || !grade || pin.length < 4) {
+          errEl.textContent = "Nama Pengguna, Nama Lengkap, Jenjang, dan PIN (min. 4 digit) wajib diisi.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        if (isUmum && (!address || !gender || !phone)) {
+          errEl.textContent = "Untuk jenjang UMUM, Alamat Lengkap, Jenis Kelamin, dan No. HP wajib diisi.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        if (!isUmum && (!school || !cls)) {
+          errEl.textContent = "Asal Sekolah dan Kelas wajib diisi untuk jenjang SD, SMP, dan SMA/SMK.";
           errEl.classList.remove("hidden");
           return;
         }
@@ -4185,8 +4315,11 @@
         const userRecord = {
           username,
           name,
-          school,
-          cls,
+          school: isUmum ? "" : school,
+          cls: isUmum ? "UMUM" : cls,
+          address: isUmum ? address : "",
+          gender: isUmum ? gender : "",
+          photoData,
           grade,
           pin,
           phone,
@@ -4198,9 +4331,13 @@
 
         appState.currentUsername = username;
         appState.studentName = name;
-        appState.studentSchool = school;
-        appState.studentClass = cls;
+        appState.studentSchool = userRecord.school;
+        appState.studentClass = userRecord.cls;
+        appState.studentAddress = userRecord.address;
+        appState.studentGender = userRecord.gender;
+        appState.studentPhoto = photoData;
         appState.studentPhone = phone;
+        appState.regDraftPhotoData = "";
         appState.grade = grade;
         appState.questionIndex = 0;
         saveState();
